@@ -16,12 +16,9 @@ Your lab VM with `kev_report.py` from P2-V2. Time: about 45 minutes, including t
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `kev_sample.json`
 - `prompt-template.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 

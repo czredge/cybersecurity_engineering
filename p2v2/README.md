@@ -16,13 +16,10 @@ Your lab VM with Python 3 (included in Ubuntu). Time: about 60 minutes, includin
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `kev_report.py`
 - `kev_sample.json`
-- `missing.json`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -49,6 +46,12 @@ $ python3 kev_report.py missing.json; echo "exit=$?"
 ERROR could not load catalog from missing.json: [Errno 2] No such file or directory: 'missing.json'
 exit=1
 ```
+
+## About this kit
+
+- `kev_sample.json` holds six fictional entries in the same format as CISA's feed. "Recent" means added in the 30 days before the catalog's `dateReleased`, so the sample gives the same answer whenever you run it: 3 recent entries.
+- `missing.json` is deliberately not in this folder. Step 4 uses it to show what a failure looks like.
+- The CSV is written to the folder you run the script from, as `kev_recent_<release date>.csv`.
 
 ## You're done when
 

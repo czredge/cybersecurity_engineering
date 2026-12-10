@@ -1,0 +1,63 @@
+# site.yml: the desired state of lab-web, for P2-V6.
+# Run:   ansible-playbook -i inventory.ini site.yml -K
+# Check: ansible-playbook -i inventory.ini site.yml -K --check --diff
+#
+# On a fresh P1-V4 lab, run 1 reports changed=4 (three files and the nginx
+# reload), and run 2 reports changed=0: nothing to do.
+- name: Configure lab-web
+  hosts: lab-web
+  become: true
+
+  vars:
+    site_title: "lab-web: managed by Ansible"
+
+  tasks:
+    - name: nginx is installed
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Home page has the managed content
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          <!doctype html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>lab-web</title></head>
+          <body><h1>{{ site_title }}</h1></body>
+          </html>
+
+    - name: Health file exists for monitoring
+      ansible.builtin.copy:
+        dest: /var/www/html/health.txt
+        owner: root
+        group: root
+        mode: "0644"
+        content: "ok\n"
+
+    - name: nginx hides its version and marks managed responses
+      ansible.builtin.copy:
+        dest: /etc/nginx/conf.d/lab-managed.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          # Managed by Ansible (site.yml). Manual edits are overwritten.
+          server_tokens off;
+          add_header X-Lab-Managed "ansible" always;
+      notify: Reload nginx
+
+    - name: nginx is running and starts at boot
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

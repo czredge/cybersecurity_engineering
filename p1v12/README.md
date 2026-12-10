@@ -16,7 +16,10 @@ Your lab VM from P1-V4, and your notes from P1-V5, P1-V7, and P1-V8. Time: about
 
 ## Files
 
-This lab needs no files: you work with your own system and the commands below.
+In this folder:
+
+- `project-README-template.md`
+- `rubric.md`
 
 ## Steps
 

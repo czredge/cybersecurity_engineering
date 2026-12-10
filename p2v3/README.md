@@ -16,11 +16,7 @@ Your lab VM, and a free GitHub account. Time: about 60 minutes, including the vi
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
-
-- `lab-status.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+This lab needs no files: you work with your own system and the commands below.
 
 ## Steps
 

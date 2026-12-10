@@ -16,13 +16,11 @@ Your lab VM. Take a snapshot first, and install ShellCheck with `sudo apt instal
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `yourscript.sh`
-- `test_cleanup.sh`
 - `cleanup_draft.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `cleanup_logs.sh`
+- `test_cleanup.sh`
 
 ## Steps
 
@@ -38,6 +36,22 @@ bash test_cleanup.sh ./cleanup_logs.sh        # the reviewed version passes
 4. Build a throwaway fixture for your own script with `mktemp -d`, using `touch -d` to make old files, and test normal use, missing arguments, odd filenames, and errors.
 5. Fix what you find. If the script changes or deletes anything, make it a dry run by default.
 6. Save your tests next to the script, and commit both.
+
+## About this kit
+
+- `cleanup_draft.sh` is the AI's five-line draft from the video. It has real bugs, and one of them deletes the wrong files. Never run it directly: run it only through the test.
+- `cleanup_logs.sh` is the reviewed version. It's a dry run unless you add `--delete`, and it measures age in exact minutes.
+- `test_cleanup.sh` runs twelve checks. The reviewed script passes all twelve; the draft fails seven.
+
+Usage of the reviewed script:
+
+```
+bash cleanup_logs.sh DIR [DAYS] [--delete]
+bash cleanup_logs.sh /var/log/myapp            # dry run: lists .log files older than 7 days
+bash cleanup_logs.sh /var/log/myapp 14 --delete
+```
+
+Exit codes: 0 success, 1 `find` or `rm` reported an error, 2 bad usage.
 
 ## You're done when
 

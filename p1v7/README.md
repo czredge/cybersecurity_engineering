@@ -16,7 +16,9 @@ Your lab VM with nginx running. Take a snapshot first. Time: about 60 minutes, i
 
 ## Files
 
-This lab needs no files: you work with your own system and the commands below.
+In this folder:
+
+- `fault-record.md`
 
 ## Steps
 

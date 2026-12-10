@@ -16,7 +16,9 @@ Your lab VM with nginx running, and access to an AI assistant. Take a snapshot f
 
 ## Files
 
-This lab needs no files: you work with your own system and the commands below.
+In this folder:
+
+- `ai-claims.md`
 
 ## Steps
 

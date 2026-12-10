@@ -16,11 +16,7 @@ Your lab VM. Take a snapshot first. Time: about 45 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
-
-- `auth.log`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+This lab needs no files: you work with your own system and the commands below.
 
 ## Steps
 

@@ -16,13 +16,10 @@ Your GitHub repository from P2-V3, with the files from P2-V1, P2-V2, and P2-V4. 
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `validate.yml`
 - `nginx/default.conf`
-- `lab-status.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `validate.yml`
 
 ## Steps
 

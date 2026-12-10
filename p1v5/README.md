@@ -16,14 +16,7 @@ Your lab VM from P1-V4. Take a snapshot first. Time: about 45 minutes, including
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
-
-- `i.txt`
-- `file1.txt`
-- `file2.txt`
-- `file3.txt`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+This lab needs no files: you work with your own system and the commands below.
 
 ## Steps
 

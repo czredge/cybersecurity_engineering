@@ -16,11 +16,10 @@ Your lab VM and Git repository. Take a snapshot first. Time: about 75 minutes, i
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `Dockerfile`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `site/index.html`
 
 ## Steps
 

@@ -16,11 +16,10 @@ Your lab VM, and access to an AI assistant. Time: about 45 minutes, including th
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `__pycache__/classify_logs.cpython-313.pyc`
 - `classify_logs.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -29,16 +28,31 @@ The lab uses these files. Some come with this folder; others you create as you w
 
 ```
 $ python3 classify_logs.py
-accuracy 1.00
-suspicious 0.95 ...
-benign     0.91 ...
-benign     0.58 ...
+accuracy 1.00   (450 training lines, 150 test lines)
+suspicious 0.95  sshd[2211]: Failed password for invalid user deploy ...
+benign     0.91  sshd[2214]: Accepted publickey for alice ...
+benign     0.58  kernel: [ 812.441] e1000 ... NIC Link is Up ...
 ```
 
    Record the accuracy, and the label and confidence for each new line.
 3. Add three log lines of your own, as the README shows, including one unlike anything in the training data. Run it again, and note what happens to that line.
 4. Ask an AI assistant to label the same lines as benign or suspicious, and to explain why.
 5. Compare: which was easier to check, which explained itself better, and where each could be wrong.
+
+## About this kit
+
+`classify_logs.py` generates its own training data, so it needs no other files. To add your own lines (step 3), append them to the `NEW_LINES` list near the top:
+
+```
+NEW_LINES = [
+    ...
+    "sshd[2301]: Accepted password for bob from 10.0.2.2 port 50610 ssh2",
+    "sudo: dave : TTY=pts/2 ; PWD=/home/dave ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+    "postfix/smtpd[901]: connect from unknown[192.0.2.10]",
+]
+```
+
+The data and the split use a fixed seed (`SEED = 17`), so the first run prints exactly the numbers in the book. Changing `NEW_LINES` doesn't change them; changing `SEED` or the generator does.
 
 ## You're done when
 

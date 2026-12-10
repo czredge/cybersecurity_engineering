@@ -16,12 +16,10 @@ Your lab VM and repository. Take a snapshot first. Time: about 60 minutes, inclu
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `inventory.ini`
 - `site.yml`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 

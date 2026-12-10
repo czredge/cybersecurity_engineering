@@ -16,11 +16,9 @@ Your lab VM and repository. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `main.tf`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -38,6 +36,12 @@ tofu state list            # the files now exist
 4. Delete one of the created files by hand, then run `tofu plan`. It shows the file will be created again: that's drift.
 5. Clean up: `tofu destroy`.
 6. Add to `.gitignore`: `.terraform/`, `*.tfstate`, `*.tfstate.*`, and `tfplan`. Commit the configuration.
+
+## About this kit
+
+`main.tf` manages two local files under `out/`, so it costs nothing and touches nothing outside this folder. `tofu init` downloads the `hashicorp/local` provider, so the first run needs internet access.
+
+`out/`, `.terraform/`, `terraform.tfstate`, and `tfplan` are created when you run it. Keep them out of Git (step 6).
 
 ## You're done when
 
