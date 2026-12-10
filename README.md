@@ -12,11 +12,11 @@ Inside your practice lab VM (lesson P1-V4 shows you how to build it):
 
 ```
 mkdir -p ~/labs && cd ~/labs
-git clone https://github.com/czredge/cybersecurity_engineering ce
-ls ce        # p1v1  p1v2  ...
+git clone https://github.com/czredge/cybersecurity_engineering
+ls cybersecurity_engineering   # p1v1  p1v2  ...
 ```
 
-The last word of the clone command names the folder `ce`, which is what the book calls it: `~/labs/ce`. Without Git, choose **Code**, then **Download ZIP**, unzip it in `~/labs`, and rename the folder to `ce`. To get updates later, run `git pull` in `~/labs/ce`.
+Without Git, choose **Code**, then **Download ZIP**, unzip it in `~/labs`, and rename the unzipped folder, `cybersecurity_engineering-main`, to `cybersecurity_engineering`. To get updates later, run `git pull` in `~/labs/cybersecurity_engineering`.
 
 ## How it's organized
 

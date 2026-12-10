@@ -31,7 +31,8 @@ The options below are the ones used in the video.
 
 ```
 sudo useradd -m -G adm labhealth
-sudo cp -r ~/labs/ce/p2v16 /opt/labhealth && sudo chown -R labhealth /opt/labhealth
+sudo cp -r ~/labs/cybersecurity_engineering/p2v16 /opt/labhealth
+sudo chown -R labhealth /opt/labhealth
 cd /opt/labhealth
 ```
 
