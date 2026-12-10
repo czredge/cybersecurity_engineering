@@ -1,0 +1,7 @@
+== after CHG-0109
+PASS C1 present after restart
+PASS exactly one C1 rule
+PASS still one rule after a second start
+PASS sshd reachable from the admin side (127.0.0.1)
+PASS connection from 127.0.0.77 dropped
+exit 0

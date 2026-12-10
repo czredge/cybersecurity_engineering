@@ -1,0 +1,41 @@
+id: DET-004
+name: Successful login after failed logins (tuned)
+type: behaviour
+version: 5
+status: ACTIVE at v5 on source.ip; v6 (client.ip) BLIND until the field is collected
+purpose: Catch guessing that ends in a success, including slow guessing from outside.
+scenario: Failed logins followed by a success for the same account and address.
+protected_assets: [vetsrv01 and vetapp01 accounts]
+attack:
+  - {id: T1110, rationale: "failures before the success"}
+  - {id: T1078, rationale: "the success that follows"}
+telemetry:
+  sources: [logs_auth]
+  fields: ["@timestamp", event.action, user.name, source.ip (client.ip from v6)]
+  freshness: stored within 60 s; rule every 5 min over 15 min
+  health_check: drift.py (distinct client addresses per day) + coverage.py client_ip_field
+logic: For each login_success, failures for the same user from the same address in the previous 10 min; alert if ≥ 3, or ≥ 1 from outside 10.40.10.0/24.
+assumptions: [the address identifies the client (broken by the 2026-10-20 proxy simulation, see tune-proxy)]
+tests:
+  positive:
+    - {id: T1, case: INC-0042 real, result: pass, evidence: evidence/tune-original.txt}
+    - {id: T2, case: takeover from a clinic workstation, result: pass, evidence: evidence/tune-original.txt}
+    - {id: T3, case: slow external guess, result: pass, evidence: evidence/tune-original.txt}
+    - {id: T4, case: fail from A, succeed from B, result: blind spot (accepted v5), evidence: evidence/tune-original.txt}
+  negative:
+    - {id: C4, case: staff typo then success from a clinic PC, result: pass, evidence: tests/compare-2026-11-04.txt}
+    - {id: v5, case: 120 days of generated background (0 alerts), result: pass, evidence: evidence/tune-original.txt}
+false_positives: ["staff mistyping from home (≥ 1 failure from outside) [expected, not measured: no home logins in the data]"]
+exclusions: [none: the clinic subnet is a narrower condition (≥ 3 failures), not an exclusion]
+blind_spots: [T4 address change, password spraying, correct password first try]
+severity: high
+severity_rationale: A success after failures is likely access by guessing.
+investigation: [what the account did after the success, other accounts from the source, DET-006 for the source]
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [proxy/NAT/load-balancer change, auth log format change, new remote-access path, noise above budget 7 days]
+cost:
+  - "analyst: v1 10.5-42.2 h/month vs v5 ≈ 0 [measured alerts × assumed 5-20 min/alert, P7-V10]"
+  - "run: 0.31 ms per scheduled run [measured, P7-V10]"
+usefulness:
+  - "1 true positive (INC-0042) at v1 and v5 [measured]"

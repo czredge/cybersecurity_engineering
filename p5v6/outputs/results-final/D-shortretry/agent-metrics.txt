@@ -1,0 +1,3 @@
+otelcol_exporter_enqueue_failed_log_records 738
+otelcol_exporter_send_failed_log_records 100
+otelcol_exporter_sent_log_records 362

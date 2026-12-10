@@ -18,7 +18,6 @@ Your lab VM, and access to an AI assistant. Time: about 45 minutes, including th
 
 In this folder:
 
-- `__pycache__/classify_logs.cpython-313.pyc`
 - `classify_logs.py`
 
 ## Steps

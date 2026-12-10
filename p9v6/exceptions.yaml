@@ -1,0 +1,31 @@
+# Exceptions register (FICTIONAL). An exception is a decision to run outside a requirement for a limited time.
+# Rules (appetite.yaml): High and Very high risks can't be accepted, only excepted by the Practice owner, for ≤ 6 months, with compensating controls.
+- id: EX-001
+  requirement: REQ-06
+  risk: K3
+  only_if: "DR-001 chooses A"
+  what: "pages outside 08:00–18:00 Mon–Fri wait for the next business hour"
+  approver: Practice owner
+  granted: null
+  expires: null
+  compensating: ["C01 second factor on admin logins", "C15 router policy at every start", "DET-018 backup freshness"]
+  review: monthly
+- id: EX-002
+  requirement: REQ-10
+  risk: K6
+  what: "the lab database accepts passwordless TCP logins (pg_hba trust), so the assistant's identity isn't enforced in the lab"
+  scope: "LAB ONLY; production must use password or certificate authentication (C17)"
+  approver: Practice owner   # was IT supplier: K6 is High, so only the owner can grant it (check run 1)
+  granted: null              # proposed; in force only when the Practice owner signs
+  proposed: {from: "2026-11-06", expires: "2027-05-06"}
+  compensating: ["C07 token-scoped function", "DET-014 denied-query paging"]
+  review: quarterly
+- id: EX-003
+  requirement: REQ-04
+  risk: K2
+  what: "the restic repository has no schedule; backups run by hand until the supplier adds one"
+  approver: Practice owner   # was Practice manager: K2 is High (check run 1)
+  granted: null
+  proposed: {from: "2026-11-06", expires: "2026-11-20"}
+  compensating: ["DET-018 pages when the newest backup is over 26 h old", "nightly tar job (CHG-0114)"]
+  review: daily until closed

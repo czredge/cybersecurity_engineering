@@ -1,0 +1,9 @@
+FALSE V1 admin SSH to the server needs key + TOTP (Stage 4 C1)
+TRUE  V2 vetadmin's key works only from the admin workstation (CHG-0110)
+FALSE V3 the supplier key (extit-adm) is restricted to the supplier's address
+FALSE V4 the local backup repository is on a separate disk from the share
+FALSE V5 the restic password is kept only in the supplier vault
+TRUE  V6 the INC-0043 address block survives a restart (CHG-0109)
+FALSE V7 segmentation and the server egress allow-list are enforced at the router (Stage 4 C5)
+
+2/7 claims about existing components hold in the lab

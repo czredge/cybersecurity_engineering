@@ -1,0 +1,25 @@
+# Review board challenges (FICTIONAL roles), answered with evidence or left open with an owner.
+- {id: Q1, from: Finance manager, q: "Option A fits the budget. Why not take it?",
+   answer: "A meets REQ-06 for 31% of the week; a Friday-evening page waits up to 62 h. That's a High risk (K3), which only the owner can except, for 6 months at most.",
+   evidence: [{file: p9v5/out/opmodel-run3.txt, contains: "worst 62 h"}]}
+- {id: Q2, from: Practice owner, q: "Are these numbers real?",
+   answer: "Some. Costs and rates are assumptions, each labelled. Test results, timings and the backup finding are measured in the lab. Two quotes would settle the coverage choice.",
+   evidence: [{file: p9v5/assumptions.yaml, contains: "label: assumed"}, {file: p9v5/out/sensitivity-run2.txt, contains: "1 combination(s) make B cheaper"}]}
+- {id: Q3, from: Head vet, q: "Can vets really read records within an hour if the server dies?",
+   answer: "Not yet. C05 is untested, and today even the supplier's restore estimate plus an hour to decide misses the target.",
+   evidence: [{file: p9v1/out/gaps-run2.txt, contains: "GAP-EST"}]}
+- {id: Q4, from: Privacy lead, q: "Does the managed detection provider see client data?",
+   answer: "Yes: logs carry user names, client file names and database errors. A data processing agreement and a privacy review are needed before option C.",
+   status: open, owner: Privacy lead, due: "2026-12-04"}
+- {id: Q5, from: IT supplier, q: "Our v0.9 design kept all the Stage 4 controls.",
+   answer: "Two of seven claims about existing controls held in the lab. Server SSH had no second factor, and the router policy didn't survive a restart.",
+   evidence: [{file: p9v2/out/verify-run2.txt, contains: "FALSE V1"}]}
+- {id: Q6, from: Practice manager, q: "Why spend on detection if nothing has happened?",
+   answer: "Two simulated compromises were found late or not at all. INC-0043 took 3h40m to detect, and the supplier-account login in SIM-2026-013 never paged until DET-008 v2.",
+   evidence: [{file: p9v4/out/validate-run2.txt, contains: "SILENT        B1"}]}
+- {id: Q7, from: Practice owner, q: "What do we get for the money that we don't have today?",
+   answer: "Every MUST requirement satisfied on paper, tested backups that the server can't delete, and pages within 30 s for nine validated behaviours.",
+   evidence: [{file: p9v3/out/lock-run1.txt, contains: "AccessDenied"}, {file: p9v4/out/validate-run3.txt, contains: "VALIDATED 9"}]}
+- {id: Q8, from: Finance manager, q: "Will year 2 be cheaper?",
+   answer: "Yes for all three options: one-off control costs fall away. Labour and coverage remain.",
+   evidence: [{file: p9v5/out/opmodel-run3.txt, contains: "year 2+"}]}

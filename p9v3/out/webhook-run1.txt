@@ -1,0 +1,6 @@
+PASS no signature (today's design, F6)        → malformed signature header
+PASS forged: signed with the wrong secret     → bad signature
+PASS tampered: amount changed after signing   → bad signature
+PASS stale: signed 10 min ago                 → timestamp outside 5 min
+PASS genuine                                  → accepted
+PASS replay of the genuine one                → replayed event_id

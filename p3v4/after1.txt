@@ -1,0 +1,7 @@
+SHELL-ESCAPE alice may run '/usr/bin/journalctl -u labapp' as root; it can open a pager
+             fix: use '/usr/bin/journalctl --no-pager -u labapp' in sudoers
+SHELL-ESCAPE extit may run '/usr/bin/systemctl status labapp' as root; it can open a pager
+             fix: use '/usr/bin/systemctl --no-pager status labapp' in sudoers
+SHELL-ESCAPE extit may run '/usr/bin/journalctl -u labapp' as root; it can open a pager
+             fix: use '/usr/bin/journalctl --no-pager -u labapp' in sudoers
+3 finding(s)

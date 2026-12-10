@@ -16,11 +16,13 @@ Project 1 under way (see Start Project 1), and the labs from P2-V14 to P2-V18. T
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `.github/` (1 file)
+- `files/` (1 file)
+- `rollback.yml`
+- `ssh-hardening.yml`
 - `stage2-project-brief.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 

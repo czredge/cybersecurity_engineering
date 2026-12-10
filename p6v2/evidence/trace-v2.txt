@@ -1,0 +1,27 @@
+trace port-43274  vetadmin from 127.0.0.77
+written    14:26:54.464  +      0 ms   total   0.00 s
+collected  14:26:54.514  +     51 ms   total   0.05 s
+processed  14:26:54.725  +    210 ms   total   0.26 s
+stored     14:26:54.730  +      6 ms   total   0.27 s
+alert      14:26:58.176  +   3446 ms   total   3.71 s
+case       14:26:58.177  +      1 ms   total   3.71 s
+search API /case?id=1: 'vetadmin: login not via bastion', 4 item(s); latest: vetadmin from 127.0.0.77
+
+trace port-58674  vetadmin from 127.0.0.77
+written    14:26:58.503  +      0 ms   total   0.00 s
+collected  14:26:58.514  +     12 ms   total   0.01 s
+processed  14:26:58.712  +    198 ms   total   0.21 s
+stored     14:26:58.717  +      5 ms   total   0.21 s
+alert      14:27:03.186  +   4469 ms   total   4.68 s
+case       14:27:03.187  +      1 ms   total   4.68 s
+search API /case?id=1: 'vetadmin: login not via bastion', 5 item(s); latest: vetadmin from 127.0.0.77
+
+trace port-59764  vetadmin from 127.0.0.77
+written    14:27:03.513  +      0 ms   total   0.00 s
+collected  14:27:03.515  +      2 ms   total   0.00 s
+processed  14:27:03.758  +    243 ms   total   0.25 s
+stored     14:27:03.763  +      5 ms   total   0.25 s
+alert      14:27:08.196  +   4433 ms   total   4.68 s
+case       14:27:08.197  +      1 ms   total   4.68 s
+search API /case?id=1: 'vetadmin: login not via bastion', 6 item(s); latest: vetadmin from 127.0.0.77
+

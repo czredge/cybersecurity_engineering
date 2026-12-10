@@ -1,0 +1,9 @@
+source                          host             method      arrived   body (first 70 chars)
+server · SSH login              vetsrv01         agent         1.5 s   Accepted publickey for vetadmin from 127.0.0.77 port 39889 ssh2: ED255
+server · web request            vetsrv01         agent         2.8 s   127.0.0.1 - - [03/Nov/2026:10:34:01 -0500] "GET /marker-20041 HTTP/1.1
+endpoint · bob runs a program   pc-frontdesk     agent         1.7 s   type=EXECVE msg=audit(1793720041.740:36): argc=2 a0="/usr/bin/printf" 
+network · DNS query             ?                syslog        1.7 s   <158>1 2026-11-03T10:34:01.762668-05:00 router01 dnsmasq - - - Nov  3 
+cloud · StopLogging             aws-account-lab  api-pull      1.2 s   StopLogging by AKIDLABEXAMPLE0001
+custom · backups pruned         vetsrv01         custom       15.2 s   restic repository has 1 snapshot(s)
+
+6 of 6 sources arrived

@@ -1,0 +1,8 @@
+tool,role,status,covers,evidence,notes
+Stage 5 pipeline + SIEM,SIEM,in place,UC1;UC2;UC3;UC4;UC5;UC6;UC7;R4,tested: P5-V2 collection tests and out/vantage.txt,detection only after the data is collected; Elastic Security not run in this lab (PostgreSQL stand-in)
+nftables egress allow-list,host firewall,in place,UC5;R3,tested: out/egress-deny.txt,vetsvc only: alice's egress went out (UC5b); per host; not central
+playbook.py,SOAR (stand-in),in place,R1;R2;R4,tested: out/respond-v2.txt,Linux accounts only: not cloud or portal (R2 partial); needs approval
+Endpoint suite (EPP tier),EPP,candidate,R5,claimed: vendor datasheet,laptops (Windows/macOS); no telemetry export at this tier
+Endpoint suite (EDR tier),EDR,candidate,UC2;UC3;UC5;R1;R4,claimed: vendor datasheet,Linux agent: telemetry yes; host isolation Windows/macOS only (R1 laptops only)
+Endpoint suite (XDR tier),XDR,candidate,UC2;UC3;UC5;UC7;R1;R2;R4,claimed: vendor datasheet,correlates its own EDR + email + identity; no connector for ExampleVet's cloud provider (UC6 not covered)
+Network sensor,NDR,candidate,UC4;UC5;R3,claimed: vendor datasheet,sees flows and DNS; not users; nothing dropped before the wire; encrypted sessions as metadata only

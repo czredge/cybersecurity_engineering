@@ -1,0 +1,17 @@
+DEPARTED     dana (Front desk (left 2026-10-15)) still has a login shell (password locked, but SSH keys may still work; /home/dana/.ssh/authorized_keys exists)
+             fix: usermod -L -e 1 -s /usr/sbin/nologin dana
+SERVICE      labapp is a service account with a login shell (/bin/bash)
+             fix: usermod -s /usr/sbin/nologin labapp
+EXCESS       bob is in 'sudo' (root-equivalent)
+             fix: gpasswd -d bob sudo
+EXCESS       labapp is in 'docker' (root-equivalent)
+             fix: gpasswd -d labapp docker
+SHELL-ESCAPE alice may run '/usr/bin/journalctl -u labapp' as root; it can open a pager
+             fix: use '/usr/bin/journalctl --no-pager -u labapp' in sudoers
+SUDO         bob (Front desk): (ALL : ALL) ALL
+             fix: replace with the specific commands the role needs
+SUDO         extit (IT contractor (remote)): (ALL) NOPASSWD: ALL
+             fix: replace with the specific commands the role needs
+ESCALATION   root runs /usr/local/sbin/vet-backup.sh (-rwxrwxrwx) from /etc/cron.d/vet-backup
+             fix: chown root:root /usr/local/sbin/vet-backup.sh; chmod 755 /usr/local/sbin/vet-backup.sh
+8 finding(s)

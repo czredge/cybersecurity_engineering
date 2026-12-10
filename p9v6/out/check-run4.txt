@@ -1,0 +1,9 @@
+PASS  D1  every decision: 2+ options with consequences, a recommendation, a decider, a review point
+PASS  D2  deciders hold the authority (business owner; ≥ $5,000 → Practice owner)
+PASS  D3  decision evidence: every cited text is in its file (14 citations)
+PASS  E1  exception approvers hold the authority for the risk level
+PASS  E2  every granted or proposed exception expires within 6 months and names known compensating controls
+PASS  Q1  challenges: answered with evidence that checks out, or open with an owner (8)
+PASS  M1  report: every figure has a source on its line, and every source checks out
+
+7/7 checks passed

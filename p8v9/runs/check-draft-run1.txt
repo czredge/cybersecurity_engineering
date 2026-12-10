@@ -1,0 +1,31 @@
+PASS  S1  all required items present
+PASS  S2  README: lab exercise, simulation plan ID matching the record
+FAIL  E1  evidence: every register entry's file exists and matches its sha256 and size (7)
+          E06 hash/size mismatch
+FAIL  E2  evidence: source, method, who and when, for every entry
+          incomplete: ['E04']
+FAIL  T1  timeline.md contains every record timeline entry
+          missing from timeline.md: ['2026-11-04T21:00:13Z']
+FAIL  T2  record timeline: UTC, in order, every entry cites registered evidence
+          unsupported/unknown evidence: ['2026-11-04T21:00:10Z']
+FAIL  C1  case: valid status, severity with rationale, findings with confidence and evidence, unknowns stated
+FAIL  C2  case: every action has owner, due and status; not closed while actions are open
+          incomplete: ['A5']; open: ['A1', 'A8', 'A5']
+FAIL  K1  containment: options table with threat, impact, tested result and decision; at least one option rejected with a reason
+          rows without all columns: []
+PASS  K2  containment: test output kept (PASS/FAIL per requirement)
+PASS  R1  recovery: verification re-runs attacker steps and business checks (13 PASS, 1 FAIL)
+FAIL  R2  recovery: every FAIL explained; persistence sweep before and after
+FAIL  M1  metrics: TTD, TTA, TTC, TTR defined and recompute from the record
+          TTC should be 13m08s (detected_utc→contained_utc); metrics.md has [13989]
+PASS  U1  latest technical update (tech-update-4.md) matches the record's current action statuses
+FAIL  U2  management update: business impact, a decision with owner and deadline, no overclaims, no jargon
+          overclaims ['all systems', 'fully secure']; jargon []
+FAIL  B1  backlog: every finding has a task (12/12); every task has owner, due and acceptance
+          uncovered []; incomplete ['T-10']
+PASS  B2  backlog: task-check output kept, 0 problems, 8 done tasks matching tasks.yaml
+PASS  B3  lessons learned: what went well, and findings traced to tasks
+FAIL  H1  hygiene: no private keys or real secrets; only private/documentation addresses and reserved domains
+          secrets []; addresses ['100.64.12.7']; domains []
+
+7/19 checks passed

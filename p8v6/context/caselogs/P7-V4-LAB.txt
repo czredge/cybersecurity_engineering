@@ -1,0 +1,9 @@
+10:22:34 POS P1 alice crontab -
+10:22:36 POS P2 root redirect /etc/cron.d
+10:22:38 POS P3 root python /etc/crontab
+10:22:40 POS P4 root python bob spool
+10:22:42 NEG N1 read cron files
+10:22:47 NEG N2 package install sysstat
+10:22:49 NEG N3 approved change CHG-0107 vet-backup
+10:22:53 NEG N4 package purge sysstat
+10:22:55 cleanup; leftovers: 0

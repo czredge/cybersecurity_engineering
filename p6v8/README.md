@@ -16,12 +16,17 @@ Your Stage 5 project, and the labs from P6-V1 to P6-V7. Time: about 15 to 20 hou
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `stage6-project-brief.md`
+- `check-draft-run1.txt`
+- `check-draft.txt`
+- `check-run1.txt`
+- `check-run2.txt`
 - `check_package.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `draft-with-mistakes/` (63 files)
+- `heartbeat_check.py`
+- `stage6-example/` (63 files)
+- `stage6-project-brief.md`
 
 ## Steps
 
@@ -44,6 +49,19 @@ The lab uses these files. Some come with this folder; others you create as you w
 4. Hand in the package, the checker output, your platform versions, and your hardware.
 
 **Rubric:** the same six questions as every stage, each scored 0, 1, or 2.
+
+## About this kit
+
+- `../stage6-project-brief.md`: brief and hand-in checklist.
+- `stage6-example/`: the ExampleVet worked example, assembled from the real outputs of P6-V1 to P6-V7 (+ the detector heartbeat check and its tests, built for this package). Passes all checks.
+- `draft-with-mistakes/`: the same package with nine typical mistakes. Fix it until the checker passes, and explain each fix.
+- `check_package.py`: checks structure, cross-references and evidence, not quality. Needs Python 3 + PyYAML (`pip install pyyaml`).
+- `heartbeat_check.py`: the detector heartbeat alert.
+- `check-run1.txt`, `check-run2.txt`, `check-draft-run1.txt`, `check-draft.txt`: reference runs.
+
+```bash
+python3 check_package.py stage6-example --today 2026-11-04
+```
 
 ## You're done when
 

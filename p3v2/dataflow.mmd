@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph INTERNET["Internet (untrusted)"]
+    client["Clients<br/>(browser)"]
+    pay["Payment provider<br/>(third party)"]
+    contractor["IT contractor<br/>(remote)"]
+  end
+  subgraph CLOUD["Cloud provider"]
+    subgraph VM["vetapp01 (cloud VM)"]
+      nginx["nginx<br/>:80/:443"]
+      app["Booking & records app"]
+      db[("PostgreSQL<br/>127.0.0.1:5432")]
+      redis[("Redis session cache<br/>0.0.0.0:6379 · no password")]
+    end
+    bucket[("Backup bucket")]
+    email["Email (SaaS)"]
+  end
+  subgraph CLINIC["Clinic network (two sites, VPN)"]
+    pcs["Front-desk PCs"]
+    tablets["Exam tablets<br/>(staff Wi-Fi)"]
+  end
+  guest["Guest Wi-Fi"]
+
+  client -- "1 bookings, contact details (HTTPS)" --> nginx
+  pcs -- "2 client records (HTTPS)" --> nginx
+  tablets -- "3 treatment notes (HTTPS)" --> nginx
+  nginx --> app
+  app -- "4 SQL: records" --> db
+  app -- "5 session tokens" --> redis
+  client -. "6 card details (provider's hosted page)" .-> pay
+  pay -. "7 payment result (token)" .-> app
+  app -- "8 reminders" --> email
+  db -- "9 nightly backup (API key on VM)" --> bucket
+  contractor -- "10 SSH admin" --> VM
+
+  classDef boundary stroke:#BE412B,stroke-width:3px,stroke-dasharray: 6 4
+  classDef risky fill:#F8D9D3,stroke:#BE412B,stroke-width:2px
+  class INTERNET,CLOUD,CLINIC,VM boundary
+  class redis risky

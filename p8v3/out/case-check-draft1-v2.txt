@@ -1,0 +1,19 @@
+PASS  all sections present and filled
+FAIL  every time is ISO-8601 UTC with Z (22 times)
+      .opened_utc=2026-11-05 00:41:00+00:00; .detection.raised_utc=2026-11-05 00:40:00+00:00
+FAIL  lists hold plain text (no YAML accidents)
+      not text: ['scope[0]']
+PASS  status is a lifecycle state; severity has a rationale
+PASS  evidence register: 7 items, every hash verifies
+PASS  every timeline entry and finding cites evidence that is in the register
+PASS  every finding states its confidence
+PASS  timeline is in time order
+PASS  every action has an owner named in ownership, a due time and a status
+FAIL  every escalation trigger present in the record has an escalation entry
+      no escalation for: ['audit logging disabled', 'credentials stolen']
+PASS  decisions record who and why
+PASS  investigator activity explains every audit record added since collection (2 new)
+PASS  handover: from, to, state, next actions, open questions, risks
+PASS  unknowns and closure criteria stated
+
+11/14 checks passed

@@ -1,0 +1,10 @@
+2026-11-05T20:43:53.229Z SETUP done (setup key AKIDLABSETUP0002; clinicadmin shell + key; not part of the incident)
+2026-11-05T20:43:56.232Z S1 identity: SSH login clinicadmin from 127.0.0.66 with a leaked key (T1078)
+2026-11-05T20:43:57.235Z S2 endpoint: discovery (id, uname) (T1033, T1082)
+2026-11-05T20:43:59.238Z S3 endpoint: persistence, second key added to clinicadmin's authorized_keys (T1098.004)
+2026-11-05T20:44:01.242Z S4 endpoint: read /etc/examplevet/backup.env (T1552.001)
+2026-11-05T20:44:04.245Z S5 network: 3 DNS beacons to sync.cdn-relay.example (T1071.004)
+2026-11-05T20:44:06.396Z S6 cloud: stolen key downloads appointments-2026-10.csv (T1530)
+2026-11-05T20:44:09.659Z S7 cloud: stolen key creates a new access key for backup-job (T1098.001)
+2026-11-05T20:44:12.931Z S8 cloud: stolen key deletes the audit trail (T1685.002)
+2026-11-05T20:44:15.163Z END

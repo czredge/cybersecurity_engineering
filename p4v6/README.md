@@ -16,15 +16,15 @@ Your lab VM with OpenTofu, checkov, and moto (a local AWS emulator). No cloud ac
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `cloud-worksheet.md`
 - `cloud_review.py`
-- `main.tf`
-- `main-fixed.tf`
-- `exceptions.csv`
 - `console_change.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `deploy/` (2 files)
+- `exceptions.csv`
+- `main-fixed.tf`
+- `outputs/` (10 files)
 
 ## Steps
 
@@ -41,10 +41,6 @@ cd deploy && tofu init && tofu apply
 3. Fix `main.tf`, then plan, apply, and review again, until only accepted exceptions remain. `main-fixed.tf` is the reference.
 4. Triage the remaining checkov findings, and record each decision in `exceptions.csv`.
 5. Make a console change with `python3 console_change.py`. Show that both `cloud_review.py` and `tofu plan` catch it.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

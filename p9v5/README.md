@@ -16,16 +16,17 @@ Your P9-V3 control set and P9-V4 detection map. Time: about 75 minutes, includin
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `assumptions.yaml`
-- `opmodel.py`
-- `calendar.yaml`
-- `sensitivity.py`
 - `backup_fresh.py`
+- `calendar.yaml`
 - `OPERATING-PLAN.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `opmodel.py`
+- `out/` (15 files)
+- `sensitivity.py`
+- `sensitivity_v1.py`
+- `WORKSHEET.md`
 
 ## Steps
 
@@ -38,9 +39,20 @@ The options below are the ones used in the video.
 5. Check that what the plan assumes is running really is, for example with `python3 backup_fresh.py`.
 6. Write `OPERATING-PLAN.md` on one page: the choice, the cost, what's accepted, and what you'll measure next.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+| File | What it is |
+|---|---|
+| `assumptions.yaml` | 23 numbers: value, unit, label (measured/estimated/assumed), source, low–high range |
+| `opmodel.py` | the plan computed from the assumptions: labour, coverage scenarios A/B/C, year 1 and 2+, REQ-06 coverage over a simulated week. `key=value` arguments to try changes (e.g. `pages_per_week=10`) |
+| `sensitivity.py` | one-at-a-time swings, then pairs (v2). `sensitivity_v1.py` only did one at a time |
+| `backup_fresh.py` | DET-018: newest backup per repository must be < 26 h old |
+| `calendar.yaml` | 12 recurring tasks, owners, proof |
+| `OPERATING-PLAN.md` | the plan for the Practice owner |
+| `out/` | every real run and measurement: restore drill, pipeline pass time, backup schedule finding, CHG-0114 diff |
+
+Run: `python3 opmodel.py && python3 sensitivity.py && python3 backup_fresh.py`
+Lab change left in place: CHG-0114 (the Stage 5 start script starts cron). Two backups were written today.
 
 ## You're done when
 

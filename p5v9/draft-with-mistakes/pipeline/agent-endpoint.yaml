@@ -1,0 +1,28 @@
+# agent-endpoint.yaml: agent on the front-desk PC (pc-frontdesk). Ships process-execution records from auditd.
+receivers:
+  file_log/audit:
+    include: [/var/log/audit/audit.log]
+    start_at: end
+    include_file_path: true
+    storage: file_storage
+    resource: {event.dataset: auditd.exec}
+extensions:
+  file_storage: {directory: /home/student/labs/cybersecurity_engineering/p5v3/state/endpoint}
+processors:
+  filter/exec_only:                      # keep our rule's SYSCALL record AND the untagged records that carry the details
+    logs:                                # (auditd puts the key only on SYSCALL; arguments are in EXECVE, the command line in PROCTITLE)
+      log_record:
+        - 'not (IsMatch(body, "endpoint_exec") or IsMatch(body, "^type=(EXECVE|PROCTITLE) "))'
+  resource:
+    attributes:
+      - {key: host.name, value: pc-frontdesk, action: upsert}
+      - {key: host.role, value: endpoint, action: upsert}
+      - {key: collector.method, value: agent, action: upsert}
+  batch: {timeout: 1s}
+exporters:
+  otlp_grpc: {endpoint: 127.0.0.1:4317, tls: {insecure: true}}
+service:
+  extensions: [file_storage]
+  pipelines:
+    logs: {receivers: [file_log/audit], processors: [filter/exec_only, resource, batch], exporters: [otlp_grpc]}
+  telemetry: {logs: {level: warn}, metrics: {level: none}}

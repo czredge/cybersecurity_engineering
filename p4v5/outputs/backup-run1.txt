@@ -1,0 +1,3 @@
+/srv/examplevet/lab45/share/treatments does not exist, skipping
+restic backup exit code: 0
+restic check: ok

@@ -1,0 +1,18 @@
+# agent-2.yaml: site 2. Tails run/site2.log, persistent queue (P5-V6), ships to the load balancer, not to a gateway.
+receivers:
+  file_log: {include: [/home/student/labs/cybersecurity_engineering/p6v7/run/site2.log], start_at: end, storage: file_storage/offsets}
+extensions:
+  file_storage/offsets: {directory: /home/student/labs/cybersecurity_engineering/p6v7/run/state2/offsets, create_directory: true}
+  file_storage/queue: {directory: /home/student/labs/cybersecurity_engineering/p6v7/run/state2/queue, create_directory: true}
+processors:
+  batch: {timeout: 200ms, send_batch_size: 100}
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:4600
+    tls: {insecure: true}
+    sending_queue: {enabled: true, storage: file_storage/queue}
+    retry_on_failure: {enabled: true, initial_interval: 1s, max_interval: 5s}
+service:
+  extensions: [file_storage/offsets, file_storage/queue]
+  pipelines: {logs: {receivers: [file_log], processors: [batch], exporters: [otlp_grpc]}}
+  telemetry: {logs: {level: info}, metrics: {level: none}}

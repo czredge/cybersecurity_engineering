@@ -1,0 +1,40 @@
+id: DET-002
+name: Brute force against the booking portal (threshold)
+type: behaviour
+version: 1
+status: ACTIVE (lab)
+purpose: Notice password guessing against portal accounts while it is happening.
+scenario: An outside attacker guesses passwords for one account from one address (INC-0042 pattern).
+protected_assets: [vetapp01 booking portal accounts]
+attack:
+  - {id: T1110, rationale: "many failed logins in a short time from one source is the observable part of guessing"}
+telemetry:
+  sources: [logs_auth (portal events)]
+  fields: ["@timestamp", event.action, source.ip]
+  freshness: stored within 60 s; rule every 5 min over 15 min
+  health_check: coverage.py checks login_failure events present and source.ip populated
+logic: ≥ 10 login_failure events from one source.ip within any 60-second window (sliding window).
+assumptions: [source.ip identifies the client (false behind a proxy, see DET-004 v6)]
+tests:
+  positive:
+    - {id: B1, case: 10 failures in 54 s, result: pass, evidence: evidence/validate-r23.txt}
+    - {id: C1, case: INC-0042 real replay (29 failures in 60 s), result: pass, evidence: tests/compare-2026-11-04.txt}
+    - {id: C2, case: same attack from an address in no feed, result: pass, evidence: tests/compare-2026-11-04.txt}
+  negative:
+    - {id: B2, case: 9 failures in 30 s, result: pass, evidence: evidence/validate-r23.txt}
+    - {id: C4, case: staff typo from a clinic PC, result: pass, evidence: tests/compare-2026-11-04.txt}
+    - {id: B3, case: 10 failures over 61 s, result: blind spot (no alert by design), evidence: evidence/validate-r23.txt}
+false_positives: ["a misconfigured client retrying a stored password [expected, not measured]"]
+exclusions: []
+blind_spots: [slow guessing below 10/min, many sources (B4), password spraying (one failure per account)]
+severity: medium
+severity_rationale: Guessing is not yet access; DET-003 raises it when a success follows.
+investigation: [source address reputation (DET-006), which accounts were targeted, any success from the source]
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [proxy or NAT changes, portal login changes, noise above 1/day for 7 days]
+cost:
+  - "data: logs_auth ≈ 49 kB/day [measured, P7-V10]"
+  - "noise: 0 alerts on 120 days of generated background [measured, P7-V4]"
+usefulness:
+  - "1 true positive (INC-0042) [measured]"

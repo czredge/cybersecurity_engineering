@@ -1,0 +1,7 @@
+account      SSH login            password  groups               sudo                           SSH keys         MFA
+extit        yes                  locked    clinicstaff          none                           1 unrestricted   -
+extit-adm    yes                  locked    role-admins          ALL (no password)              1 unrestricted   TOTP
+alice        yes                  locked    clinicstaff,role-web only: journalctl, systemctl    none             -
+clinicadmin  no (expired)         locked    -                    none                           none             -
+dana         no (expired)         locked    -                    none                           none             -
+backupsvc    yes                  locked    svc-accounts         none                           1 restricted     -

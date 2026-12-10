@@ -1,0 +1,42 @@
+F6    boundary     pay → web crosses payment-provider → cloud with auth=none, enc=tls (webhook: deposit paid for order ID)
+                   breaks: integrity of deposits (REQ-09 scope); any boundary needs authentication
+F4    third-party  ['A3', 'A4'] to llm-provider with no agreement: question + client's name, phone, pets and appointment history as context
+                   breaks: N1 (client data), REQ-10 scope; Privacy lead must approve
+SPOF  dependency   dns (clinic-northside): losing it stops P2 clinical records at all 3 sites: northside, riverside, eastgate
+                   breaks: REQ-01 (clinical history at every clinic within 1 h)
+SPOF  dependency   srv (clinic-northside): losing it stops P2 clinical records at all 3 sites: northside, riverside, eastgate
+                   breaks: REQ-01 (clinical history at every clinic within 1 h)
+SPOF  dependency   P2 at riverside depends on another site: ['dns', 'srv', 'vpn']
+                   breaks: REQ-01, REQ-13 (Eastgate)
+SPOF  dependency   P2 at eastgate depends on another site: ['dns', 'srv', 'vpn']
+                   breaks: REQ-01, REQ-13 (Eastgate)
+CMODE common-mode  A6 lives on ['bucket', 'srv']; control of ['srv'] can destroy every copy
+                   breaks: REQ-05 (no single account can delete backups)
+CYCLE recovery     rebuilding srv needs ['S1', 'S2', 'S3'], which are stored on srv
+                   breaks: REQ-01, REQ-04 (restore can't start)
+PATH  attack path  client (internet) reaches db ['A3'] with no hop needing two factors
+                   path: client [F1 password] → web [F2 none] → assistant [S6 SELECT all rows (F3)] → db
+                   breaks: REQ-10 (only the client's own data)
+PATH  attack path  client (internet) reaches db ['A3'] with no hop needing two factors
+                   path: client [F1 password] → web [F7 password] → db
+                   breaks: N1
+PATH  attack path  client (internet) reaches db ['A3'] with no hop needing two factors
+                   path: client [F5 none] → pay [F6 none] → web [F2 none] → assistant [S6 SELECT all rows (F3)] → db
+                   breaks: REQ-10 (only the client's own data)
+PATH  attack path  client (internet) reaches db ['A3'] with no hop needing two factors
+                   path: client [F5 none] → pay [F6 none] → web [F7 password] → db
+                   breaks: N1
+PATH  attack path  pay (payment-provider) reaches db ['A3'] with no hop needing two factors
+                   path: pay [F6 none] → web [F2 none] → assistant [S6 SELECT all rows (F3)] → db
+                   breaks: REQ-10 (only the client's own data)
+PATH  attack path  pay (payment-provider) reaches db ['A3'] with no hop needing two factors
+                   path: pay [F6 none] → web [F7 password] → db
+                   breaks: N1
+DETECT detection    srv logs reach siem after up to 24 h
+                   breaks: REQ-06 (detect within 15 min)
+DETECT detection    web logs reach siem after up to 24 h
+                   breaks: REQ-06 (detect within 15 min)
+DETECT detection    bastion logs reach siem after up to 24 h
+                   breaks: REQ-06 (detect within 15 min)
+
+17 findings · boundary 1 · third-party 1 · dependency 4 · common-mode 1 · recovery 1 · attack path 6 · detection 3

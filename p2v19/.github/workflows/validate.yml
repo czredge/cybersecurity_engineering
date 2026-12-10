@@ -1,0 +1,19 @@
+name: validate
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openssh-server ansible-core ansible-lint
+      - name: Syntax check
+        run: ansible-playbook --syntax-check ssh-hardening.yml rollback.yml
+      - name: Lint
+        run: ansible-lint ssh-hardening.yml rollback.yml
+      - name: Validate the sshd config itself (check mode does not run validate)
+        run: sudo /usr/sbin/sshd -t -f files/20-stage2.conf

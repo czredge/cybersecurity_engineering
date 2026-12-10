@@ -1,0 +1,90 @@
+# ExampleVet 2027 decision log (FICTIONAL). One record per decision. Evidence cites a file and the exact text it must contain.
+# status: proposed (awaiting the decider) · decided · superseded. Decider must hold the authority in appetite.yaml for the risk level or spend.
+- id: DR-001
+  title: "How pages are answered out of hours"
+  status: proposed
+  decider: Practice owner
+  why_this_decider: "year-2 cost above $25,000 in options B and C (N2: over $25k, the owner decides)"
+  options:
+    - {name: "A business hours only", cost_year2: 16566, consequence: "REQ-06 met 31% of the week; worst wait 62 h"}
+    - {name: "B supplier 24/7 on-call", cost_year2: 30966, consequence: "REQ-06 met; ack SLA 30 min (assumed)"}
+    - {name: "C managed detection (MDR)", cost_year2: 23696, consequence: "REQ-06 met; provider sees logs with client data (privacy review needed)"}
+  recommendation: "C, if the MDR quote is under the break-even against the supplier's real quote"
+  evidence:
+    - {claim: "A meets REQ-06 31% of the week", file: p9v5/out/opmodel-run3.txt, contains: "31%"}
+    - {claim: "worst wait 62 h", file: p9v5/out/opmodel-run3.txt, contains: "worst 62 h"}
+    - {claim: "C year 2 $23,696", file: p9v5/out/opmodel-run3.txt, contains: "23,696"}
+    - {claim: "break-even at $1,200/month is $16,870", file: p9v5/out/breakeven.txt, contains: "16,870"}
+  consequences: "if A: exception EX-001 needed (REQ-06, K3 High)"
+  review: "2026-12-04, when both quotes are in"
+- id: DR-002
+  title: "Approve the 2027 control set"
+  status: proposed
+  decider: Practice owner
+  why_this_decider: "spend $17,995 of the $18,000 budget"
+  options:
+    - {name: "14 controls chosen by choose.py v2 + C06", cost_year1: 17995, consequence: "every MUST requirement satisfied; 0 risks above appetite (model)"}
+    - {name: "choose.py v1 set", cost_year1: 16975, consequence: "drops C01 and C07, which REQ-08 and REQ-10 require"}
+  recommendation: "the v2 set plus C06 printed sheets ($200)"
+  evidence:
+    - {claim: "v2 set costs $17,795", file: p9v3/out/choose-v2-18000.txt, contains: "cost $17,795"}
+    - {claim: "MUST minimum $16,750", file: p9v3/out/choose-v2-15000.txt, contains: "$16,750"}
+    - {claim: "C01 tested 5/5", file: p9v3/out/mfa-run2.txt, contains: "PASS vetadmin key only"}
+    - {claim: "8 of 14 chosen controls untested", file: p9v3/CONTROLS.md, contains: "8 of the 14 chosen controls are untested"}
+  consequences: "every residual rating assumes the untested controls work; each owner runs its acceptance test"
+  review: "2027-03-01 (Eastgate gate, REQ-13)"
+- id: DR-003
+  title: "Fund recovery secrets held off the server (C04, $340)"
+  status: proposed
+  decider: Practice owner
+  why_this_decider: "over budget by $135; risk K1 is Very high, so it can't be accepted below the owner"
+  options:
+    - {name: "fund C04", cost_year1: 340, consequence: "the server can be rebuilt without anything stored on it"}
+    - {name: "don't fund", cost_year1: 0, consequence: "rebuild may stall; clinics read local copies (C05) meanwhile"}
+  recommendation: "fund it: $340 removes the recovery cycle P9-V2 found"
+  evidence:
+    - {claim: "rebuild needs secrets stored on the server", file: p9v2/out/review-run4-v3.txt, contains: "rebuilding srv needs"}
+  consequences: "budget $18,135 if funded with C06"
+  review: "with DR-002"
+- id: DR-004
+  title: "Client identifiers sent to the model provider"
+  status: proposed
+  decider: Privacy lead
+  why_this_decider: "personal data to a third party (N9); the Privacy lead owns the assessment"
+  options:
+    - {name: "agreement + minimisation (C09)", cost_year1: 1500, consequence: "lawful basis documented; names and phones not sent"}
+    - {name: "minimisation only: send no identifiers", cost_year1: 0, consequence: "the assistant can't greet by name; provider sees questions only"}
+    - {name: "delay the assistant", cost_year1: 0, consequence: "launches after 1 March without the assistant"}
+  recommendation: "minimisation only, now; add an agreement before any identifier is sent"
+  evidence:
+    - {claim: "F4 sends name, phone, pets and history", file: p9v2/design.yaml, contains: "client's name, phone, pets and appointment history"}
+    - {claim: "no requirement covered it", file: p9v3/CONTROLS.md, contains: "No P9-V1 requirement covers this"}
+  consequences: "new requirement REQ-14 (see DR-005)"
+  review: "before the assistant launches"
+- id: DR-005
+  title: "Requirement changes found later in the stage"
+  status: proposed
+  decider: Practice manager
+  why_this_decider: "wording changes to requirements she owns; no change in risk"
+  options:
+    - {name: "amend REQ-05 and add REQ-14", consequence: "acceptance tests match how the controls work; the provider gap is covered"}
+    - {name: "leave as written", consequence: "REQ-05's test can't pass (an overwrite adds a version); the provider gap stays unowned"}
+  recommendation: "REQ-05 acceptance: the original stays readable after 3 of 3 attempts. REQ-14: no client identifier leaves for a model provider without a signed agreement"
+  evidence:
+    - {claim: "overwrite adds a new version, original survives", file: p9v3/out/lock-run1.txt, contains: "still readable after 3 attempts: True"}
+  consequences: "re-run reqcheck.py on the amended set"
+  review: "2026-11-20"
+- id: DR-006
+  title: "Supplier design v0.9"
+  status: decided
+  decider: Practice owner
+  why_this_decider: "the design affects every critical asset"
+  options:
+    - {name: "build v0.9 as drawn", consequence: "breaks all 5 requirements it touches"}
+    - {name: "return for v1.0 against the 7 root causes", consequence: "about 4 weeks' delay [assumed]"}
+  recommendation: "return it"
+  evidence:
+    - {claim: "2 of 7 claims hold", file: p9v2/out/verify-run2.txt, contains: "2/7 claims"}
+    - {claim: "20 findings as built", file: p9v2/out/review-run3-as-built.txt, contains: "20 findings"}
+  consequences: "v1.0 must show what REVIEW.md asks for each root cause"
+  review: "on receipt of v1.0"

@@ -1,0 +1,5 @@
+id,alert,detects,threshold,fault_test,alert_text,evidence,healthy_evidence,true_condition
+H1,ingestion lag,delayed,p95 written→stored > 5 s,processor v2 at 10000/s,LAG,evidence/ops-run2-v2.txt,evidence/ops-run4-v3.txt,
+H2,backlog growing,delayed,grows 3 samples and > 5 MB,processor v2 at 10000/s,BACKLOG,evidence/ops-run2-v2.txt,evidence/ops-run4-v3.txt,
+H3,storage behind collection,missing,stored < 90% of collected for 3 samples,processor v2 at 10000/s,STALLED,evidence/ops-run2-v2.txt,evidence/ops-run4-v3.txt,
+H4,disk headroom,capacity,< 24 h at the peak rate,any run at 10000/s,DISK,evidence/ops-run2-v2.txt,evidence/ops-run4-v3.txt,yes: true in both runs (capacity.md C2)

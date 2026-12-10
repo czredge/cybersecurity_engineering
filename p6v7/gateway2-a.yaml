@@ -1,0 +1,13 @@
+# gateway2-a.yaml: as gateway-a.yaml, plus a maximum connection age. Every client connection is closed (gracefully, with
+# GOAWAY) after ~10 s, so clients reconnect through the load balancer and spread across the gateways again.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4611
+        keepalive: {server_parameters: {max_connection_age: 10s, max_connection_age_grace: 5s}}
+exporters:
+  file: {path: /home/student/labs/cybersecurity_engineering/p6v7/run/out-a.jsonl, append: true, flush_interval: 100ms}
+service:
+  pipelines: {logs: {receivers: [otlp], exporters: [file]}}
+  telemetry: {logs: {level: warn}, metrics: {level: none}}

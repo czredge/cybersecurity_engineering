@@ -1,0 +1,31 @@
+
+== 1. Attacker downloads the encryptor from 198.51.100.10 ==
+HTTP 200, 872 bytes
+
+== 2. Defender blocks the IP (IOC from yesterday's report) ==
+curl: (28) Connection timed out after 3002 milliseconds
+HTTP 000, 0 bytes
+blocked (exit 28)
+
+== 3. Attacker moves to 198.51.100.11 (cost: one address) ==
+HTTP 200, 872 bytes
+
+== 4. Defender checks the hash against the blocklist ==
+BLOCK  dl/enc.sh  sha256 46a18a566891e100…  known bad
+
+== 5. Attacker adds one comment line (cost: seconds) ==
+pass   dl/enc.sh  sha256 25c42b4eaabe851d…  not on the list
+
+== 6. It runs. Behavior detection doesn't care about the IP or the hash ==
+files changed in the last 5 min: 37   *.age files: 36   ransom notes: 1
+ALERT  possible ransomware in /srv/examplevet/lab7/share: isolate the host, then call the incident lead
+
+== 7. But behavior detection has costs too: a legitimate records migration ==
+files changed in the last 5 min: 36   *.age files: 0   ransom notes: 0
+ALERT  possible ransomware in /srv/examplevet/lab7/share: isolate the host, then call the incident lead
+
+== 8. And an attacker can adapt: slow, new extension, no note ==
+encrypted 15 files this run (lab simulation)
+files changed in the last 5 min: 15   *.age files: 0   ransom notes: 0
+OK
+files left to encrypt: 21 of 36  (at 15 per 5 min)

@@ -1,0 +1,2 @@
+{"rule": "R1 cron change", "time": "2026-11-04T20:09:47-05:00", "user": "root", "process": "/usr/bin/crontab", "paths": "/var/spool/cron/crontabs/vetadmin", "events": 1, "host": "vm"}
+{"rule": "R5 correlated", "time": "2026-11-03T09:56:38-05:00", "severity": "critical", "user": "alice", "source": "198.51.100.23", "why": "R3 sequence + intel (clinicsec-isac;community-blocklist;vendorx, confidence 90)", "host": "vetapp01"}

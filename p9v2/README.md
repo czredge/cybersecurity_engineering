@@ -16,16 +16,18 @@ Your P9-V1 requirements and the lab VM. Time: about 90 minutes, including the vi
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `design.yaml`
-- `verify.py`
 - `diagram.py`
-- `review.py`
-- `TRIAGE.md`
+- `out/` (13 files)
 - `REVIEW.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `review.py`
+- `review_v1.py`
+- `review_v2.py`
+- `TRIAGE.md`
+- `verify.py`
+- `WORKSHEET.md`
 
 ## Steps
 
@@ -39,9 +41,22 @@ The options below are the ones used in the video.
 6. Change the design, re-run, and see what disappears and what doesn't.
 7. Write `REVIEW.md`: findings, root causes, the requirement each breaks, and what the next version must show.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+| File | What it is |
+|---|---|
+| `design.yaml` | the supplier's design as a model: zones, components, flows, credentials, dependencies, restore needs, processes, monitoring, and claims about existing systems |
+| `verify.py` | runs each claim's check against the lab (2/7 true) |
+| `review.py` | failure paths: boundaries, third parties, SPOFs, common-mode, recovery cycles, attack paths, detection. `--as-built VERIFY.txt` applies false claims (v2) |
+| `review_v1.py`, `review_v2.py` | v1 reviewed as drawn and showed only the shortest path per pair; v2 ignored a credential's rights (a grant scoped to the client's own rows still counted as full reach). v3 honours scoped grants on both credentials and flows |
+| `out/design-scoped-grant.yaml`, `out/mutation-scoped-grant.txt` | worksheet step 6, done: scoping the assistant's grant removes 3 paths (v3); the LLM data finding stays |
+| `diagram.py` | generates the data-flow diagram from the same model (`out/design-as-built.png`/`.svg`) |
+| `TRIAGE.md` | the 9 attack paths read by hand: 4 real, 1 existing residual, 4 model artefacts |
+| `REVIEW.md` | the review memo: 7 root causes, what each breaks, what the next version must show |
+| `out/` | every real run |
+
+Run: `python3 verify.py design.yaml > v.txt; python3 review.py design.yaml --as-built v.txt; python3 diagram.py design.yaml d.dot --highlight out/findings.yaml --as-built && dot -Tpng d.dot -o d.png`
+The verify checks read the course lab VM's files; on your own lab, change the check commands.
 
 ## You're done when
 

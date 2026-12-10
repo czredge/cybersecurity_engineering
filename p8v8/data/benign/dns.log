@@ -1,0 +1,6 @@
+Nov  4 19:52:52 dnsmasq[180]: 2 127.0.0.1/54548 query[A] booking.examplevet.example from 127.0.0.1
+Nov  4 19:52:52 dnsmasq[180]: 2 127.0.0.1/54548 config booking.examplevet.example is 10.40.20.5
+Nov  4 19:53:08 dnsmasq[356]: 2 127.0.0.1/59943 query[A] booking.examplevet.example from 127.0.0.1
+Nov  4 19:53:08 dnsmasq[356]: 2 127.0.0.1/59943 config booking.examplevet.example is 10.40.20.5
+Nov  4 20:09:52 dnsmasq[214]: 2 127.0.0.1/33655 query[A] booking.examplevet.example from 127.0.0.1
+Nov  4 20:09:52 dnsmasq[214]: 2 127.0.0.1/33655 config booking.examplevet.example is 10.40.20.5

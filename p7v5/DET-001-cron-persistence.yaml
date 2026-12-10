@@ -1,0 +1,79 @@
+# DET-001 detection specification (v4: validated in P7-V5 under SIM-2026-011; logic in r1.py v2, health rule R0 in health.py). Written before any detection logic. Lint: python3 spec_lint.py DET-001-cron-persistence.yaml
+id: DET-001
+name: New or changed cron job on a server
+version: 4
+status: validated (lab), with 1 accepted false positive and 3 open blind spots
+purpose: >
+  Notice when a scheduled job is added or changed on an ExampleVet server outside a package install or an approved change,
+  so persistence is found before the job runs on its next schedule.
+hypothesis: >
+  An attacker with a foothold on vetsrv01 (e.g. after the INC-0042-style account takeover or a vulnerable web app) adds a cron job
+  to keep access or run code as root, using any tool: crontab, a shell redirect, a script, or by writing a spool file directly.
+threat_scenario: Persistence after initial access on the file share / booking server.
+protected_assets: [vetsrv01]
+attack:
+  - id: T1053.003
+    rationale: "Scheduled Task/Job: Cron. P7-V1 showed every procedure changes a cron location (4 of 4); the crontab tool appears in 1 of 4."
+required_telemetry:
+  - source: auditd.file
+    events: "write or attribute change under the cron locations (open for write, rename/renameat/renameat2, link/linkat, symlink/symlinkat, chmod/fchmodat, chown, xattr, truncate)"
+    paths: [/etc/crontab, /etc/cron.d, /etc/cron.hourly, /etc/cron.daily, /etc/cron.weekly, /etc/cron.monthly, /var/spool/cron]
+    fields: ["@timestamp", file.path, user.id, process.executable]
+    freshness: stored within 60 s; rule runs at least every 5 min
+    health: "R0 (health.py) alerts when cron_file rules are removed or auditd stops; R1 results inside a gap are unknown"
+expected_benign:
+  description: package installs and upgrades (writer dpkg, as root), and approved admin changes in a change window
+  evidence: out/baseline-cron-changes.txt
+  measured: "13 package writes to cron locations on 5 days in 12 days of package history, plus 1 admin change (lab host; not production)"
+logic_outline: >
+  Group cron-location events by process: one change per writing process. Alert unless the process is the package manager
+  (process.executable is /usr/bin/dpkg) or every final file (rename destinations, else written files) matches an approved change record.
+assumptions:
+  - auditd runs on every protected asset, and its rules survive reboot (checked continuously by R0, not assumed)
+  - the package-manager exclusion can't be abused without root, and root can also stop auditd (see blind_spots)
+tests:
+  positive: [P1 crontab tool as a user, P2 shell redirect into /etc/cron.d, P3 script appends /etc/crontab, P4 direct write to another user's spool file,
+             P5 mv into /etc/cron.d, P6 install script into cron.hourly, P7 hard link, P8 symlink, P9 approved change outside its window]
+  negative: [package install that ships a cron file (P7-V4 N2/N4, sysstat), approved admin change in its window (P7-V4 N3), read-only access + crontab -l, touch, writes outside cron paths]
+  missing_telemetry: ["M1 rules removed, M2 auditd stopped (expected result unknown + R0 gap alert)"]
+  evidence: "out/evaluate-run3.txt (11 pass, 1 fail accepted, 2 unknown); out/health-run3.txt (2 gaps found); out/run2/ (before the fix)"
+false_positives_and_exclusions: [config-management runs outside a change window, an admin editing their own crontab,
+  "touch of a cron file (timestamp only): ACCEPTED, audit can't tell open-for-write from a content change; excluding by program name would be an easy evasion; rare"]
+blind_spots: [root stopping auditd first (T1685; now visible as an R0 gap, not invisible), systemd timers (T1053.006), cron jobs added inside containers,
+  "while auditd is down the kernel writes audit records to the kernel log only (seen in run 2), which the pipeline doesn't collect"]
+severity: high
+severity_rationale: Root-level persistence on the server that holds client records; one event is enough to investigate.
+investigation:
+  - who: user.id, audit login ID (auid), and the parent process chain
+  - what: the new or changed line(s) in the file; the command it runs and whether that file exists
+  - when: does it match a package install (dpkg.log) or a change record?
+  - scope: same change on other servers; any execution of the job (cron PAM sessions, process starts)
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [new server OS or cron implementation, change to package tooling, a miss in testing or an incident, ATT&CK update to T1053]
+cost:
+  assumption: "cron locations change rarely: ~13 events per 12 days here [measured on the lab host]; < 1 MB/day [estimated]"
+  usefulness_evidence: "validation only: 9/9 positive procedures detected, 1 false positive in 5 negatives (accepted); production usefulness not yet measured"
+change_requests:
+  - id: CR-1
+    for: required paths
+    request: add auditd watches (-p wa) for every required path, incl. cron.hourly/daily/weekly/monthly (P7-V1 watched only three)
+    owner: Security
+    due: 2026-11-18
+    status: closed 2026-11-04 (out/audit-rules.txt)
+  - id: CR-2
+    for: schema documentation
+    request: add @timestamp and process.executable rows for auditd.file to schema-mapping.csv (the parser already emits them; golden sample proves it)
+    owner: Security
+    due: 2026-11-11
+    status: closed 2026-11-04 (env/schema-mapping.csv)
+  - id: CR-3
+    for: filter
+    request: re-test Stage 5 filter F2 against DET-001; F2 drops cron PAM sessions (the job's execution evidence). Option keep cron sessions 30 days.
+    owner: Security
+    due: 2026-11-25
+    status: open
+notes:
+  - "v1 required process.parent.executable: auditd records only the parent PID; the parent program needs process-tree enrichment. Moved to investigation."
+  - "v3 (r1.py v1) listed only the syscalls earlier procedures used: mv (renameat2), ln and ln -s (linkat, symlinkat) were missed in SIM-2026-011 run 2; fixed in v4."
+  - "v1 watched three cron locations; the baseline shows legitimate changes in /etc/cron.daily too, so attackers can use it as well."

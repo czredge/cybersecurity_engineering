@@ -1,0 +1,18 @@
+budget $25,000 · 256 affordable combinations searched
+chosen: C01 C03 C04 C05 C07 C08 C09 C10 C11 C13 C14 C15 C16 C18 C19 C20 · cost $19,635 · above appetite: 0 · total residual 40
+untested in the chosen set: C04 C05 C08 C09 C13 C15 C16 C18 C19 C20
+left out: C02 $380 C06 $200 C12 $9,600 C17 $950
+
+risk inherent       residual       controls
+K1   15 Very high    3 Low         C03 C04 C05 C13
+K2   12 High         4 Low         C05 C13
+K3   15 Very high    3 Low         C01 C11 C15 C16
+K4    6 Medium       4 Low         C20
+K5   10 High         5 Medium      C19
+K6   12 High         3 Low         C07 C08 C09
+K7    8 Medium       4 Low         C08
+K8    8 Medium       3 Low         C18
+K9    2 Low          2 Low         -
+K10  12 High         4 Low         C05 C14
+K11  15 Very high    3 Low         C03 C04 C11
+K12   6 Medium       2 Low         C10

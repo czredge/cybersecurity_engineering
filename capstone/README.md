@@ -16,13 +16,16 @@ Stages 1 to 9 complete, with their projects. Time: about 30 to 40 hours, plus th
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `index.yaml`
-- `CANNOT.md`
+- `attack-ids-v20.tsv`
+- `capstone-check-draft-run1.txt`
+- `capstone-check-run1.txt`
+- `capstone-check-run2.txt`
+- `capstone-example/` (42 files)
 - `capstone_check.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `demo/` (29 files)
+- `draft-with-mistakes/` (42 files)
 
 ## Steps
 
@@ -50,6 +53,20 @@ The lab uses these files. Some come with this folder; others you create as you w
 8. Present in fifteen minutes: the organization and what matters, what you built and how you know it works, the demonstration (expected against observed), what it can't detect or prevent and what fixing that would cost, and the decisions you need from the owner.
 
 **Assessment:** the same six questions as every stage (understanding, implementation, verification, troubleshooting, communication, and judgment), plus honesty. A short, real list of what you can't catch beats a long list of what you claim to.
+
+## About this kit
+
+| Path | What it is |
+|---|---|
+| `capstone_check.py` | 13 checks against the brief; `attack-ids-v20.tsv` validates technique IDs |
+| `capstone-example/` | ExampleVet, assembled from Stages 2–9: 10 deliverables + the SIM-2026-015 demonstration (13/13) |
+| `draft-with-mistakes/` | the example with 8 planted mistakes (5/13, all caught) |
+| `demo/` | the demonstration: plan, `demo.py`, `restart_and_report.py`, pipeline v3 (`pipeline.py`) and P9-V4's (`pipeline_p9v4.py`), `watchdog.sh`, rules, every run's output |
+| `capstone-check-*.txt` | real checker runs |
+
+The demo needs the course lab VM (Stage 5 services, the SIM-2026-013 supplier key, auditd, the cloud emulator). On your own lab, rewrite the steps and keep the method:
+an approved plan, an expectation before each step, verification that it happened, observed vs expected, and an honest `CANNOT.md`.
+No private keys are included.
 
 ## You're done when
 

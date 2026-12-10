@@ -16,12 +16,17 @@ The labs from P8-V1 to P8-V8. Time: about 20 to 25 hours.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `render_timeline.py`
 - `check_package.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `check_package_v1.py`
+- `comms_check.py`
+- `draft-with-mistakes/` (29 files)
+- `render_timeline.py`
+- `runs/` (7 files)
+- `sim-013/` (27 files)
+- `stage8-example/` (28 files)
+- `templates/` (3 files)
 
 ## Steps
 
@@ -42,6 +47,21 @@ The lab uses these files. Some come with this folder; others you create as you w
 5. Read every claim against its source yourself.
 
 **Rubric:** the same six questions as every stage, each scored 0, 1, or 2.
+
+## About this kit
+
+| Path | What it is |
+|---|---|
+| `check_package.py` | checks a package against the brief (19 checks, v2). `check_package_v1.py` compared durations as strings |
+| `comms_check.py` | the P8-V7 update checker, v3 (v2's time pattern never matched times written like `20:31:56Z`) |
+| `render_timeline.py` | generates `timeline.md` from the case record |
+| `templates/` | case record, technical update, management update |
+| `stage8-example/` | INC-0043 assembled from P8-V1 to P8-V8: passes 19/19 (run 3) |
+| `draft-with-mistakes/` | the example with 12 planted mistakes: 7/19, all 12 caught |
+| `sim-013/` | your scenario: simulation, plan, real collection, scorer, sealed answer key |
+| `runs/` | every real checker run |
+
+`python3 check_package.py my-package/` · `python3 comms_check.py case.yaml tech.md mgmt.md`
 
 ## You're done when
 

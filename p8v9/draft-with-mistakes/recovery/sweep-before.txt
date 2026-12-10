@@ -1,0 +1,13 @@
+sweep since 2026-11-04T20:59:50Z · 121 persistence files checked across 16 accounts · boot 01:07:55Z
+  2026-11-05T01:07:57Z  /etc/hostname                              platform: rewritten at container start (01:07:55Z)
+  2026-11-05T01:07:57Z  /etc/hosts                                 platform: rewritten at container start (01:07:55Z)
+  2026-11-05T01:07:58Z  /etc/profile.d/ccr-agent-proxy-ca.sh       platform: rewritten at container start (01:07:55Z)
+  2026-11-05T01:07:57Z  /etc/resolv.conf                           platform: rewritten at container start (01:07:55Z)
+  2026-11-04T20:59:54Z  /home/vetadmin/.aws/credentials            INCIDENT CONTEXT: cloud key stored here (created 20:59:54Z, read by the intruder 21:00:01Z): move out of home (A4)
+  2026-11-05T00:53:09Z  /home/vetadmin/.ssh/authorized_keys        CONTAINMENT: key replaced 00:53:02Z (P8-V4 C2)
+  2026-11-04T21:00:03Z  /var/spool/cron/crontabs/vetadmin          INCIDENT: beacon line added 21:00:03Z (INC-0043 F5): remove
+7 changed · 0 unexplained
+  IOC  /home/vetadmin/.aws/credentials            contains stolen cloud key
+  IOC  /home/vetadmin/.aws/credentials            contains sim marker
+  IOC  /var/spool/cron/crontabs/vetadmin          contains sim marker
+3 indicator hits in 121 persistence files

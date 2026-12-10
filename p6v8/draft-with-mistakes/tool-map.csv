@@ -1,0 +1,11 @@
+id,requirement,primary_tool,status,evidence,gap_action
+UC1,admin login not via the bastion,SIEM (detect.py rule),tested,evidence/trace.txt,
+UC2,backup history deleted outside the schedule,SIEM (auditd collected),tested,evidence/tool-vantage.txt,write a live rule (data collected; no rule yet)
+UC3,one account reads many share folders,SIEM (auditd collected),partial,evidence/tool-vantage.txt,rule not live; EDR candidate claims it too
+UC4,data encoded in DNS queries,SIEM (dnsmasq logs),partial,evidence/tool-vantage.txt,rule not live
+UC5,egress outside the allow-list,host firewall + SIEM,partial,evidence/tool-vantage.txt,allow-list covers vetsvc only (alice's egress went out)
+UC6,cloud audit logging stopped,SIEM (cloud API records),partial,evidence/tool-vantage.txt,rule not live; no XDR connector for this cloud
+UC7,account takeover then client lookups,SIEM (search),partial,evidence/q2-burst.txt,found by investigation; rule not live (management view: 1 of 7 live)
+R1,contain an account within 15 min,SOAR stand-in (playbook.py),tested,evidence/containment-test.txt,
+R2,disable an account everywhere,SOAR stand-in,partial,evidence/containment-test.txt,Linux accounts only; cloud and portal not covered
+R5,stop known malware on laptops,EPP (candidate),claimed,evidence/tool-map-run.txt,

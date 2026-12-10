@@ -1,0 +1,8 @@
+sweep since 2026-11-04T20:59:50Z · 119 persistence files checked across 16 accounts · boot 01:07:55Z
+  2026-11-05T01:07:57Z  /etc/hostname                              platform: rewritten at container start (01:07:55Z)
+  2026-11-05T01:07:57Z  /etc/hosts                                 platform: rewritten at container start (01:07:55Z)
+  2026-11-05T01:07:58Z  /etc/profile.d/ccr-agent-proxy-ca.sh       platform: rewritten at container start (01:07:55Z)
+  2026-11-05T01:07:57Z  /etc/resolv.conf                           platform: rewritten at container start (01:07:55Z)
+  2026-11-05T00:53:09Z  /home/vetadmin/.ssh/authorized_keys        CONTAINMENT: key replaced 00:53:02Z (P8-V4 C2)
+5 changed · 0 unexplained
+0 indicator hits in 119 persistence files

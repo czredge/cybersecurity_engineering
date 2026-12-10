@@ -1,0 +1,8 @@
+== scoped grant (assistant: SELECT own rows only), review v2
+3
+20 findings · boundary 1 · third-party 1 · dependency 4 · common-mode 1 · recovery 1 · attack path 9 · detection 3
+== v3 first try: honoured the credential (S6) but not the flow (F3)
+assistant paths still reported: 3, all via F3 password (intermediate run, summarised here; its output was not kept)
+== v3: honours both
+0
+17 findings · boundary 1 · third-party 1 · dependency 4 · common-mode 1 · recovery 1 · attack path 6 · detection 3

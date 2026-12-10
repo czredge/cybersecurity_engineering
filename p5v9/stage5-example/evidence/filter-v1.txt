@@ -1,0 +1,21 @@
+policy: v1
+source      sent filtered expected delivered complete  bytes delivered
+web         3561        0     3561      3561   100.0%          362,382
+auth         180        0      180       180   100.0%           20,513
+dns         1788        0     1788      1788   100.0%          182,422
+endpoint    1673     1116      557       557   100.0%           73,954
+app         5314     4429      885       885   100.0%          124,593
+filtered by policy (health.py mirror): 5545
+total                                        763,864  (61% of the bytes the sources wrote)
+
+alerts:
+  FRESHNESS  dns: arrival − event time p95 = 7200 s from t=110 s
+  SILENT     endpoint: no events for 40 s from t=40 s (baseline 4/s)
+  PARSING    app: 100% parse failures from t=70 s
+
+use cases (events found):
+  PASS  UC-A admin SSH login                            4
+  PASS  UC-B curl run by the web user (uid 33)          27
+  FAIL  UC-C token validation failures (alice)          0
+  PASS  UC-D DNS query under exfil.example              11
+  FAIL  UC-E interactive PAM session (sshd, vetadmin)   0

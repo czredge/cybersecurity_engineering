@@ -19,7 +19,7 @@ Your lab VM and Git repository. Take a snapshot first. Time: about 75 minutes, i
 In this folder:
 
 - `Dockerfile`
-- `site/index.html`
+- `site/` (1 file)
 
 ## Steps
 

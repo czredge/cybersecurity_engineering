@@ -1,0 +1,12 @@
+18:54:13 S1  done: supplier key login from 127.0.0.66 → extit-adm
+18:54:16 S2  done: read /etc/examplevet/backup.env → 2
+18:54:19 S3  done: add a second key to authorized_keys → 4
+18:54:22 S4  done: crontab persistence → 1
+18:54:25 S5  done: read 6 files on the clinical share → 6
+18:54:29 S6  done: create a cloud access key for backup-job → backup-job
+18:54:32 S7  done: download the client export → 26
+18:54:35 S8  done: 3 hex-encoded DNS queries → 3
+18:54:38 S9  done: stop the cloud audit trail → stopped
+18:54:41 S10 done: delete a backup version → version deleted
+18:54:44 S11 done: stop the detection pipeline → pipeline stopped
+18:54:47 S12 done: delete the audit trail while the pipeline is down → trail deleted

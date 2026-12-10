@@ -1,0 +1,941 @@
+2026-11-03T11:55:29.909-0500	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}}
+2026-11-03T11:55:29.910-0500	info	service@v0.164.0/service.go:233	Starting otelcol-contrib...	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "Version": "0.164.0", "NumCPU": 2}
+2026-11-03T11:55:29.910-0500	info	extensions/extensions.go:43	Starting extensions...	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}}
+2026-11-03T11:55:29.910-0500	info	extensions/extensions.go:47	Extension is starting...	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "file_storage/offsets", "otelcol.component.kind": "extension"}
+2026-11-03T11:55:29.910-0500	info	extensions/extensions.go:65	Extension started.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "file_storage/offsets", "otelcol.component.kind": "extension"}
+2026-11-03T11:55:29.911-0500	info	adapter/receiver.go:46	Starting stanza receiver	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "file_log", "otelcol.component.kind": "receiver", "otelcol.signal": "logs"}
+2026-11-03T11:55:29.913-0500	info	service@v0.164.0/service.go:256	Everything is ready. Begin running and processing data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}}
+2026-11-03T11:55:31.914-0500	info	fileconsumer/file.go:470	Started watching file	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "file_log", "otelcol.component.kind": "receiver", "otelcol.signal": "logs", "component": "fileconsumer", "path": "/home/claude/p5v6/lab/run/events.log"}
+2026-11-03T11:55:46.734-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:55:46.934-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.220091069s"}
+2026-11-03T11:55:47.434-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.354168025s"}
+2026-11-03T11:55:47.735-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:55:47.935-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.034496128s"}
+2026-11-03T11:55:48.436-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.05932273s"}
+2026-11-03T11:55:48.939-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.388831562s"}
+2026-11-03T11:55:49.440-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:49.441-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:49.590-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:55:49.941-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:49.941-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:50.442-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 11}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:50.443-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:50.943-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:50.943-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:51.444-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:51.444-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:51.789-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.331458602s"}
+2026-11-03T11:55:51.944-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:51.945-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:52.155-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.020897025s"}
+2026-11-03T11:55:52.348-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:55:52.445-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:52.445-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:52.946-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:52.946-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:53.447-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:53.447-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:53.496-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.945312384s"}
+2026-11-03T11:55:53.948-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:53.948-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:53.970-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.751095132s"}
+2026-11-03T11:55:55.329-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.114308575s"}
+2026-11-03T11:55:56.274-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:55:58.176-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.171394746s"}
+2026-11-03T11:55:58.722-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.417043988s"}
+2026-11-03T11:55:59.122-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.432029719s"}
+2026-11-03T11:55:59.444-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.692315093s"}
+2026-11-03T11:55:59.456-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:59.456-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:55:59.957-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:55:59.957-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:00.458-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:00.458-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:00.958-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:00.958-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:01.459-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:01.459-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:01.960-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:01.961-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:02.444-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.310659128s"}
+2026-11-03T11:56:02.461-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:02.461-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:02.961-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:02.962-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:03.463-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:03.463-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:03.963-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:03.963-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:04.098-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:56:05.137-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:05.348-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:05.465-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.141118805s"}
+2026-11-03T11:56:05.966-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.594698123s"}
+2026-11-03T11:56:06.140-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:06.467-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.633760875s"}
+2026-11-03T11:56:06.555-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:06.967-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.911110615s"}
+2026-11-03T11:56:08.755-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:08.971-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.627070956s"}
+2026-11-03T11:56:09.471-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:09.471-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:09.562-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.277296763s"}
+2026-11-03T11:56:09.608-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.155106533s"}
+2026-11-03T11:56:09.972-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:09.972-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:10.473-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:10.474-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:10.974-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 7}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:10.975-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:11.102-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.647530208s"}
+2026-11-03T11:56:11.476-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:11.476-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:11.879-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.722561406s"}
+2026-11-03T11:56:11.977-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:11.978-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:12.478-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:12.478-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:12.841-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.592795121s"}
+2026-11-03T11:56:12.978-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:12.979-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:13.073-0500	warn	grpc@v1.84.0/clientconn.go:1533	[core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:4417", ServerName: "127.0.0.1:4417", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused"	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "grpc_log": true}
+2026-11-03T11:56:13.479-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:13.480-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:13.984-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:13.984-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:15.599-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.231891423s"}
+2026-11-03T11:56:15.603-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.243092185s"}
+2026-11-03T11:56:15.750-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.43648666s"}
+2026-11-03T11:56:16.434-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.124498622s"}
+2026-11-03T11:56:19.502-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:19.502-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:20.003-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:20.004-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:20.187-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "4.538542923s"}
+2026-11-03T11:56:20.504-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:20.505-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:20.847-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.653067998s"}
+2026-11-03T11:56:21.005-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:21.005-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:21.506-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:21.506-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:21.832-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.730686029s"}
+2026-11-03T11:56:22.006-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:22.006-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:22.234-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:22.508-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "5.028565342s"}
+2026-11-03T11:56:23.007-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:23.008-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:23.509-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:23.509-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:23.560-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:24.010-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.648043895s"}
+2026-11-03T11:56:24.511-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:24.511-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:24.727-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:25.012-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "7.290749623s"}
+2026-11-03T11:56:25.513-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:25.513-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:25.564-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:26.014-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.401743961s"}
+2026-11-03T11:56:26.501-0500	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "no more retries left: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "dropped_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewQueueSender.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue_sender.go:57
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queuebatch.(*disabledBatcher[...]).Consume
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queuebatch/disabled_batcher.go:23
+go.opentelemetry.io/collector/exporter/exporterhelper/internal/queue.(*asyncQueue[...]).Start.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/queue/async_queue.go:47
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:26.515-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.988189063s"}
+2026-11-03T11:56:27.537-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "6.234702365s"}
+2026-11-03T11:56:27.659-0500	info	internal/retry_sender.go:136	Exporting failed. Will retry the request after interval.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 127.0.0.1:4417: connect: connection refused\"", "interval": "3.604802447s"}
+2026-11-03T11:56:29.520-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:29.520-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:30.021-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 11}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:30.021-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:30.522-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 8}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:30.522-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:56:31.023-0500	error	internal/base_exporter.go:119	Exporting failed. Rejecting data.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp_grpc", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "error": "sending queue is full", "rejected_items": 12}
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.(*BaseExporter).Send
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/base_exporter.go:119
+go.opentelemetry.io/collector/exporter/exporterhelper/internal.NewLogsRequest.newConsumeLogs.func1
+	go.opentelemetry.io/collector/exporter/exporterhelper@v0.164.0/internal/new_request.go:70
+go.opentelemetry.io/collector/consumer.ConsumeLogsFunc.ConsumeLogs
+	go.opentelemetry.io/collector/consumer@v1.70.0/logs.go:27
+go.opentelemetry.io/collector/service/internal/refconsumer.refLogs.ConsumeLogs
+	go.opentelemetry.io/collector/service@v0.164.0/internal/refconsumer/logs.go:30
+go.opentelemetry.io/collector/processor/batchprocessor.(*batchLogs).export
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:547
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).sendItems
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:270
+go.opentelemetry.io/collector/processor/batchprocessor.(*shard[...]).startLoop
+	go.opentelemetry.io/collector/processor/batchprocessor@v0.164.0/batch_processor.go:220
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+2026-11-03T11:56:31.023-0500	warn	batchprocessor@v0.164.0/batch_processor.go:272	Sender failed	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "batch", "otelcol.component.kind": "processor", "otelcol.pipeline.id": "logs", "otelcol.signal": "logs", "error": "sending queue is full"}
+2026-11-03T11:58:17.462-0500	info	otelcol@v0.164.0/collector.go:476	Received signal from OS	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "signal": "terminated"}
+2026-11-03T11:58:17.462-0500	info	service@v0.164.0/service.go:294	Starting shutdown...	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}}
+2026-11-03T11:58:17.462-0500	info	adapter/receiver.go:89	Stopping stanza receiver	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "file_log", "otelcol.component.kind": "receiver", "otelcol.signal": "logs"}
+2026-11-03T11:58:17.463-0500	info	extensions/extensions.go:72	Stopping extensions...	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}}
+2026-11-03T11:58:17.463-0500	info	service@v0.164.0/service.go:308	Shutdown complete.	{"resource": {"service.instance.id": "f02bd492-b6fc-4b98-8497-6e56fecd1dbe", "service.name": "otelcol-contrib", "service.version": "0.164.0"}}

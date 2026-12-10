@@ -1,0 +1,10 @@
+moved   marketing/mailing-list.csv → records/
+access  records: write=frontdesk read=frontdesk,clinical
+access  treatment: write=clinical read=clinical
+access  invoices: write=finance read=finance,frontdesk
+access  marketing: write=staff read=staff
+access  exports: write=finance read=finance
+deleted exports/balances-2026-09.csv (older than 30 days)
+deleted exports/balances-2026-08.csv (older than 30 days)
+encrypt exports/balances-2026-10.csv → .age (finance manager key)
+encrypt exports/balances-2026-11.csv → .age (finance manager key)

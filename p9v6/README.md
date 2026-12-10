@@ -16,14 +16,19 @@ Your Stage 9 files from P9-V1 to P9-V5. Time: about 75 minutes, including the vi
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `decisions.yaml`
+- `appetite.yaml`
 - `challenges.yaml`
 - `decision_check.py`
+- `decision_check_v1.py`
+- `decisions.yaml`
+- `exceptions.yaml`
+- `out/` (6 files)
+- `render_report.py`
 - `REPORT-owner.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `REPORT.md`
+- `WORKSHEET.md`
 
 ## Steps
 
@@ -36,9 +41,21 @@ The options below are the ones used in the video.
 5. Check everything: `python3 decision_check.py`.
 6. Read the report as the owner would, and fix what the checker can't catch. Produce `REPORT-owner.md` with footnotes.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+| File | What it is |
+|---|---|
+| `decisions.yaml` | DR-001 to DR-006: options with consequences, recommendation, decider and why, evidence (file + exact text), review point |
+| `exceptions.yaml` | EX-001 to EX-003: requirement, risk, approver, proposed dates, compensating controls |
+| `challenges.yaml` | Q1–Q8 from the review board, answered with evidence, or open with an owner |
+| `REPORT.md` | the one-page report with `[src: file "text"]` on every figure |
+| `REPORT-owner.md` | the same report for the reader, with sources as footnotes (`render_report.py`) |
+| `decision_check.py` | 7 checks: decisions, authority, evidence provenance, exceptions, challenges, report figures (v2.1) |
+| `decision_check_v1.py` | v1: accepted a report line if it had any source, even if the figure wasn't in it |
+| `appetite.yaml` | authority rules from P9-V1 |
+| `out/` | check runs 1–4 |
+
+Evidence paths are relative to the course workspace (`/home/student/labs/cybersecurity_engineering`); the P9-V1 to P9-V5 kits hold the cited files.
 
 ## You're done when
 

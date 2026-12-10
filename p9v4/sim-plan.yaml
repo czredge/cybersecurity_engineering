@@ -1,0 +1,9 @@
+# Authorised simulation plan (LAB). Stand-in approval.
+id: SIM-2026-014
+purpose: validate the P9-V4 detection map end to end (telemetry → detection → page)
+approved_by: Practice manager (system owner) [lab stand-in]
+status: approved
+window: {start: "2026-11-06T11:00:00-05:00", end: "2026-11-06T15:00:00-05:00"}
+test_keys: [AKIDLABTEST0014]
+markers: [SIM-2026-014, 127.0.0.66, exfil.example, AKIDLABTEST0014]
+safety: "lab VM and emulator only; test key added and removed; no real network"

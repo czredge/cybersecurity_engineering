@@ -1,0 +1,39 @@
+# Detection specification template (required detection record). Fill every field; run spec_lint.py against your own env/.
+id: DET-XXX
+name:
+version: 1
+status: draft
+purpose:
+hypothesis:
+threat_scenario:
+protected_assets: []          # host names exactly as in your asset inventory
+attack:
+  - id: TXXXX.XXX               # valid, not revoked, in the ATT&CK version you name
+    rationale:                  # why this technique; evidence from your behaviour description
+required_telemetry:
+  - source:                     # as named in your collection plan
+    events:
+    paths: []                   # if the source needs specific watches/paths
+    fields: []                  # ECS names, as your parser emits them
+    freshness:
+expected_benign:
+  description:
+  evidence:                     # a file with the measurement
+  measured:
+logic_outline:
+assumptions: []
+tests:
+  positive: []                  # ≥ 3, from different procedures
+  negative: []                  # ≥ 2, from the benign baseline
+false_positives_and_exclusions: []
+blind_spots: []
+severity:
+severity_rationale:
+investigation: []
+owner:
+review_date:                  # within 12 months
+maintenance_triggers: []
+cost:
+  assumption:
+  usefulness_evidence:
+change_requests: []            # {id, for, request, owner, due, status} for every gap the lint finds

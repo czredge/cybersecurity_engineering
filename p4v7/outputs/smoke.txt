@@ -1,0 +1,8 @@
+$ docker ps --format "{{.Names}} {{.Status}}"
+booking Up 3 minutes (healthy)
+$ curl -c j -d user=alice -d password=lab-alice http://127.0.0.1:5002/login
+{"ok":true,"role":"staff"}
+$ curl -b j "http://127.0.0.1:5002/search?name=Sam%20Rivera"
+[["Sam Rivera","555-0101"]]
+$ docker exec booking touch /app/x
+touch: cannot touch '/app/x': Read-only file system

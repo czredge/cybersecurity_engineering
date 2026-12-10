@@ -1,0 +1,41 @@
+id: DET-003
+name: Account takeover sequence (failures → success → data access)
+type: behaviour
+version: 1
+status: DEGRADED (data_access collected on one day only)
+purpose: Separate guessing that succeeded and was used from guessing that failed.
+scenario: Guessing ends in a success, and the account is used to read client records within minutes.
+protected_assets: [vetapp01 client records]
+attack:
+  - {id: T1110, rationale: "the failures before the success"}
+  - {id: T1078, rationale: "the guessed account is then used as a valid account"}
+  - {id: T1213, rationale: "the reads that follow are from the booking application's records"}
+telemetry:
+  sources: [logs_auth (login and data_access events)]
+  fields: ["@timestamp", event.action, user.name, source.ip]
+  freshness: stored within 60 s; rule every 5 min
+  health_check: coverage.py checks data_access events on ≥ 7 of the last days (FAILS today)
+logic: login_success preceded by ≥ 5 login_failure (same user and source) within 60 s, followed by ≥ 1 data_access (same user and source) within 120 s.
+assumptions: [data_access is logged for every read (it isn't yet, see coverage)]
+tests:
+  positive:
+    - {id: S1, case: 5 failures → success → read at +119 s, result: pass, evidence: evidence/validate-r24.txt}
+    - {id: C1, case: INC-0042 real replay, result: pass, evidence: tests/compare-2026-11-04.txt}
+    - {id: C3, case: feed address logs in first try (no failures), result: blind spot (no failures to sequence), evidence: tests/compare-2026-11-04.txt}
+  negative:
+    - {id: S2, case: read at +121 s, result: pass, evidence: evidence/validate-r23.txt}
+    - {id: S3, case: 4 failures, result: pass, evidence: evidence/validate-r23.txt}
+    - {id: S4, case: failures from A, success + read from B, result: blind spot (no alert by design), evidence: evidence/validate-r23.txt}
+false_positives: ["a user who mistypes five times and then works normally [expected rare, not measured]"]
+exclusions: []
+blind_spots: [success from a different address (S4), an attacker who knows the password (C3), data_access not collected, slow guessing]
+severity: high
+severity_rationale: Evidence of access and use, not just guessing; critical when the source is also in intelligence.
+investigation: [records read and their owners, session length, the source in DET-006 / intel, notify data owner]
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [change to data_access logging, proxy changes, a miss in an incident]
+cost:
+  - "data: data_access events, volume unknown until collected [assumed small]"
+usefulness:
+  - "1 true positive (INC-0042) [measured]"

@@ -1,0 +1,31 @@
+flowchart LR
+  analysts([analysts])
+  subgraph L_collection["collection"]
+    agents["OTel agents (2 sites) · persistent queue<br/><i>if down: queue to disk; delivered after recovery</i>"]
+  end
+  subgraph L_processing["processing"]
+    lb["HAProxy :4600 · retries + redispatch<br/><i>if down: single instance: agents queue until it returns</i>"]
+    gateways["OTel gateways A, B · max connection age 10 s<br/><i>if down: survivor takes all traffic, no gap</i>"]
+    proc["processor v3 · parse + enrich · COPY<br/><i>if down: waits and retries; nothing lost</i>"]
+  end
+  subgraph L_storage["storage"]
+    store["PostgreSQL :5546 · TLS · SCRAM · RLS<br/><i>if down: search, detection, cases stop; restore 247/247 in 18 s</i>"]
+  end
+  subgraph L_search["search"]
+    api["search API :8443 · HTTPS · API keys<br/><i>if down: analysts lose search; data unaffected</i>"]
+  end
+  subgraph L_detection["detection"]
+    detect["detect.py · UC1 every 5 s · heartbeat<br/><i>if down: no alerts; heartbeat check STALE in 16 s</i>"]
+  end
+  subgraph L_cases["cases"]
+    cases["cases + case_items · one transaction<br/><i>if down: stops with the store</i>"]
+  end
+  agents -.->|"OTLP gRPC · TLS no · none"| lb
+  lb -.->|"TCP · TLS no · none"| gateways
+  gateways -->|"JSON file · TLS n/a (same host) · file permissions"| proc
+  proc -->|"SQL · TLS yes (verify-full) · SCRAM, ingest role"| store
+  store -->|"SQL · TLS yes (verify-full) · SCRAM, detection role"| detect
+  store -->|"SQL · TLS yes (verify-full) · SCRAM, api_gateway + SET ROLE"| api
+  api -->|"HTTPS · TLS yes (lab CA) · hashed, expiring API keys"| analysts
+  linkStyle 0 stroke:#BE412B,stroke-width:2px,color:#BE412B
+  linkStyle 1 stroke:#BE412B,stroke-width:2px,color:#BE412B

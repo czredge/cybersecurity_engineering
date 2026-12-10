@@ -1,0 +1,10 @@
+auth daily median 150 (robust sd 5.9) · hourly median 6 (robust sd 3.0) · test hour 2026-10-14 10:00 has 6
++  3 events  day z   1.3        hour z   1.0 
++  5 events  day z   1.7        hour z   1.7 
++  9 events  day z   2.4        hour z   3.0 
++ 12 events  day z   2.9        hour z   4.0 FLAG
++ 15 events  day z   3.4        hour z   5.1 FLAG
++ 20 events  day z   4.2 FLAG   hour z   6.7 FLAG
++ 30 events  day z   5.9 FLAG   hour z  10.1 FLAG
++ 89 events  day z  15.9 FLAG   hour z  30.0 FLAG
+a minimal takeover (5 failures + 1 success + 3 reads = 9 events) changes the volume by 9

@@ -1,0 +1,13 @@
+rule=R1 cron change · time=2026-11-04 10:22:34 · severity=high · user=alice · process=/usr/bin/crontab · path=/var/spool/cron/crontabs/tmp.TxP1o8
+rule=R1 cron change · time=2026-11-04 10:22:34 · severity=high · user=alice · process=/usr/bin/crontab · path=/var/spool/cron/crontabs/alice
+rule=R1 cron change · time=2026-11-04 10:22:36 · severity=high · user=root · process=/usr/bin/dash · path=/etc/cron.d/lab-p7v4
+rule=R1 cron change · time=2026-11-04 10:22:38 · severity=high · user=root · process=/usr/local/bin/python3.13 · path=/etc/crontab
+rule=R1 cron change · time=2026-11-04 10:22:40 · severity=high · user=root · process=/usr/local/bin/python3.13 · path=/var/spool/cron/crontabs/bob
+rule=R1 cron change · time=2026-11-04 10:22:49 · severity=high · user=root · process=/usr/bin/sed · path=/etc/cron.d/sedlWGxTh
+rule=R2 brute force (threshold) · time=2026-11-03 09:56:32 · severity=medium · source=198.51.100.23 · max_failures_in_60s=29
+rule=R3 takeover sequence · time=2026-11-03 09:56:38 · severity=high · user=alice · source=198.51.100.23 · failures_before=29 · reads_after=40
+rule=R4 indicator match · time=2026-11-03 10:31:03 · severity=medium · indicator=exfil.example · hits=4 · sources=vendorx · confidence=70
+rule=R4 indicator match · time=2026-11-03 09:56:29 · severity=medium · indicator=198.51.100.23 · hits=70 · sources=clinicsec-isac;community-blocklist;vendorx · confidence=90
+rule=R5 correlated · time=2026-11-03 09:56:38 · severity=critical · user=alice · source=198.51.100.23 · why=R3 sequence + intel (clinicsec-isac;community-blocklist;vendorx, confidence 90)
+
+11 alerts: R1 6, R2 1, R3 1, R4 2, R5 1

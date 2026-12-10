@@ -1,0 +1,17 @@
+PASS  all sections present and filled
+PASS  every time is ISO-8601 UTC with Z (38 times)
+PASS  lists hold plain text (no YAML accidents)
+PASS  status is a lifecycle state; severity has a rationale
+PASS  evidence register: 7 items, every hash verifies
+PASS  every timeline entry and finding cites evidence that is in the register
+PASS  every finding states its confidence
+PASS  timeline is in time order
+PASS  every action has an owner named in ownership, a due time and a status
+PASS  every escalation trigger present in the record has an escalation entry
+PASS  decisions record who and why
+FAIL  investigator activity explains every audit record added since collection (6 new)
+      unexplained: ['E03 01:09:47Z', 'E03 01:09:47Z', 'E03 01:09:47Z', 'E03 01:09:47Z']
+PASS  handover: from, to, state, next actions, open questions, risks
+PASS  unknowns and closure criteria stated
+
+13/14 checks passed

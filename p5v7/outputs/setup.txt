@@ -1,0 +1,4 @@
+real lab events loaded: {'logs_auth': 89, 'logs_web': 167, 'logs_dns': 15}
+logs_auth    18089 rows  121 daily partitions  5792 kB
+logs_web    180167 rows  121 daily partitions  30 MB
+logs_dns     96015 rows  121 daily partitions  17 MB

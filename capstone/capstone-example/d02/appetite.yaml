@@ -1,0 +1,15 @@
+# Risk appetite and authority (FICTIONAL), from N1, N2, N5, N9. Agreed with the Practice owner.
+impact_levels:            # an impact's level is the highest level any category reaches
+  financial_usd: [1000, 5000, 25000, 100000]     # <1k → 1, <5k → 2, <25k → 3, <100k → 4, else 5   (N2 bands)
+  patient_safety: {1: "none", 2: "delay to routine care", 3: "delay to urgent care", 4: "risk of harm to an animal", 5: "harm likely"}
+  regulatory: {1: "none", 2: "internal record", 3: "complaint likely", 4: "notifiable breach or failed inspection", 5: "enforcement"}
+unacceptable_impact_level: 4      # N1, N5: risk of harm, a notifiable breach, or ≥ $25k is never an acceptable outage outcome
+decision_margin_hours: 1          # N15: time to notice, decide to go to paper and reach the supplier
+risk_rating:                      # rating = likelihood (1-5) × impact (1-5)
+  bands: {Low: [1, 4], Medium: [5, 9], High: [10, 14], "Very high": [15, 25]}
+authority:                        # who may accept a risk at each rating (N2)
+  Low: [Practice manager, Practice owner]
+  Medium: [Practice owner]
+  High: []                        # must be treated; the owner may grant a time-limited exception (≤ 6 months)
+  "Very high": []
+business_owners: [Practice owner, Practice manager, Head vet, Finance manager, Privacy lead]

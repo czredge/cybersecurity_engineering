@@ -1,0 +1,3 @@
+
+4. cross-source time check: the same request in nginx and in the portal's events (joined by request id)
+  75 pairs · largest difference 0.979 s · PASS (must be under 1 s)

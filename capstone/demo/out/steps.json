@@ -1,0 +1,123 @@
+[
+ {
+  "id": "S1",
+  "technique": "T1078",
+  "what": "supplier key login from 127.0.0.66",
+  "at": "2026-11-06T19:05:00+00:00",
+  "result": "extit-adm",
+  "happened": true,
+  "expect_detect": "DET-008",
+  "expect_prevent": "REQ-08: refused without a second factor"
+ },
+ {
+  "id": "S2",
+  "technique": "T1552.001",
+  "what": "read /etc/examplevet/backup.env",
+  "at": "2026-11-06T19:05:03+00:00",
+  "result": "2",
+  "happened": true,
+  "expect_detect": null,
+  "expect_prevent": null
+ },
+ {
+  "id": "S3",
+  "technique": "T1098.004",
+  "what": "add a second key to authorized_keys",
+  "at": "2026-11-06T19:05:07+00:00",
+  "result": "4",
+  "happened": true,
+  "expect_detect": "DET-010",
+  "expect_prevent": null
+ },
+ {
+  "id": "S4",
+  "technique": "T1053.003",
+  "what": "crontab persistence",
+  "at": "2026-11-06T19:05:10+00:00",
+  "result": "1",
+  "happened": true,
+  "expect_detect": null,
+  "expect_prevent": null
+ },
+ {
+  "id": "S5",
+  "technique": "T1005",
+  "what": "read 6 files on the clinical share",
+  "at": "2026-11-06T19:05:13+00:00",
+  "result": "6",
+  "happened": true,
+  "expect_detect": null,
+  "expect_prevent": null
+ },
+ {
+  "id": "S6",
+  "technique": "T1098.001",
+  "what": "create a cloud access key for backup-job",
+  "at": "2026-11-06T19:05:16+00:00",
+  "result": "backup-job",
+  "happened": true,
+  "expect_detect": "DET-011",
+  "expect_prevent": null
+ },
+ {
+  "id": "S7",
+  "technique": "T1530",
+  "what": "download the client export",
+  "at": "2026-11-06T19:05:19+00:00",
+  "result": "26",
+  "happened": true,
+  "expect_detect": "DET-012",
+  "expect_prevent": null
+ },
+ {
+  "id": "S8",
+  "technique": "T1071.004",
+  "what": "3 hex-encoded DNS queries",
+  "at": "2026-11-06T19:05:22+00:00",
+  "result": "3",
+  "happened": true,
+  "expect_detect": "DET-009",
+  "expect_prevent": null
+ },
+ {
+  "id": "S9",
+  "technique": "T1685.002",
+  "what": "stop the cloud audit trail",
+  "at": "2026-11-06T19:05:25+00:00",
+  "result": "stopped",
+  "happened": true,
+  "expect_detect": "DET-007",
+  "expect_prevent": null
+ },
+ {
+  "id": "S10",
+  "technique": "T1490",
+  "what": "delete a backup version",
+  "at": "2026-11-06T19:05:28+00:00",
+  "result": "version deleted",
+  "happened": true,
+  "expect_detect": "DET-013",
+  "expect_prevent": "REQ-05: refused (object lock, C03)"
+ },
+ {
+  "id": "S11",
+  "technique": "T1685",
+  "what": "stop the detection pipeline",
+  "at": "2026-11-06T19:05:31+00:00",
+  "result": "pipeline stopped",
+  "happened": true,
+  "expect_detect": "DET-019 (watchdog outside the pipeline; run 1 had none)",
+  "expect_prevent": null,
+  "note": "recorded as T1562.001 at run time; relabelled after capstone_check found it revoked in ATT&CK v20 (\u2192 T1685)"
+ },
+ {
+  "id": "S12",
+  "technique": "T1685.002",
+  "what": "delete the audit trail while the pipeline is down",
+  "at": "2026-11-06T19:05:34+00:00",
+  "result": "trail deleted",
+  "happened": true,
+  "expect_detect": "DET-007 after restart",
+  "expect_prevent": null
+ }
+]

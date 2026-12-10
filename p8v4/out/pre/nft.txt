@@ -1,0 +1,6 @@
+table inet labcol {
+	chain out {
+		type filter hook output priority filter; policy accept;
+		meta skuid 30043 ct state new ip daddr != { 127.0.0.0/8, 203.0.113.80 } log prefix "EGRESS-DENY " level info drop
+	}
+}

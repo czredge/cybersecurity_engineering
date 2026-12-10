@@ -16,15 +16,18 @@ A disposable lab VM; the lab runs as root with network namespaces. Time: about 7
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `netlab.sh`
-- `policy.sh`
+- `flat.nft`
+- `listen.py`
 - `matrix.py`
-- `segment.nft`
+- `netlab.sh`
 - `network-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `outputs/` (6 files)
+- `policy.sh`
+- `segment.nft`
+- `ssh_config.lab`
+- `wireguard-example.conf`
 
 ## Steps
 
@@ -44,10 +47,6 @@ sudo python3 matrix.py         # 9 of 17 flows match the policy
 4. Add one flow of your own to the policy and the rules, and test it.
 5. Test the administration path through the bastion with `ssh -F ssh_config.lab`, and find your denied attempts in the firewall log.
 6. Clean up: `sudo bash netlab.sh down`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

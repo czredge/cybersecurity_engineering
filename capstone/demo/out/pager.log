@@ -1,0 +1,13 @@
+2026-11-06T19:05:23Z PAGE DET-008 B1 K3 → Security on-call · extit-adm from 127.0.0.66 key SHA256:x3FO8PbFvQ+pz… · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T19:05:23Z PAGE DET-008 B1 K3 → Security on-call · extit-adm from 127.0.0.66 key SHA256:x3FO8PbFvQ+pz… · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T19:05:23Z PAGE DET-008 B1 K3 → Security on-call · extit-adm from 127.0.0.66 key SHA256:x3FO8PbFvQ+pz… · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T19:05:23Z PAGE DET-008 B1 K3 → Security on-call · extit-adm from 127.0.0.66 key SHA256:x3FO8PbFvQ+pz… · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T19:05:23Z PAGE DET-008 B1 K3 → Security on-call · extit-adm from 127.0.0.66 key SHA256:x3FO8PbFvQ+pz… · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T19:05:23Z PAGE DET-009 B5 K3 → Security on-call + Privacy lead · exfil.example: 12 label(s) 'SIM-2026-014SIM-2026-014SIM-2026-015SIM-' · playbook: P8-V3 case; Privacy lead assessment (REQ
+2026-11-06T19:05:23Z PAGE DET-010 B2 K3 → Security on-call · authorized_keys written by auid=unset exe=/usr/bin/bash · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T19:05:23Z PAGE DET-011 B3 K3 → Security on-call + Cloud owner · CreateAccessKey by AKIDLABTEST0015: backup-job · playbook: P8-V4: deactivate key, re-enable trail; 
+2026-11-06T19:05:23Z PAGE DET-012 B4 K3 → Security on-call + Privacy lead · GET /examplevet-backups/exports/clients-2026-11.csv by AKIDLABTEST0015 · playbook: P8-V3 case; Privacy lead assessment (REQ
+2026-11-06T19:06:58Z PAGE DET-019 B0 all → Security on-call + IT supplier · detection pipeline heartbeat 95 s old · playbook: restart the pipeline; treat the gap as unmonitored
+2026-11-06T19:07:17Z PAGE DET-007 B6 K11 → Security on-call + Cloud owner · StopLogging by AKIDLABTEST0015 · playbook: P8-V4: deactivate key, re-enable trail; 
+2026-11-06T19:07:17Z PAGE DET-007 B6 K11 → Security on-call + Cloud owner · DeleteTrail by AKIDLABTEST0015 · playbook: P8-V4: deactivate key, re-enable trail; 
+2026-11-06T19:07:17Z PAGE DET-013 B7 K11 → Security on-call + IT supplier · DELETE /examplevet-backups/exports/clients-2026-11.csv?versionId=749d301c-1d0 by AKIDLABTEST0015 · playbook: verify locked copy (C03); restore test

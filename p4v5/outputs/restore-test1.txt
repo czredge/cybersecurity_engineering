@@ -1,0 +1,4 @@
+restore test: 61 of 81 live files restored identically, 20 missing, 0 different (restore took 0.7 s)
+  missing: ./treatment/T2001.txt
+  missing: ./treatment/T2002.txt
+  missing: ./treatment/T2003.txt

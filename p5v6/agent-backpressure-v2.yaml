@@ -1,0 +1,22 @@
+# agent-backpressure.yaml: tiny in-memory queue, default exporter retries, and the RECEIVER retries when the queue is full:
+# reading pauses instead of dropping, so the log file itself becomes the buffer.
+# v2: no batch processor (it accepted data and dropped it itself); the exporter batches and blocks when full.
+receivers:
+  file_log:
+    include: [/home/student/labs/cybersecurity_engineering/p5v6/run/events.log]
+    start_at: beginning
+    storage: file_storage/offsets
+    retry_on_failure: {enabled: true, initial_interval: 1s, max_interval: 5s, max_elapsed_time: 0s}   # 0 = never give up
+extensions:
+  file_storage/offsets: {directory: /home/student/labs/cybersecurity_engineering/p5v6/run/state/offsets, create_directory: true}
+
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:4417
+    tls: {insecure: true}
+    sending_queue: {enabled: true, queue_size: 5, sizer: requests, block_on_overflow: true,   # full queue → the caller waits (backpressure)
+                    batch: {flush_timeout: 500ms, min_size: 50, sizer: items}}             # batching moved into the exporter
+service:
+  extensions: [file_storage/offsets]
+  pipelines: {logs: {receivers: [file_log], exporters: [otlp_grpc]}}
+  telemetry: {logs: {level: info}, metrics: {level: detailed, readers: [{pull: {exporter: {prometheus: {host: 127.0.0.1, port: 8899}}}}]}}

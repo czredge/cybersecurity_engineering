@@ -1,0 +1,25 @@
+# Incident record <INC-ID> (LAB: simulated compromise <SIM-ID>, investigated as if real). All times UTC.
+id: <INC-ID>
+title: <one line>
+status: open                    # open → triaged → investigating → contained-pending → contained → recovered → closed
+opened_utc: "<YYYY-MM-DDTHH:MM:SSZ>"
+detection: {source: "<detection, host, event>", raised_utc: "<…Z>", triage: "<why true positive>"}
+severity: <low|medium|high|critical>
+severity_rationale: <why>
+scope: {assets: [], accounts: [], data: [], attacker_infrastructure: []}
+evidence_register: evidence-register.csv
+timeline:
+  - {utc: "<…Z>", what: "<event>", evidence: [E01]}
+findings:
+  - {id: F1, finding: "<what you can show>", confidence: <high|medium|low>, evidence: [E01]}
+unknowns: []
+ownership: {incident_lead: <role>, roles: [{role: <role>, owner: <role>}]}
+escalation: []
+decisions:
+  - {utc: "<…Z>", decision: "<what>", by: "<role>", reason: "<why, with the test that supports it>"}
+actions:
+  - {id: A1, action: "<what>", owner: <role>, due_utc: "<…Z>", status: open}
+investigator_activity: []       # what you did that left traces
+handover: {utc: "", from: "", to: "", state: "", next_actions: [], open_questions: [], risks: []}
+closure_criteria: []
+metrics: {first_malicious_utc: "", detected_utc: "", acknowledged_utc: "", contained_utc: "", recovered_utc: ""}

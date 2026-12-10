@@ -1,0 +1,22 @@
+logs_auth daily: 121 days 2026-07-06 → 2026-11-03 · median 150 · robust sd 5.9
+logs_web  daily: 51 days 2026-09-14 → 2026-11-03 · median 1476 · robust sd 83.0
+logs_dns  daily: 92 days 2026-08-04 → 2026-11-03 · median 801 · robust sd 15.6
+
+A1  logs_auth day  2026-07-06                           count    21  median    150  z   -21.8
+A2  logs_auth day  2026-09-09                           count   129  median    150  z    -3.5
+A3  logs_auth day  2026-11-03                           count   212  median    150  z    10.5
+A4  logs_auth hour 2026-09-14 09:00                     count    17  median      6  z     3.7
+A5  logs_auth hour 2026-11-03 09:00                     count    80  median      6  z    25.0
+A6  logs_auth hour 2026-11-03 10:00                     count    18  median      6  z     4.0
+A7  logs_web  day  2026-09-14                           count   221  median   1476  z   -15.1
+A8  logs_web  day  2026-09-17 → 2026-10-02 (16 days)    count     0  median   1476  z   -17.8
+A9  logs_web  day  2026-10-03                           count   247  median   1476  z   -14.8
+A10 logs_web  hour 2026-10-16 22:00                     count    93  median     62  z     4.2
+A11 logs_web  hour 2026-10-19 00:00                     count    88  median     62  z     3.5
+A12 logs_web  hour 2026-11-01 01:00                     count   123  median     62  z     8.2
+A13 logs_web  hour 2026-11-03 09:00                     count   222  median     62  z    21.6
+A14 logs_dns  day  2026-08-04                           count   138  median    801  z   -42.6
+A15 logs_dns  day  2026-11-03                           count   662  median    801  z    -8.9
+A16 logs_dns  hour 2026-11-01 01:00                     count    69  median     33  z     6.1
+
+16 anomalies flagged (|z| ≥ 3.5)

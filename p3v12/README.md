@@ -16,14 +16,18 @@ Your lab VM. Take a snapshot first. Time: about 75 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `scenarios.sh`
-- `evaluate.py`
-- `proposal-comparison.md`
 - `cost_model.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `evaluate.py`
+- `payload/` (3 files)
+- `proposal-comparison.md`
+- `results.txt`
+- `sample-run/` (2 files)
+- `scenarios.sh`
+- `setup_lab7.sh`
+- `simulate_ransomware.sh`
+- `slow_variant.sh`
 
 ## Steps
 
@@ -34,10 +38,6 @@ The options below are the ones used in the video.
 3. Fill in `proposal-comparison.md`: the six questions for each proposal, with measured, assumed, and estimated numbers in separate columns.
 4. Change one assumption, such as how often the vendor updates (which drives false alarms). Does your recommendation change?
 5. Write a short recommendation: which one first, why, and what remains undetected.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

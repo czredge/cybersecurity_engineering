@@ -1,0 +1,74 @@
+P1:
+  name: booking and appointments
+  levels:
+  - 1
+  - 1
+  - 1
+  - 2
+  - 3
+  - 4
+  mtd_h: 24
+  max_rto_h: 24
+  decide_h: 1
+  work_budget_h: 23
+  max_rpo_h: null
+  driver:
+  - financial
+  sources:
+  - N3
+  - N14
+P2:
+  name: clinical consultations and treatment records
+  levels:
+  - 2
+  - 3
+  - 4
+  - 4
+  - 5
+  - 5
+  mtd_h: 2
+  max_rto_h: 2
+  decide_h: 1
+  work_budget_h: 1
+  max_rpo_h: 0.25
+  driver:
+  - patient_safety
+  sources:
+  - N4
+  - N5
+  - N8
+P3:
+  name: payments and invoicing
+  levels:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  - 3
+  mtd_h: '>72'
+  max_rto_h: '>72'
+  decide_h: 1
+  work_budget_h: null
+  max_rpo_h: 24
+  driver: null
+  sources:
+  - N6
+  - N7
+P4:
+  name: client reminders
+  levels:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 2
+  mtd_h: '>72'
+  max_rto_h: '>72'
+  decide_h: 1
+  work_budget_h: null
+  max_rpo_h: 24
+  driver: null
+  sources:
+  - N3

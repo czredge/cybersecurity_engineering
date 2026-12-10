@@ -1,0 +1,11 @@
+FINDING   PUBLIC-BUCKET     examplevet-backups policy 'letAccountantDownload' lets anyone s3:GetObject
+FINDING   BACKUP-ENCRYPTION examplevet-backups no default encryption
+FINDING   BACKUP-VERSIONING examplevet-backups versioning off: an overwrite or delete is permanent
+ACCEPTED  PUBLIC-BUCKET     examplevet-site    policy 'publicWebsite' lets anyone s3:GetObject  [exception: public website assets only (flyers and images); no client data may be stored here; owner Practice manager; review 2027-05-01]
+FINDING   OPEN-PORT         vetapp01-sg        tcp/22 open to 0.0.0.0/0 (ssh)
+FINDING   OPEN-PORT         vetapp01-sg        tcp/6379 open to 0.0.0.0/0 (redis, for debugging)
+FINDING   WILDCARD-IAM      vetapp01-backup    policy 'backup-access': ['s3:*'] on ['*']
+FINDING   LONG-LIVED-KEY    vetapp01-backup    1 access key(s): prefer a role with short-lived credentials
+FINDING   NO-AUDIT-LOG      account            no CloudTrail trail is logging
+
+8 finding(s), 1 accepted exception(s)

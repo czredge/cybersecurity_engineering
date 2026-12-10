@@ -16,17 +16,17 @@ A disposable lab VM; the lab runs as root. Time: about 75 minutes, including the
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `baseline.sh`
+- `check.py`
+- `collection-plan.csv`
+- `collection-worksheet.md`
+- `outputs/` (7 files)
 - `setup.sh`
 - `start.sh`
-- `tests.sh`
-- `check.py`
-- `baseline.sh`
-- `collection-plan.csv`
 - `stop.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `tests.sh`
 
 ## Steps
 
@@ -37,10 +37,6 @@ The options below are the ones used in the video.
 3. Make the smallest change that covers each use case, such as one audit rule or one log setting. Run the tests until every use case passes, and keep the failures.
 4. Measure normal activity: `sudo bash baseline.sh`. Label every per-day number **estimated**.
 5. Fill in `collection-plan.csv`, including what you didn't plan for, and why. Then `sudo bash stop.sh`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

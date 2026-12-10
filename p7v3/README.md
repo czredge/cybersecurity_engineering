@@ -16,15 +16,16 @@ Your P7-V1 behavior description and your Stage 5 artifacts. Time: about 75 minut
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `spec-template.yaml`
 - `attack_map.py`
-- `spec_lint.py`
 - `DET-001-cron-persistence.yaml`
+- `DET-001-v1.yaml`
+- `env/` (6 files)
+- `out/` (4 files)
+- `spec-template.yaml`
 - `spec-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `spec_lint.py`
 
 ## Steps
 
@@ -37,9 +38,17 @@ The options below are the ones used in the video.
 5. Lint it: `python3 spec_lint.py DET-001-cron-persistence.yaml`. It checks your collection plan, schema mapping, audit rules, filters, assets, and ATT&CK.
 6. Turn every failure into a change request with an owner and a due date, and lint again. Use `spec-worksheet.md`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+`DET-001-cron-persistence.yaml` (v2) and `DET-001-v1.yaml`: a detection specification for the P7-V1 behaviour (T1053.003). `spec_lint.py` checks a specification against the required detection record and the real environment in `env/`: the Stage 5 collection plan, schema mapping and golden samples, the P5-V2 audit-rule script, the Stage 5 adopted filter (F2), the asset inventory, and ATT&CK (`env/data/enterprise-attack.json`, from MITRE's attack-stix-data; not bundled) via `attack_map.py`.
+
+```bash
+pip install pyyaml
+python3 spec_lint.py DET-001-v1.yaml --today 2026-11-04              # 7/11 pass · 4 fail (with linter v2)
+python3 spec_lint.py DET-001-cron-persistence.yaml --today 2026-11-04 # 8/11 pass · 3 open · 0 fail: blocked
+```
+
+`out/lint-v1.txt` is the first linter on v1 (7/10). `out/baseline-cron-changes.txt`: legitimate cron changes on the lab host (dpkg log + package file lists, 2026-10-24 to 11-04; a lab container, not production).
 
 ## You're done when
 

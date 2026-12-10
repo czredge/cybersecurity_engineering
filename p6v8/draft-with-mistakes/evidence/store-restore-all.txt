@@ -1,0 +1,2 @@
+full restore test: 247 partitions verified, 0 failed · 140571 rows · 18 s
+production rows: 140571

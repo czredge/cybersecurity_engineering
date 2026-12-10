@@ -1,0 +1,62 @@
+1. user-agent classes vs labelled samples
+  correct  python-requests/2.32.3                                expected script    got script
+  correct  curl/8.5.0                                            expected cli-tool  got cli-tool
+  correct  Mozilla/5.0 (clinic-pc)                               expected browser   got browser
+  correct  Boto3/1.43.123 md/Botocore#1.43.123                   expected sdk       got sdk
+  WRONG    Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bi  expected crawler   got browser
+  unknown  Wget/1.21.4                                           expected cli-tool  got unknown
+  unknown  Go-http-client/1.1                                    expected script    got unknown
+  WRONG    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKi  expected  like Gecko) Chrome/130.0.0.0 Safari/537.36 got browser
+  4 correct · 2 unknown (uncertain, acceptable) · 2 WRONG (confident and false)
+
+2. coverage per enrichment
+  host_asset            match: 302
+  source_asset          external: 210 · match: 15 · no match: 12
+  identity              match: 83
+  threat_intel          match: 214
+  threat_intel_expired  suppressed: 1
+  internal addresses not in the inventory: {'10.40.10.35': 12}
+
+3. triage cards
+  -- BEFORE: portal login_success (normalized only)
+     @timestamp                            2026-11-03T14:56:38.872Z
+     event.action                          login_success
+     user.name                             alice
+     source.ip                             127.0.0.50
+     host.name                             vetapp01
+  -- AFTER
+     @timestamp                            2026-11-03T14:56:38.872Z
+     event.action                          login_success
+     user.name                             alice
+     source.ip                             198.51.100.23
+     host.name                             vetapp01
+     labmap.original_ip                    127.0.0.50
+     examplevet.source_asset.zone          external
+     examplevet.asset.criticality          high
+     user.full_name                        Alice Moreno
+     user.group.name                       Front desk
+     examplevet.identity.privileged        no
+     examplevet.identity.status            active
+     threat.enrichments                    [{"matched": {"field": "source.ip", "atomic": "198.51.100.23", "type": "indicator_match_rule"}, "indicator": {"type": "ipv4-addr", "description": "credential stuffing against small-business web logins", "confidence": "High", "provider": "lab-intel (fictional)", "first_seen": "2026-10-20T00:00:00.000Z", "last_seen": "2026-11-02T00:00:00.000Z"}}]
+  -- AFTER: SSH login to vetsrv01
+     @timestamp                            2026-11-03T15:31:03.952Z
+     event.action                          ssh_login
+     user.name                             vetadmin
+     source.ip                             10.40.10.35
+     host.name                             vetsrv01
+     examplevet.source_asset.name          unknown device (internal, not in inventory)
+     examplevet.asset.criticality          high
+     user.roles                            ["admin"]
+     examplevet.identity.privileged        yes
+  -- AFTER: DNS query
+     @timestamp                            2026-11-03T15:31:03.963Z
+     dns.question.name                     m19863.exfil.example
+     host.name                             router01
+     threat.enrichments                    [{"matched": {"field": "dns.question.name", "atomic": "exfil.example", "type": "indicator_match_rule"}, "indicator": {"type": "domain-name", "description": "DNS tunnelling infrastructure (parent domain)", "confidence": "Medium", "provider": "lab-intel (fictional)", "first_seen": "2026-09-01T00:00:00.000Z", "last_seen": "2026-10-30T00:00:00.000Z"}}]
+  -- AFTER: DNS query for our own booking site
+     dns.question.name                     booking.examplevet.example
+     examplevet.ti.suppressed_expired      ["booking.examplevet.example"]
+
+4. identity: at ingest vs at query time (alice)
+  enriched at ingest (2026-11-01 snapshot):  examplevet.identity.status = active
+  enriched at query  (2026-11-03 snapshot):  examplevet.identity.status = suspended (INC-0042 account takeover)

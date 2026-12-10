@@ -1,0 +1,27 @@
+base year 2: B $30,966 · C $23,696
+
+assumption                 label              range      B year 2 (low → high)      C year 2 (low → high)  B cheaper?
+supplier_oncall_month      estimated       800–2000       26,166 →     40,566       23,696 →     23,696  no
+pages_per_week             assumed           0.5–10       29,114 →     40,846       23,696 →     23,696  no
+incidents_per_year         assumed              1–6       29,446 →     37,046       22,176 →     29,776  no
+mdr_year                   estimated     7200–14400       30,966 →     30,966       21,296 →     28,496  no
+incident_hours             estimated           8–40       29,446 →     35,526       22,176 →     28,256  no
+tuning_h_month             assumed              1–6       29,826 →     35,526       22,556 →     28,256  no
+supplier_rate              assumed           80–120       29,106 →     34,066       22,226 →     26,146  no
+triage_min                 assumed             5–30       29,319 →     33,436       23,696 →     23,696  no
+change_validation_h        estimated          0.5–2       30,396 →     33,816       23,126 →     26,546  no
+changes_per_year           assumed            12–52       30,111 →     32,961       22,841 →     25,691  no
+verify_review_h_week       assumed            0.1–1       30,670 →     32,448       23,400 →     25,178  no
+clinic_drill_h_quarter     assumed              2–6       30,586 →     32,106       23,316 →     24,836  no
+restore_test_h_month       estimated         0.75–2       30,681 →     32,106       23,411 →     24,836  no
+access_review_h_quarter    assumed            0.5–3       30,890 →     31,270       23,620 →     24,000  no
+internal_rate              assumed            30–50       30,830 →     31,170       23,560 →     23,900  no
+supplier_oncall_ack_min    assumed            15–60       30,966 →     30,966       23,696 →     23,696  no
+mdr_onboarding_h           assumed            10–60       30,966 →     30,966       23,696 →     23,696  no
+business_hours_per_week    assumed            50–60       30,966 →     30,966       23,696 →     23,696  no
+backup_watch_setup_h       estimated            2–6       30,966 →     30,966       23,696 →     23,696  no
+
+pairs of the top 8 assumptions, both ends: 1 combination(s) make B cheaper
+  supplier_oncall_month=800 and mdr_year=14400: B $26,166 < C $28,496
+
+no effect on year-2 cost of B or C (year-1 only, scenario A only, or service quality only): backup_watch_setup_h, business_hours_per_week, supplier_oncall_ack_min, mdr_onboarding_h

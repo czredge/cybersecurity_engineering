@@ -1,0 +1,9 @@
+FOUND   S1 identity SSH login vetadmin from 127.0.0.77 with the admin key        T1078 +0.3 s
+PARTIAL S2 endpoint discovery (id, hostname, ls)                                 T1033 not found · T1083 -0.7 s
+FOUND   S3 endpoint read ~/.aws/credentials                                      T1552.001 -0.7 s
+FOUND   S4 endpoint persistence via crontab                                      T1053.003 -0.7 s
+FOUND   S5 network  DNS exfiltration, 3 hex-labelled queries to exfil.example    T1048.003 +0.2 s
+FOUND   S6 cloud    stolen key lists buckets and objects, downloads clients-2026 T1530 -0.3 s
+FOUND   S7 cloud    stolen key stops the audit trail                             T1685.002 -0.6 s
+
+6/7 steps fully reconstructed

@@ -1,0 +1,28 @@
+=== A-default
+11:36:46 start: 1200 events at 20/s
+11:37:01 gateway DOWN
+11:37:31 gateway UP
+11:38:03 done
+sent 1200 · delivered 894 unique · missing 306 (1-290, 311-318, 331-338) · duplicates 0
+=== B-default-restart
+11:38:07 start: 1200 events at 20/s
+11:38:22 gateway DOWN
+11:38:32 agent stopped (as in a reboot)
+11:38:37 agent started again
+11:38:52 gateway UP
+11:39:25 done
+sent 1200 · delivered 703 unique · missing 497 (1-497) · duplicates 0
+=== C-persistent-restart
+11:39:29 start: 1200 events at 20/s
+11:39:44 gateway DOWN
+11:39:54 agent stopped (as in a reboot)
+11:39:59 agent started again
+11:40:14 gateway UP
+11:40:46 done
+sent 1200 · delivered 910 unique · missing 290 (1-290) · duplicates 0
+=== D-shortretry
+11:40:50 start: 1200 events at 20/s
+11:41:05 gateway DOWN
+11:41:35 gateway UP
+11:42:07 done
+sent 1200 · delivered 48 unique · missing 1152 (1-945, 954-1005, 1014-1064, 1073-1112, 1125-1164, 1177-1200) · duplicates 0

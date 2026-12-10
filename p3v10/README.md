@@ -16,14 +16,19 @@ A disposable lab VM; the lab runs as root. Time: about 60 minutes, including the
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `netlab.sh`
-- `pyramid_demo.sh`
+- `blocklist.txt`
 - `compare-worksheet.md`
+- `demo-output.txt`
+- `detect_mass_change.sh`
+- `ioc_check.sh`
+- `netlab.sh`
+- `payload/` (1 file)
+- `pyramid_demo.sh`
+- `setup_lab7.sh`
+- `simulate_ransomware.sh`
 - `slow_variant.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -34,10 +39,6 @@ The options below are the ones used in the video.
 3. Fill in the kit's `compare-worksheet.md`: for each approach, how the attacker evades it, what that costs them, false alarms, deployment, and maintenance.
 4. Improve the detection so the slow variant (`slow_variant.sh`) is caught, and check whether the legitimate migration still causes a false alarm.
 5. Clean up: `sudo bash netlab.sh down`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

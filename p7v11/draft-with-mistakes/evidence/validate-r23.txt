@@ -1,0 +1,14 @@
+PASS  R2 B1  should alert      alert  10 failures in 54 s, one source
+PASS  R2 B2  should not alert  none   9 failures in 30 s
+PASS  R2 B3  should not alert  none   10 failures over 61.2 s (slow)  ← by design; a slow attack stays under it (known limitation)
+PASS  R2 B4  should not alert  none   20 failures in 60 s from 10 sources (2 each)  ← by design; distributed guessing is a blind spot
+PASS  R3 S1  should alert      alert  5 failures → success → read at +119 s
+PASS  R3 S2  should not alert  none   5 failures → success → read at +121 s
+PASS  R3 S3  should not alert  none   4 failures → success → read
+PASS  R3 S4  should not alert  none   failures from A, success + read from B  ← by design; source change is a blind spot
+
+8/8 boundary cases as expected (synthetic fixtures, schema validation)
+
+R3 on logs_auth (all events)       → 1 alert(s): alice from 198.51.100.23, 29 failures, 40 reads
+R3 on data_access events dropped   → 0 alert(s)
+   only 44 of 18089 auth events are data_access; losing them silently disables R3

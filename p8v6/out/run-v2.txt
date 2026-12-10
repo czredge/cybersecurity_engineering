@@ -1,0 +1,12 @@
+in/alerts-batch1.jsonl: 107 new alert(s), 1 already seen · explained 75 · held 0 · cases opened 6
+in/alerts-batch1.jsonl: 0 new alert(s), 108 already seen · explained 0 · held 0 · cases opened 0
+in/alerts-batch2.jsonl: 1 new alert(s), 1 already seen · explained 0 · held 1 · cases opened 0 · simulated outage: change
+1946ee070e3cfacf change: still failing
+0 retries completed · held now 1
+1946ee070e3cfacf change: enriched → explained: change record CHG-0108
+1 retry completed · held now 0
+CASE-0001: 'block source at the firewall' → approved: recorded, not executed in lab (matches INC-0042; address on 3 feeds) by Incident lead
+CASE-0001: 'disable the account's sessions and force a password reset' → approved: recorded, not executed in lab (alice confirmed she did not log in from 198.51.100.23 [lab stand-in]) by Incident lead
+CASE-0001: 'block source at the firewall' is 'approved: recorded, not executed in lab (matches INC-0042; address on 3 feeds)', not awaiting approval
+CASE-0006: 'collect crontab + audit records for the path' is 'done (automatic)', not awaiting approval
+CASE-0001: 'block source at the firewall' is 'approved: recorded, not executed in lab (matches INC-0042; address on 3 feeds)', not awaiting approval

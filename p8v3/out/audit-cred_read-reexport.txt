@@ -1,0 +1,22 @@
+----
+type=PROCTITLE msg=audit(11/04/26 15:59:54.391:7) : proctitle=auditctl -w /home/vetadmin/.aws/credentials -p r -k cred_read 
+type=PATH msg=audit(11/04/26 15:59:54.391:7) : item=0 name=/home/vetadmin/.aws/ inode=1573149 dev=fe:00 mode=dir,700 ouid=vetadmin ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 15:59:54.391:7) : cwd=/home/claude/p8v2/lab 
+type=SOCKADDR msg=audit(11/04/26 15:59:54.391:7) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 15:59:54.391:7) : arch=x86_64 syscall=sendto success=yes exit=1096 a0=0x4 a1=0x7ffdfcc1d120 a2=0x448 a3=0x0 items=1 ppid=172 pid=231 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 15:59:54.391:7) : auid=unset ses=unset subj=kernel op=add_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 16:00:01.071:17) : proctitle=cat /home/vetadmin/.aws/credentials 
+type=PATH msg=audit(11/04/26 16:00:01.071:17) : item=0 name=/home/vetadmin/.aws/credentials inode=1573150 dev=fe:00 mode=file,600 ouid=vetadmin ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 16:00:01.071:17) : cwd=/home/vetadmin 
+type=SYSCALL msg=audit(11/04/26 16:00:01.071:17) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7fff9c534d4b a2=O_RDONLY a3=0x0 items=1 ppid=253 pid=260 auid=unset uid=vetadmin gid=vetadmin euid=vetadmin suid=vetadmin fsuid=vetadmin egid=vetadmin sgid=vetadmin fsgid=vetadmin tty=(none) ses=unset comm=cat exe=/usr/bin/cat subj=kernel key=cred_read 
+----
+type=PROCTITLE msg=audit(11/04/26 16:01:07.679:28) : proctitle=python3 investigate.py 
+type=PATH msg=audit(11/04/26 16:01:07.679:28) : item=0 name=/home/vetadmin/.aws/credentials inode=1573150 dev=fe:00 mode=file,600 ouid=vetadmin ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 16:01:07.679:28) : cwd=/home/claude/p8v2/lab 
+type=SYSCALL msg=audit(11/04/26 16:01:07.679:28) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7f6b6dbbf350 a2=O_RDONLY|O_CLOEXEC a3=0x0 items=1 ppid=343 pid=345 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cred_read 
+----
+type=PROCTITLE msg=audit(11/04/26 16:01:33.783:29) : proctitle=python3 investigate.py 
+type=PATH msg=audit(11/04/26 16:01:33.783:29) : item=0 name=/home/vetadmin/.aws/credentials inode=1573150 dev=fe:00 mode=file,600 ouid=vetadmin ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 16:01:33.783:29) : cwd=/home/claude/p8v2/lab 
+type=SYSCALL msg=audit(11/04/26 16:01:33.783:29) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7fb37dfbf810 a2=O_RDONLY|O_CLOEXEC a3=0x0 items=1 ppid=358 pid=363 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cred_read 

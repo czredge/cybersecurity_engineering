@@ -1,0 +1,33 @@
+PASS  all deliverables present
+PASS  collection plan: each use case has ATT&CK, source, fields, method, validation and retention
+FAIL  collection plan: every use case validated (PASS)
+      not validated: ['UC5']
+PASS  collection plan: validation evidence files exist
+FAIL  ATT&CK: technique IDs valid in Enterprise ATT&CK v20.0
+      T1562.008 revoked → T1685.002
+PASS  pipeline: configuration files present, and every one the package names exists
+FAIL  schema mapping: ECS fields exist with the stated type (custom namespaces excepted)
+      wrong or unknown: ['sshd.auth:source.ip']
+PASS  schema mapping: every collected source in the plan has mapping rows
+FAIL  samples: at least 2 golden samples (samples/golden*.jsonl) per mapped source, each with expected fields
+      sources with < 2 samples: ['sshd.auth']
+PASS  samples: latest validation run passes every golden sample
+FAIL  quality: checks for missing data AND delayed data defined, with thresholds
+      detects: ['missing', 'parsing']
+PASS  quality: every check's fault test fired (its alert text is in its evidence file)
+FAIL  recovery: final configuration shows 0 missing and 0 duplicates in its evidence file
+      final: evidence/recovery-B-default-restart.txt → sent 1200 · delivered 994 unique · missing 206 (291-496) · duplicates 0
+PASS  recovery: recovery time stated [measured]
+PASS  recovery: an interruption WITH an agent restart was tested
+PASS  storage: retention per stream, holds, snapshot retention, a verified restore tested in the last 12 months
+FAIL  cost: volumes labelled [measured] / [estimated] / [assumed]
+      use all three labels
+FAIL  cost: every adopted filter keeps all required use cases
+      adopted with a failing use case: ['F1 v1']
+FAIL  AI use: each AI-assisted component lists validation and uncertain-output handling
+      table: component | AI role | validation | result | uncertain output
+PASS  decisions: at least five, each with alternatives and what would change your mind
+PASS  hygiene: only reserved example domains and private/documentation IPs
+PASS  hygiene: no secrets
+
+13/22 checks passed. Structure and evidence checked; quality is for the reviewer.

@@ -1,0 +1,16 @@
+type     value                                       sources                                         conf   age    decision  issues
+domain   exfil.example                               vendorx                                         70     20     alert     -
+domain   pay-examplevet.example                      clinicsec-isac;community-blocklist              60     3      watch     -
+domain   portal-login.examplevet-support.example     clinicsec-isac;vendorx                          80     2      alert     -
+domain   updates.example                             community-blocklist                                           discard   UNSAFE: on our allow-list: ExampleVet's patch server (egress allow-list; no confidence; no dates; no context; single source, no provenance
+ipv4     10.40.10.21                                 community-blocklist                                           discard   UNSAFE: one of our own assets; no confidence; no dates; no context; single source, no provenance
+ipv4     192.0.2.5                                   community-blocklist                                           watch     no confidence; no dates; no context; single source, no provenance
+ipv4     198.51.100.23                               clinicsec-isac;community-blocklist;vendorx      90     1      alert     -
+ipv4     198.51.100.24                               clinicsec-isac                                  80     1      alert     -
+ipv4     198.51.100.25                               vendorx                                         90     1      alert     -
+ipv4     198.51.100.99                               community-blocklist                                           watch     no confidence; no dates; no context; single source, no provenance
+ipv4     203.0.113.77                                clinicsec-isac;community-blocklist;vendorx      70     177    discard   sources disagree (30–70); stale: last seen 177 days ago; expired per vendorx
+md5      d41d8cd98f00b204e9800998ecf8427e            community-blocklist                                           discard   UNSAFE: MD5 of an empty file: matches every empty file; no confidence; no dates; no context; single source, no provenance
+sha256   e3b0c44298fc1c149afbf4c8996fb92427ae41e464  clinicsec-isac;community-blocklist              40     64     discard   UNSAFE: SHA-256 of an empty file: matches every empty file
+
+20 rows → 13 unique indicators · alert 5 · watch 3 · discard 5

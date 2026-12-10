@@ -1,0 +1,5 @@
+logs_auth  retention 365 d · delete   0 partitions (—) · on hold 0 · keep 121
+logs_dns   retention  90 d · delete  29 partitions (2026-07-07 … 2026-08-04) · on hold 0 · keep 92
+logs_web   retention  30 d · delete  87 partitions (2026-07-07 … 2026-10-03) · on hold 2 · keep 34
+applied: dropped 116 partitions, freed 21.3 MB
+live size after retention: 25 MB

@@ -1,0 +1,38 @@
+flowchart LR
+  classDef risk stroke:#BE412B,color:#BE412B
+  analyst([analyst])
+  subgraph L_collection["collection"]
+    src["sshd auth log (vetsrv01)"]
+    agent["OTel agent · persistent queue<br/><i>if down: queues to disk (P5-V6)</i>"]
+  end
+  subgraph L_processing["processing"]
+    gateway["OTel gateway :4517<br/><i>if down: agent queues</i>"]
+    proc["processor.py · parse + enrich<br/><i>if down: v2 waits and retries (evidence/outage-v2.txt)</i>"]
+    ctx["assets.csv · identities.csv"]
+  end
+  subgraph L_storage["storage"]
+    store["PostgreSQL :5545 · events<br/><i>if down: search, detection and cases all stop</i>"]
+  end
+  subgraph L_search["search"]
+    api["search API :8088"]
+  end
+  subgraph L_detection["detection"]
+    detect["detect.py · UC1 every 5 s<br/><i>if down: nothing alerts; no heartbeat check yet</i>"]
+  end
+  subgraph L_cases["cases"]
+    cases["cases + case_items"]
+  end
+  src -->|"file tail"| agent
+  agent -.->|"OTLP gRPC · TLS: no (insecure: true)"| gateway
+  gateway -->|"JSON file"| proc
+  ctx -->|"CSV lookup"| proc
+  proc -.->|"SQL · TLS: no · trust auth"| store
+  store -.->|"SQL poll · TLS: no · trust auth"| detect
+  detect -->|"one transaction"| cases
+  store -.->|"SQL · TLS: no · trust auth"| api
+  api -.->|"HTTP, no auth · TLS: no"| analyst
+  linkStyle 1 stroke:#BE412B,stroke-width:2px,color:#BE412B
+  linkStyle 4 stroke:#BE412B,stroke-width:2px,color:#BE412B
+  linkStyle 5 stroke:#BE412B,stroke-width:2px,color:#BE412B
+  linkStyle 7 stroke:#BE412B,stroke-width:2px,color:#BE412B
+  linkStyle 8 stroke:#BE412B,stroke-width:2px,color:#BE412B

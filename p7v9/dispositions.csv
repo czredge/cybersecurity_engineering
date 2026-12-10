@@ -1,0 +1,7 @@
+alert,rule,time,disposition,evidence
+R2 198.51.100.23,R2,2026-11-03 09:56:32,true positive (INC-0042),../p7v4/out/rules-run2.txt
+R3 alice 198.51.100.23,R3,2026-11-03 09:56:38,true positive (INC-0042),../p7v4/out/rules-run2.txt
+R4 198.51.100.23,R4,2026-11-03 09:56:29,true positive (INC-0042),../p7v4/out/rules-run2.txt
+R4 exfil.example,R4,2026-11-03 10:31:03,test artefact (Stage 5 collection check),../p7v7/HUNT-001-record.md
+R5 alice 198.51.100.23,R5,2026-11-03 09:56:38,true positive (INC-0042),../p7v4/out/rules-run2.txt
+DET-004 alice 198.51.100.23,DET-004,2026-11-03 09:56:38,true positive (INC-0042),../p7v6/out/cases.txt

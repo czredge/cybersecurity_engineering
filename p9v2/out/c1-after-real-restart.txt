@@ -1,0 +1,7 @@
+table inet inc0043 {
+	chain in {
+		type filter hook input priority filter - 10; policy accept;
+		ip saddr 127.0.0.77 tcp dport 2222 drop comment "C1 INC-0043 attacker address"
+	}
+}
+2026-11-06T12:44:38Z

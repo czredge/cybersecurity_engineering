@@ -1,0 +1,11 @@
+PASS  Q1  every requirement has an ID, a 'shall' statement, a priority and a business owner
+PASS  Q2  testable: no vague words, and an acceptance test with a measurable pass condition
+PASS  Q3  design-neutral: says what's needed, not which product (that's P9-V3)
+PASS  T1  traceable: every requirement cites known assets, risks and interview notes or documents
+PASS  T2  every critical asset has a business owner and at least one requirement
+PASS  B1  recovery targets within the BIA's maximum RTO and RPO
+PASS  B2  every process with a finite MTD has an RTO requirement
+PASS  R1  every risk is treated by a requirement, or accepted by someone with the authority for its rating
+PASS  C1  no two requirements set different values for the same target
+
+9/9 checks passed

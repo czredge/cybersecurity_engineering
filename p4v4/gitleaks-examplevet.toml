@@ -1,0 +1,19 @@
+# gitleaks rules for ExampleVet: the defaults plus two patterns the defaults missed in P4-V4
+[extend]
+useDefault = true
+
+[[rules]]
+id = "examplevet-payment-key"
+description = "Payment provider API key (lab format pay_lab_ / pay_live_)"
+regex = '''pay_(lab|live)_[A-Za-z0-9]{24,}'''
+keywords = ["pay_lab_", "pay_live_"]
+
+[[rules]]
+id = "password-in-url"
+description = "Password embedded in a connection URL"
+regex = '''[a-z][a-z0-9+.-]*://[^:/\s"']+:([^@/\s"']{6,})@'''
+secretGroup = 1
+keywords = ["://"]
+    [rules.allowlist]
+    description = "placeholders left after a history rewrite"
+    regexes = ['''REMOVED-ROTATED''']

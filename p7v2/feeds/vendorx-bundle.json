@@ -1,0 +1,110 @@
+{
+ "type": "bundle",
+ "id": "bundle--ed1f3589-c9e9-485e-92c3-afc0db6e4a3e",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--f396b7ba-fbb2-4302-a178-2a6e533d3eb8",
+   "created": "2026-11-04T15:01:39.297319Z",
+   "modified": "2026-11-04T15:01:39.297319Z",
+   "name": "Vendor X Threat Research (fictional)",
+   "identity_class": "organization"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--48c2eced-3876-4df9-aae6-8ce680f98d34",
+   "created_by_ref": "identity--f396b7ba-fbb2-4302-a178-2a6e533d3eb8",
+   "created": "2026-11-04T15:01:39.297531Z",
+   "modified": "2026-11-04T15:01:39.297531Z",
+   "name": "Credential-stuffing node",
+   "description": "Seen in campaign VX-2026-41 against healthcare portals.",
+   "pattern": "[ipv4-addr:value = '198.51.100.23']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-03T09:00:00Z",
+   "valid_until": "2026-12-03T00:00:00Z",
+   "labels": [
+    "credential-access"
+   ],
+   "confidence": 90
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--146c4872-500e-4439-86d5-3167e6ae863d",
+   "created_by_ref": "identity--f396b7ba-fbb2-4302-a178-2a6e533d3eb8",
+   "created": "2026-11-04T15:01:39.303571Z",
+   "modified": "2026-11-04T15:01:39.303571Z",
+   "name": "Credential-stuffing node",
+   "description": "Campaign VX-2026-41.",
+   "pattern": "[ipv4-addr:value = '198.51.100.25']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-11-03T09:00:00Z",
+   "valid_until": "2026-12-03T00:00:00Z",
+   "labels": [
+    "credential-access"
+   ],
+   "confidence": 90
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7db58121-6dae-4e90-8e24-77113a31a783",
+   "created_by_ref": "identity--f396b7ba-fbb2-4302-a178-2a6e533d3eb8",
+   "created": "2026-11-04T15:01:39.304243Z",
+   "modified": "2026-11-04T15:01:39.304243Z",
+   "name": "Old scanner",
+   "description": "Expired: kept for history.",
+   "pattern": "[ipv4-addr:value = '203.0.113.77']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-04-01T00:00:00Z",
+   "valid_until": "2026-06-01T00:00:00Z",
+   "labels": [
+    "reconnaissance"
+   ],
+   "confidence": 30
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c3773707-5adb-45dd-95fb-a2d894eef526",
+   "created_by_ref": "identity--f396b7ba-fbb2-4302-a178-2a6e533d3eb8",
+   "created": "2026-11-04T15:01:39.304792Z",
+   "modified": "2026-11-04T15:01:39.304792Z",
+   "name": "Phishing kit domain",
+   "description": "Kit imitating clinic portals.",
+   "pattern": "[domain-name:value = 'portal-login.examplevet-support.example']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-10-28T00:00:00Z",
+   "valid_until": "2026-12-28T00:00:00Z",
+   "labels": [
+    "phishing"
+   ],
+   "confidence": 80
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5a180a39-805e-4184-ab1e-35d5b1f0f4bd",
+   "created_by_ref": "identity--f396b7ba-fbb2-4302-a178-2a6e533d3eb8",
+   "created": "2026-11-04T15:01:39.306101Z",
+   "modified": "2026-11-04T15:01:39.306101Z",
+   "name": "Exfil DNS zone",
+   "description": "Data encoded in subdomain labels.",
+   "pattern": "[domain-name:value = 'exfil.example']",
+   "pattern_type": "stix",
+   "pattern_version": "2.1",
+   "valid_from": "2026-10-15T00:00:00Z",
+   "valid_until": "2027-01-15T00:00:00Z",
+   "labels": [
+    "exfiltration"
+   ],
+   "confidence": 70
+  }
+ ]
+}

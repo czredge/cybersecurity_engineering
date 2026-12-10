@@ -1,0 +1,6 @@
+DRIFT  sshd.passwordauthentication: no  →  yes
+DRIFT  sshd.drop-ins: 50-lab-harden.conf  →  10-debug.conf 50-lab-harden.conf
+DRIFT  perm./etc/examplevet-app.conf: 640 root:root  →  666 root:root
+DRIFT  firewall.rules: added   tcp dport 6379 accept
+
+17 settings checked, 4 drifted

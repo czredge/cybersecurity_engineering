@@ -1,0 +1,41 @@
+A1  logs_auth day 2026-07-06  count 21 (z -21.8)
+     generated 21 · real 0 · distinct sources 14 · UTC span 2026-07-07 00:00:02 → 2026-07-07 03:30:21 · distinct UTC hours 4
+A2  logs_auth day 2026-09-09  count 129 (z -3.5)
+     generated 129 · real 0 · distinct sources 20 · UTC span 2026-09-09 04:16:55 → 2026-09-10 03:43:42 · distinct UTC hours 24
+A3  logs_auth day 2026-11-03  count 212 (z 10.5)
+     generated 123 · real 89 · distinct sources 21 · UTC span 2026-11-03 05:06:14 → 2026-11-03 23:30:38 · distinct UTC hours 19
+     real events: data_access ×44, login_failure ×29, - ×8, ssh_login ×4
+A4  logs_auth hour 2026-09-14 09:00  count 17 (z 3.7)
+     generated 17 · real 0 · distinct sources 11 · UTC span 2026-09-14 13:01:27 → 2026-09-14 13:59:46 · distinct UTC hours 1
+A5  logs_auth hour 2026-11-03 09:00  count 80 (z 25.0)
+     generated 5 · real 75 · distinct sources 6 · UTC span 2026-11-03 14:01:19 → 2026-11-03 14:56:48.858000 · distinct UTC hours 1
+     real events: data_access ×44, login_failure ×29, login_success ×2
+A6  logs_auth hour 2026-11-03 10:00  count 18 (z 4.0)
+     generated 4 · real 14 · distinct sources 5 · UTC span 2026-11-03 15:20:11 → 2026-11-03 15:59:19 · distinct UTC hours 1
+     real events: - ×8, ssh_login ×4, sshd_listening ×2
+A7  logs_web day 2026-09-14  count 221 (z -15.1)
+     generated 221 · real 0 · distinct sources 20 · UTC span 2026-09-15 00:01:38 → 2026-09-15 03:59:39 · distinct UTC hours 4
+A8  logs_web day 2026-09-17 → 2026-10-02  count 0 (z -17.8)
+     generated 0 · real 0 · distinct sources 0 · UTC span None → None · distinct UTC hours 0
+A9  logs_web day 2026-10-03  count 247 (z -14.8)
+     generated 247 · real 0 · distinct sources 20 · UTC span 2026-10-04 00:00:52 → 2026-10-04 03:59:18 · distinct UTC hours 4
+A10 logs_web hour 2026-10-16 22:00  count 93 (z 4.2)
+     generated 93 · real 0 · distinct sources 20 · UTC span 2026-10-17 02:00:37 → 2026-10-17 02:59:52 · distinct UTC hours 1
+A11 logs_web hour 2026-10-19 00:00  count 88 (z 3.5)
+     generated 88 · real 0 · distinct sources 20 · UTC span 2026-10-19 04:00:05 → 2026-10-19 04:58:51 · distinct UTC hours 1
+A12 logs_web hour 2026-11-01 01:00  count 123 (z 8.2)
+     generated 63 · real 0 · distinct sources 19 · UTC span 2026-11-01 06:03:12 → 2026-11-01 06:58:39 · distinct UTC hours 1
+A13 logs_web hour 2026-11-03 09:00  count 222 (z 21.6)
+     generated 59 · real 163 · distinct sources 22 · UTC span 2026-11-03 14:00:07 → 2026-11-03 14:59:48 · distinct UTC hours 1
+     real events: /search ×88, /login ×62, /metrics ×13
+A14 logs_dns day 2026-08-04  count 138 (z -42.6)
+     generated 138 · real 0 · distinct sources 20 · UTC span 2026-08-05 00:00:04 → 2026-08-05 03:57:48 · distinct UTC hours 4
+A15 logs_dns day 2026-11-03  count 662 (z -8.9)
+     generated 647 · real 15 · distinct sources 21 · UTC span 2026-11-03 05:00:50 → 2026-11-03 23:59:35 · distinct UTC hours 19
+     real events: - ×10, booking.examplevet.example ×1, m19863.exfil.example ×1, m19965.exfil.example ×1
+A16 logs_dns hour 2026-11-01 01:00  count 69 (z 6.1)
+     generated 47 · real 0 · distinct sources 18 · UTC span 2026-11-01 06:01:37 → 2026-11-01 06:56:13 · distinct UTC hours 1
+
+context: retention {'logs_auth': 365, 'logs_dns': 90, 'logs_web': 30} · legal holds [('INC-0042', '2026-11-02', '2026-11-03'), ('INC-0031', '2026-09-15', '2026-09-16')]
+context: logs_web   retention  30 d · delete  87 partitions (2026-07-07 … 2026-10-03) · on hold 2 · keep 34
+context: US daylight saving time ended 2026-11-01 02:00 → 01:00 (America/New_York): the 01:00 hour happened twice

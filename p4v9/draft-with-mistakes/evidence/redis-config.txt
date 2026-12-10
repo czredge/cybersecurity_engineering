@@ -1,0 +1,3 @@
+# pasted from /etc/redis/redis.conf for the evidence folder
+bind 127.0.0.1
+requirepass Lab-Redis-Pass-2026x

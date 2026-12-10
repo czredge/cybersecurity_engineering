@@ -1,0 +1,19 @@
+# Authorised simulation plan (LAB). Stand-in approval: in a real organisation the system owner signs this, not the tester.
+id: SIM-2026-011
+detection: DET-001 v3 (rule R1)
+purpose: "validate DET-001 before production: regression (P1-P4), new variants, negatives, and missing-telemetry behaviour"
+approved_by: Practice manager (system owner) [lab stand-in]
+approved_on: 2026-11-04
+status: approved
+scope:
+  hosts: [lab-vm]                       # your lab VM's hostname (P1-V4); simulate.sh refuses any other host
+  actions: write harmless cron entries (/bin/true), marked "# P7-V5-LAB"; stop/start auditd; remove audit rules
+  not_in_scope: production hosts, real schedules, network activity, other users' data
+window: {start: "2026-11-04T13:00:00-05:00", end: "2026-11-04T17:00:00-05:00"}
+safety:
+  payload: /bin/true only; the cron daemon is not running in the lab
+  marker: "# P7-V5-LAB"
+  stop_conditions: [any unexpected file outside cron paths changes, auditd fails to restart, leftovers after cleanup]
+  cleanup: remove every file/line with the marker; restore audit rules; report leftover count (must be 0)
+notify: [Security on-call (lab stand-in)]
+evidence: out/cases.txt, out/audit-cron.txt, out/health.txt, out/validate.txt

@@ -1,0 +1,80 @@
+- id: F6
+  kind: boundary
+  finding: "pay \u2192 web crosses payment-provider \u2192 cloud with auth=none, enc=tls (webhook: deposit paid for order ID)"
+  breaks: integrity of deposits (REQ-09 scope); any boundary needs authentication
+- id: F4
+  kind: third-party
+  finding: '[''A3'', ''A4''] to llm-provider with no agreement: question + client''s name, phone, pets and appointment history as context'
+  breaks: N1 (client data), REQ-10 scope; Privacy lead must approve
+- id: SPOF
+  kind: dependency
+  finding: 'dns (clinic-northside): losing it stops P2 clinical records at all 3 sites: northside, riverside, eastgate'
+  breaks: REQ-01 (clinical history at every clinic within 1 h)
+- id: SPOF
+  kind: dependency
+  finding: 'srv (clinic-northside): losing it stops P2 clinical records at all 3 sites: northside, riverside, eastgate'
+  breaks: REQ-01 (clinical history at every clinic within 1 h)
+- id: SPOF
+  kind: dependency
+  finding: 'P2 at riverside depends on another site: [''dns'', ''srv'', ''vpn'']'
+  breaks: REQ-01, REQ-13 (Eastgate)
+- id: SPOF
+  kind: dependency
+  finding: 'P2 at eastgate depends on another site: [''dns'', ''srv'', ''vpn'']'
+  breaks: REQ-01, REQ-13 (Eastgate)
+- id: CMODE
+  kind: common-mode
+  finding: A6 lives on ['bucket', 'srv']; control of ['srv'] can destroy every copy
+  breaks: REQ-05 (no single account can delete backups)
+- id: CYCLE
+  kind: recovery
+  finding: rebuilding srv needs ['S1', 'S2', 'S3'], which are stored on srv
+  breaks: REQ-01, REQ-04 (restore can't start)
+- id: PATH
+  kind: attack path
+  finding: client (internet) reaches db ['A3'] with no hop needing two factors
+  breaks: REQ-10 (only the client's own data)
+- id: PATH
+  kind: attack path
+  finding: client (internet) reaches db ['A3'] with no hop needing two factors
+  breaks: N1
+- id: PATH
+  kind: attack path
+  finding: client (internet) reaches db ['A3'] with no hop needing two factors
+  breaks: REQ-10 (only the client's own data)
+- id: PATH
+  kind: attack path
+  finding: client (internet) reaches db ['A3'] with no hop needing two factors
+  breaks: N1
+- id: PATH
+  kind: attack path
+  finding: pay (payment-provider) reaches db ['A3'] with no hop needing two factors
+  breaks: REQ-10 (only the client's own data)
+- id: PATH
+  kind: attack path
+  finding: pay (payment-provider) reaches db ['A3'] with no hop needing two factors
+  breaks: N1
+- id: PATH
+  kind: attack path
+  finding: sup (supplier-office) reaches bucket ['A6'] with no hop needing two factors
+  breaks: REQ-08 (second factor)
+- id: PATH
+  kind: attack path
+  finding: sup (supplier-office) reaches db ['A3'] with no hop needing two factors
+  breaks: REQ-08 (second factor)
+- id: PATH
+  kind: attack path
+  finding: sup (supplier-office) reaches srv ['A1', 'A2', 'A6'] with no hop needing two factors
+  breaks: REQ-08 (second factor)
+- id: DETECT
+  kind: detection
+  finding: srv logs reach siem after up to 24 h
+  breaks: REQ-06 (detect within 15 min)
+- id: DETECT
+  kind: detection
+  finding: web logs reach siem after up to 24 h
+  breaks: REQ-06 (detect within 15 min)
+- id: DETECT
+  kind: detection
+  finding: bastion logs reach siem after up to 24 h
+  breaks: REQ-06 (detect within 15 min)

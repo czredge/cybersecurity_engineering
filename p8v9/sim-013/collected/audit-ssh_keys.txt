@@ -1,0 +1,69 @@
+----
+type=PROCTITLE msg=audit(11/05/26 15:43:49.990:52) : proctitle=auditctl -w /home/clinicadmin/.ssh/authorized_keys -p wa -k ssh_keys 
+type=PATH msg=audit(11/05/26 15:43:49.990:52) : item=0 name=/home/clinicadmin/.ssh/ inode=1573866 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:43:49.990:52) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:43:49.990:52) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:43:49.990:52) : arch=x86_64 syscall=sendto success=yes exit=1104 a0=0x4 a1=0x7ffced5cb580 a2=0x450 a3=0x0 items=1 ppid=1628 pid=1705 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:43:49.990:52) : auid=unset ses=unset subj=kernel op=add_rule key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:44:54.374:62) : proctitle=rm -rf /home/clinicadmin/.ssh 
+type=PATH msg=audit(11/05/26 15:44:54.374:62) : item=1 name=authorized_keys inode=1573867 dev=fe:00 mode=file,600 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/05/26 15:44:54.374:62) : item=0 name=/home/claude/p8v9/kit/sim-013 inode=1573866 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:44:54.374:62) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SYSCALL msg=audit(11/05/26 15:44:54.374:62) : arch=x86_64 syscall=unlinkat success=yes exit=0 a0=0x4 a1=0x56234ba77ae0 a2=0x0 a3=0x17 items=2 ppid=1821 pid=1829 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=rm exe=/usr/bin/rm subj=kernel key=ssh_keys 
+----
+type=PROCTITLE msg=audit(11/05/26 15:44:54.374:63) : proctitle=rm -rf /home/clinicadmin/.ssh 
+type=PATH msg=audit(11/05/26 15:44:54.374:63) : item=1 name=/home/clinicadmin/.ssh inode=1573866 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/05/26 15:44:54.374:63) : item=0 name=/home/clinicadmin/ inode=876873 dev=fe:00 mode=dir,750 ouid=clinicadmin ogid=clinicadmin rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:44:54.374:63) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SYSCALL msg=audit(11/05/26 15:44:54.374:63) : arch=x86_64 syscall=unlinkat success=yes exit=0 a0=AT_FDCWD a1=0x56234ba6e380 a2=0x200 a3=0x56234ba779e0 items=2 ppid=1821 pid=1829 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=rm exe=/usr/bin/rm subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:44:54.374:63) : auid=unset ses=4294967295op=remove_rule path=/home/clinicadmin/.ssh/authorized_keys key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:00.233:9) : proctitle=auditctl -w /home/clinicadmin/.ssh/authorized_keys -p wa -k ssh_keys 
+type=PATH msg=audit(11/05/26 15:50:00.233:9) : item=0 name=/home/clinicadmin/.ssh/ inode=1573768 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:00.233:9) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:50:00.233:9) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:50:00.233:9) : arch=x86_64 syscall=sendto success=yes exit=1104 a0=0x4 a1=0x7fffb853a0b0 a2=0x450 a3=0x0 items=1 ppid=136 pid=216 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:50:00.233:9) : auid=unset ses=unset subj=kernel op=add_rule key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:29.457:14) : proctitle=rm -rf /home/clinicadmin/.ssh keys/clinic keys/clinic.pub 
+type=PATH msg=audit(11/05/26 15:50:29.457:14) : item=1 name=authorized_keys inode=1573769 dev=fe:00 mode=file,600 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/05/26 15:50:29.457:14) : item=0 name=/home/claude/p8v9/kit/sim-013 inode=1573768 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:29.457:14) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SYSCALL msg=audit(11/05/26 15:50:29.457:14) : arch=x86_64 syscall=unlinkat success=yes exit=0 a0=0x4 a1=0x555b0a486d20 a2=0x0 a3=0x17 items=2 ppid=271 pid=279 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=rm exe=/usr/bin/rm subj=kernel key=ssh_keys 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:29.457:15) : proctitle=rm -rf /home/clinicadmin/.ssh keys/clinic keys/clinic.pub 
+type=PATH msg=audit(11/05/26 15:50:29.457:15) : item=1 name=/home/clinicadmin/.ssh inode=1573768 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/05/26 15:50:29.457:15) : item=0 name=/home/clinicadmin/ inode=876873 dev=fe:00 mode=dir,750 ouid=clinicadmin ogid=clinicadmin rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:29.457:15) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SYSCALL msg=audit(11/05/26 15:50:29.457:15) : arch=x86_64 syscall=unlinkat success=yes exit=0 a0=AT_FDCWD a1=0x555b0a47d380 a2=0x200 a3=0x555b0a486c20 items=2 ppid=271 pid=279 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=rm exe=/usr/bin/rm subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:50:29.457:15) : auid=unset ses=4294967295op=remove_rule path=/home/clinicadmin/.ssh/authorized_keys key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:53.185:27) : proctitle=auditctl -w /home/extit-adm/.ssh/authorized_keys -p wa -k ssh_keys 
+type=PATH msg=audit(11/05/26 15:50:53.185:27) : item=0 name=/home/extit-adm/.ssh/ inode=876894 dev=fe:00 mode=dir,700 ouid=extit-adm ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:53.185:27) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:50:53.185:27) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:50:53.185:27) : arch=x86_64 syscall=sendto success=yes exit=1100 a0=0x4 a1=0x7ffcebdbbd00 a2=0x44c a3=0x0 items=1 ppid=293 pid=369 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:50:53.185:27) : auid=unset ses=unset subj=kernel op=add_rule key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:58.813:33) : proctitle=bash -c id; uname -a; sleep 2; echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDSqAmvxIOtCdnB5PTNcB9VuxWPofydaY3C33JGD6i1g P8-V9-SIM  
+type=PATH msg=audit(11/05/26 15:50:58.813:33) : item=0 name=/home/extit-adm/.ssh/authorized_keys inode=876895 dev=fe:00 mode=file,600 ouid=extit-adm ogid=extit-adm rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:58.813:33) : cwd=/home/extit-adm 
+type=SYSCALL msg=audit(11/05/26 15:50:58.813:33) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x560becfea1b0 a2=O_WRONLY|O_CREAT|O_APPEND a3=0x1b6 items=1 ppid=388 pid=389 auid=unset uid=extit-adm gid=extit-adm euid=extit-adm suid=extit-adm fsuid=extit-adm egid=extit-adm sgid=extit-adm fsgid=extit-adm tty=(none) ses=unset comm=bash exe=/usr/bin/bash subj=kernel key=ssh_keys 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:33.905:47) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/05/26 15:51:33.905:47) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:51:33.905:47) : arch=x86_64 syscall=sendto success=yes exit=1100 a0=0x3 a1=0x7ffdcd826330 a2=0x44c a3=0x0 items=0 ppid=487 pid=495 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:51:33.905:47) : auid=unset ses=unset subj=kernel op=remove_rule key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:40.041:56) : proctitle=auditctl -w /home/extit-adm/.ssh/authorized_keys -p wa -k ssh_keys 
+type=PATH msg=audit(11/05/26 15:51:40.041:56) : item=0 name=/home/extit-adm/.ssh/ inode=876894 dev=fe:00 mode=dir,700 ouid=extit-adm ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:51:40.041:56) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:51:40.041:56) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:51:40.041:56) : arch=x86_64 syscall=sendto success=yes exit=1100 a0=0x4 a1=0x7ffc16370d80 a2=0x44c a3=0x0 items=1 ppid=474 pid=545 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:51:40.041:56) : auid=unset ses=unset subj=kernel op=add_rule key=ssh_keys list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:45.681:62) : proctitle=bash -c id; uname -a; sleep 2; echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDSqAmvxIOtCdnB5PTNcB9VuxWPofydaY3C33JGD6i1g P8-V9-SIM  
+type=PATH msg=audit(11/05/26 15:51:45.681:62) : item=0 name=/home/extit-adm/.ssh/authorized_keys inode=876895 dev=fe:00 mode=file,600 ouid=extit-adm ogid=extit-adm rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:51:45.681:62) : cwd=/home/extit-adm 
+type=SYSCALL msg=audit(11/05/26 15:51:45.681:62) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x56314e88d1b0 a2=O_WRONLY|O_CREAT|O_APPEND a3=0x1b6 items=1 ppid=564 pid=565 auid=unset uid=extit-adm gid=extit-adm euid=extit-adm suid=extit-adm fsuid=extit-adm egid=extit-adm sgid=extit-adm fsgid=extit-adm tty=(none) ses=unset comm=bash exe=/usr/bin/bash subj=kernel key=ssh_keys 

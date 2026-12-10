@@ -1,0 +1,3 @@
+id,control,deviation,reason,compensating,owner,approved_by,expires
+X1,C12,examplevet-site bucket allows public s3:GetObject,it serves the public website's images and CSS,bucket holds only site assets; cloud review lists it as ACCEPTED and flags any new object prefix,Practice manager,Practice owner,2027-05-01
+X2,C4,no automatic reboot after kernel updates,an unplanned reboot during clinic hours stops bookings,monthly reboot window (first Sunday); drift check reports a pending reboot,IT contractor,Practice manager,2027-02-01

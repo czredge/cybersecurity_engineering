@@ -1,0 +1,14 @@
+DET-004 tuning · original data · background 120 days (generated) + 4 labelled tests
+
+ver  logic                                                       noise  /day   T1 T2 T3 T4
+v1   ≥1 failure in 10 min, same user                               505  4.21   ✓   ✓   ✓   ✓ 
+v2   v1, one alert per user per hour (dedupe)                      474  3.95   ✓   ✓   ✓   ✓ 
+v3   v1 + same source                                               27  0.23   ✓   ✓   ✓   · 
+v4   v3 + ≥3 failures                                                0  0.00   ✓   ✓   ·   · 
+v4x  v1 + exclude clinic subnet 10.40.10.0/24                        0  0.00   ✓   ·   ✓   ✓ 
+v5   same source; ≥3 failures, or ≥1 if source outside clinic        0  0.00   ✓   ✓   ✓   · 
+
+T1 INC-0042 (real)
+T2 internal workstation takeover
+T3 slow external guess
+T4 fail from A, succeed from B

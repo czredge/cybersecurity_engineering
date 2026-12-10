@@ -1,0 +1,7 @@
+id,control,type,risks,techniques,owner,status,verification
+C1,Block script files (.js .vbs .hta) inside email attachments and archives,preventive,R1,T1566.001;T1204.002,Email provider,untested,send a test .js in a zip from a lab account; expect quarantine
+C2,Disable Windows Script Host on front-desk PCs,preventive,R1,T1059.007,IT contractor,planned,run a test .js; expect "Windows Script Host access is disabled"
+C3,Least privilege on the share: staff write only to their own folders,preventive,R1;R7,T1486;T1039,IT contractor,tested,P3-V4 priv_audit.py: 0 findings
+C4,Backups with separate write-only credentials and object lock; monthly restore test,preventive,R1,T1490,IT contractor,tested,P3-V7 restore_and_verify.sh: all hashes match
+C5,Per-host egress allow-list on the file server (offsite backup only),preventive,R7,T1048.003;T1105,IT contractor,planned,P3-V13: upload to a non-listed address must fail
+C6,Separate admin account for the contractor; MFA through a bastion host; keys off the everyday laptop,preventive,R2,,Practice manager,planned,contractor login without the second factor must fail

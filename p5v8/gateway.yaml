@@ -1,0 +1,7 @@
+receivers:
+  otlp: {protocols: {grpc: {endpoint: 127.0.0.1:4517}}}
+exporters:
+  file: {path: /home/student/labs/cybersecurity_engineering/p5v8/run/out.json, append: true}
+service:
+  pipelines: {logs: {receivers: [otlp], exporters: [file]}}
+  telemetry: {logs: {level: warn}, metrics: {level: none}}

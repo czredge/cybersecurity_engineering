@@ -1,0 +1,34 @@
+# Required detection record (Stage 7). Every field must be filled; `exclusions: []` is allowed.
+id: DET-XXX
+name:
+type: behaviour            # or: indicator
+version: 1
+status:                    # ACTIVE / DEGRADED / BLIND, from a live check
+purpose:
+scenario:
+protected_assets: []
+attack:                    # ATT&CK v20 IDs (attack-ids-v20.tsv), each with why
+  - {id: , rationale: ""}
+telemetry:
+  sources: []
+  fields: []
+  freshness:               # with a value, e.g. "stored within 60 s; rule every 5 min"
+  health_check:            # what tells you this detection has gone blind
+logic:
+assumptions: []
+tests:                     # labelled BEFORE running; each id must appear in its evidence file
+  positive:
+    - {id: , case: , result: , evidence: }     # result: pass | fail (reason) | blind spot (reason) | unknown (reason)
+  negative:
+    - {id: , case: , result: , evidence: }
+false_positives: []
+exclusions: []
+blind_spots: []
+severity:
+severity_rationale:
+investigation: []          # at least two steps
+owner:
+review_date:               # within the next 12 months
+maintenance_triggers: []
+cost: []                   # every number labelled [measured] / [estimated] / [assumed]
+usefulness: []

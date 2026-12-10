@@ -1,0 +1,13 @@
+id,kind,requirement,from
+UC1,monitor,admin login that didn't come through the bastion (T1078; T1021.004),Stage 5 plan
+UC2,monitor,backup history deleted outside the schedule (T1490),Stage 5 plan
+UC3,monitor,one account reads many share folders (T1039),Stage 5 plan
+UC4,monitor,data encoded in DNS queries (T1071.004; T1048),Stage 5 plan
+UC5,monitor,server connects outside its egress allow-list (T1048),Stage 5 plan
+UC6,monitor,cloud audit logging stopped (T1685.002),Stage 5 plan
+UC7,monitor,account takeover then client lookups (T1110.004; T1078; T1213),Stage 5 plan
+R1,respond,contain an account or host within 15 min and keep its telemetry flowing,Stage 4 recovery runbook
+R2,respond,disable an account everywhere: Linux; cloud; portal,Stage 4 identity controls
+R3,respond,block a destination for every host,Stage 4 network controls
+R4,respond,preserve evidence and track the case: timeline; who did what,Stage 4 recovery runbook
+R5,prevent,stop known malware running on staff laptops,Stage 3 risk register

@@ -1,0 +1,65 @@
+digraph G { rankdir=LR; fontname="Inter"; node [fontname="Inter", shape=box, style="rounded,filled", fillcolor=white, fontsize=11];
+edge [fontname="Inter", fontsize=9, color="#7A8791"]; compound=true; nodesep=0.35; ranksep=0.6;
+subgraph "cluster_internet" { label="internet (untrusted)"; style="rounded,filled"; fillcolor="#F6E3DF"; color="#9AA5AD"; fontsize=12;
+"client" [label="client\nclient's browser"];
+}
+subgraph "cluster_cloud" { label="cloud (internal)"; style="rounded,filled"; fillcolor="#E6EFF4"; color="#9AA5AD"; fontsize=12;
+"web" [label="web\nbooking portal (vetapp01\ncontainer)"];
+"assistant" [label="assistant\nAsk ExampleVet service,\nsame VM as web", style="rounded,filled,dashed"];
+"db" [label="db\nbooking database\nA3 A4"];
+"bucket" [label="bucket\nbackup bucket (restic repo\ncopy)\nA6"];
+"siem" [label="siem\nlog collector; servers\nupload logs nightly at 02", style="rounded,filled,dashed"];
+}
+subgraph "cluster_clinic-northside" { label="clinic-northside (internal)"; style="rounded,filled"; fillcolor="#E6EFF4"; color="#9AA5AD"; fontsize=12;
+"srv" [label="srv\nclinic server\nA1 A2 A5 A6", penwidth=3, color="#C0392B"];
+"bastion" [label="bastion\nadmin jump host"];
+"vpn" [label="vpn\nsite-to-site VPN hub", style="rounded,filled,dashed"];
+"dns" [label="dns\nrouter DNS for all clinics", penwidth=3, color="#C0392B"];
+"pcs-n" [label="pcs-n\nstaff PCs Northside"];
+}
+subgraph "cluster_clinic-riverside" { label="clinic-riverside (internal)"; style="rounded,filled"; fillcolor="#E6EFF4"; color="#9AA5AD"; fontsize=12;
+"pcs-r" [label="pcs-r\nstaff PCs Riverside"];
+}
+subgraph "cluster_clinic-eastgate" { label="clinic-eastgate (internal)"; style="rounded,filled"; fillcolor="#E6EFF4"; color="#9AA5AD"; fontsize=12;
+"pcs-e" [label="pcs-e\nstaff PCs Eastgate", style="rounded,filled,dashed"];
+}
+subgraph "cluster_supplier-office" { label="supplier-office (partner)"; style="rounded,filled"; fillcolor="#F7EBD3"; color="#9AA5AD"; fontsize=12;
+"sup" [label="sup\nIT supplier workstations"];
+}
+subgraph "cluster_payment-provider" { label="payment-provider (third-party)"; style="rounded,filled"; fillcolor="#EFE7F5"; color="#9AA5AD"; fontsize=12;
+"pay" [label="pay\nhosted payment page +\nwebhook sender", style="rounded,filled,dashed"];
+}
+subgraph "cluster_llm-provider" { label="llm-provider (third-party)"; style="rounded,filled"; fillcolor="#EFE7F5"; color="#9AA5AD"; fontsize=12;
+"llm" [label="llm\nhosted language model API", style="rounded,filled,dashed"];
+}
+subgraph "cluster_sms-partner" { label="sms-partner (third-party)"; style="rounded,filled"; fillcolor="#EFE7F5"; color="#9AA5AD"; fontsize=12;
+"sms" [label="sms\nreminder SMS gateway"];
+}
+"client" -> "web" [label="F1 password", color="#7A8791", penwidth=1];
+"web" -> "assistant" [label="F2 none", color="#D9822B", penwidth=2.5, style=dashed];
+"assistant" -> "db" [label="F3 password", color="#D9822B", penwidth=2.5];
+"assistant" -> "llm" [label="F4 apikey", color="#D9822B", penwidth=2.5];
+"client" -> "pay" [label="F5 none", color="#7A8791", penwidth=1, style=dashed];
+"pay" -> "web" [label="F6 none", color="#7A8791", penwidth=1, style=dashed];
+"web" -> "db" [label="F7 password", color="#7A8791", penwidth=1];
+"web" -> "sms" [label="F8 apikey", color="#7A8791", penwidth=1];
+"pcs-n" -> "srv" [label="F9 password", color="#7A8791", penwidth=1];
+"pcs-r" -> "vpn" [label="F10 key", color="#7A8791", penwidth=1];
+"pcs-e" -> "vpn" [label="F11 key", color="#7A8791", penwidth=1];
+"vpn" -> "srv" [label="F12 password", color="#7A8791", penwidth=1];
+"srv" -> "bucket" [label="F13 apikey", color="#7A8791", penwidth=1];
+"sup" -> "bastion" [label="F14 key", color="#C0392B", penwidth=2.5];
+"bastion" -> "srv" [label="F15 key+totp (as built: key)", color="#C0392B", penwidth=2.5];
+"srv" -> "siem" [label="F16 apikey", color="#7A8791", penwidth=1];
+"web" -> "siem" [label="F17 apikey", color="#7A8791", penwidth=1];
+"pcs-n" -> "web" [label="F18 password", color="#7A8791", penwidth=1];
+"pcs-r" -> "vpn" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"pcs-r" -> "dns" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"pcs-e" -> "vpn" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"pcs-e" -> "dns" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"pcs-n" -> "dns" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"vpn" -> "dns" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"web" -> "db" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"assistant" -> "db" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+"assistant" -> "llm" [style=dotted, color="#9AA5AD", arrowhead=onormal, label="needs", fontcolor="#9AA5AD"];
+}

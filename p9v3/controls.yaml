@@ -1,0 +1,24 @@
+# Candidate controls for the P9-V2 root causes (FICTIONAL costs). Year-1 cost = one-off + first year's running cost.
+# Supplier time at $95/h [assumed]. Effects: how much each control lowers a risk's likelihood (dL) or impact (dI), on P9-V1's 1-5 scales. [assumed: reviewer judgement]
+# satisfies: requirements whose acceptance test this control meets on its own (v2); req: requirements it supports.
+# evidence: what was actually tested in this lab (out/…), or "untested".
+- {id: C01, name: "second factor on every admin login, supplier included", type: preventive, rc: RC3, req: [REQ-08], satisfies: [REQ-08], cost: 570, effects: {K3: {dL: 1}}, evidence: "out/mfa-run2.txt 5/5 (after CHG-0111)"}
+- {id: C02, name: "quarterly review of admin group membership", type: detective, rc: RC3, req: [REQ-08], cost: 380, requires: [C01], effects: {K3: {dL: 1}}, evidence: "untested; mfa-run1 shows why: vetadmin wasn't in the group"}
+- {id: C03, name: "object-locked backup copy; pruning by a separate account", type: recovery, rc: RC2, req: [REQ-05], satisfies: [REQ-05], cost: 1000, effects: {K11: {dL: 2}, K1: {dI: 1}}, evidence: "out/lock-run1.txt (emulator) original survives 3 of 3"}
+- {id: C04, name: "recovery secrets held off the server", type: recovery, rc: RC2, req: [REQ-01, REQ-04], cost: 340, effects: {K1: {dI: 1}, K11: {dI: 1}}, evidence: untested}
+- {id: C05, name: "read-only clinical copy at each clinic, 15-min sync, quarterly drill", type: recovery, rc: RC1, req: [REQ-01, REQ-02, REQ-13], satisfies: [REQ-01, REQ-02], cost: 4520, effects: {K1: {dI: 2}, K2: {dL: 2}, K10: {dL: 1}}, evidence: untested}
+- {id: C06, name: "daily printed emergency sheet at each clinic", type: response, rc: RC1, req: [REQ-01], cost: 200, effects: {K1: {dI: 1}}, evidence: untested}
+- {id: C07, name: "assistant reads only through a token-scoped function", type: preventive, rc: RC4, req: [REQ-10], satisfies: [REQ-10], cost: 1520, effects: {K6: {dL: 2}}, evidence: "out/assistant-run2.txt 4/4 SQL checks (RLS v1 failed: assistant-run1)"}
+- {id: C08, name: "prompt-injection and medical-question test sets before each release", type: detective, rc: RC4, req: [REQ-10, REQ-11], satisfies: [REQ-11], cost: 1140, effects: {K6: {dL: 1}, K7: {dL: 1}}, evidence: untested}
+- {id: C09, name: "model-provider agreement; send no name or phone", type: preventive, rc: RC4, req: [REQ-10], cost: 1500, effects: {K6: {dI: 1}}, evidence: untested}
+- {id: C10, name: "signed, fresh, unique payment webhooks", type: preventive, rc: RC5, req: [REQ-09], cost: 570, effects: {K12: {dL: 2}}, evidence: "out/webhook-run1.txt 6/6"}
+- {id: C11, name: "logs within a minute; detections every 30 s; on-call alert", type: detective, rc: RC6, req: [REQ-06], satisfies: [REQ-06], cost: 4550, effects: {K3: {dI: 1}, K11: {dI: 1}}, evidence: "out/detect-latency.txt DET-007 alerts in 27 s and 10 s (on-call paging untested)"}
+- {id: C12, name: "managed 24/7 detection and response service", type: detective, rc: RC6, req: [REQ-06], cost: 9600, effects: {K3: {dI: 2}, K11: {dI: 1}, K1: {dI: 1}}, evidence: untested}
+- {id: C13, name: "monthly restore test", type: recovery, rc: RC2, req: [REQ-01, REQ-02, REQ-04], satisfies: [REQ-04], cost: 1140, effects: {K1: {dI: 1}, K2: {dL: 1}}, evidence: untested}
+- {id: C14, name: "design claims as code; daily verify run", type: detective, rc: RC7, req: [REQ-13], satisfies: [REQ-13], cost: 760, effects: {K10: {dL: 1}}, evidence: "P9-V2 verify.py (2/7 today)"}
+- {id: C15, name: "router policy loaded at every start", type: preventive, rc: RC7, req: [REQ-08], cost: 190, effects: {K3: {dL: 1}}, evidence: "untested; P8-V8 CHG-0109 is the same pattern (survived a real restart)"}
+- {id: C16, name: "incident runbook and supplier response time in the contract", type: response, rc: RC6, req: [REQ-06, REQ-07], satisfies: [REQ-07], cost: 600, effects: {K3: {dI: 1}}, evidence: untested}
+- {id: C17, name: "password authentication for database TCP logins", type: preventive, rc: RC4, req: [REQ-10], cost: 950, effects: {K6: {dL: 1}, K3: {dL: 1}}, evidence: "out/assistant-run2.txt FAIL today (pg_hba trust)"}
+- {id: C18, name: "daily report of past-entry changes in the drug register", type: detective, rc: none, req: [REQ-12], satisfies: [REQ-12], cost: 570, effects: {K8: {dL: 1, dI: 1}}, evidence: untested}
+- {id: C19, name: "card-number scan of database, logs and backups", type: detective, rc: none, req: [REQ-09], satisfies: [REQ-09], cost: 380, effects: {K5: {dL: 1}}, evidence: untested}
+- {id: C20, name: "annual booking redeploy drill", type: recovery, rc: none, req: [REQ-03], satisfies: [REQ-03], cost: 285, effects: {K4: {dI: 1}}, evidence: untested}

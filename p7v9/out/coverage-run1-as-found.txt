@@ -1,0 +1,42 @@
+# Coverage check · 2026-11-04 · run 15:09:21
+
+## Dependencies (live)
+FAIL  store_reachable          not reachable: connection failed: connection to server at "127.0.0.1", port 5544 fail
+FAIL  auditd_running           auditd pid 0
+FAIL  cron_rules_loaded        0/7 cron_file watches loaded
+FAIL  filter_f2_cr3            CR-3 open: Stage 5 filter F2 drops cron session records (execution evidence)
+FAIL  auth_failures_present    store not reachable
+FAIL  source_ip_populated      store not reachable
+FAIL  data_access_continuous   store not reachable
+FAIL  client_ip_field          store not reachable
+OK    intel_fresh              5 alert indicators; >30 days: none; 20-30 days: exfil.example (20 d)
+
+## Detections
+BLIND      DET-001  New or changed cron job (R1 v2) + R0 telemetry health      failing: auditd_running, cron_rules_loaded, filter_f2_cr3, store_reachable
+           tests (2026-11-04): 11 pass · 1 fail (accepted FP: touch) · 2 unknown (telemetry missing, caught by R0)
+BLIND      R2       Brute force threshold (≥10 failures / 60 s / source)       failing: store_reachable, auth_failures_present, source_ip_populated
+           tests (2026-11-04): B1-B4 4/4 as designed; B3 slow and B4 many sources are blind spots
+BLIND      R3       Takeover sequence (failures → success → data access)       failing: store_reachable, auth_failures_present, data_access_continuous
+           tests (2026-11-04): S1-S4 4/4 as designed; S4 address change is a blind spot; 0 alerts if data_access is missing
+BLIND      R4       Indicator match (P7-V2 alert-grade indicators)             failing: store_reachable
+           tests (2026-11-04): matched 2 indicators on real data; no labelled negative tests
+BLIND      R5       Correlation R3 + R4 → critical                             failing: store_reachable, data_access_continuous
+           tests (2026-11-04): 1 alert on INC-0042; no negative tests
+BLIND      DET-004  Login success after failures (v6, client.ip)               failing: store_reachable, client_ip_field
+           tests (2026-11-04): T1-T4 3/4 (T4 accepted blind spot); noise 0/day on generated background
+NOT BUILT  DET-005  Login from an address unused for 30 days (proposed, HUNT-0 failing: -
+           tests (2026-11-04): not built: one hunt query only
+
+## ATT&CK coverage (v20 IDs)
+T1053.003  DET-001 [BLIND]   → NOT covered now
+T1078      R3 [BLIND], R5 [BLIND], DET-004 [BLIND], DET-005 [NOT BUILT]   → NOT covered now
+T1110      R2 [BLIND], R3 [BLIND], DET-004 [BLIND]   → NOT covered now
+T1213      R3 [BLIND]   → NOT covered now
+
+## Alert usefulness (dispositions.csv)
+R2       alerts 1 · true positive 1 · other: -
+R3       alerts 1 · true positive 1 · other: -
+R4       alerts 2 · true positive 1 · other: test artefact (Stage 5 collection check)
+R5       alerts 1 · true positive 1 · other: -
+DET-004  alerts 1 · true positive 1 · other: -
+all 6 alerts come from 2026-11-03 (1 incident + 1 test): too few to rate any rule's precision

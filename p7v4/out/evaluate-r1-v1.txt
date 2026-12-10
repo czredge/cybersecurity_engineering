@@ -1,0 +1,10 @@
+PASS  POS P1 alice crontab -                         alerts: 2  (/var/spool/cron/crontabs/tmp.TxP1o8)
+PASS  POS P2 root redirect /etc/cron.d               alerts: 1  (/etc/cron.d/lab-p7v4)
+PASS  POS P3 root python /etc/crontab                alerts: 1  (/etc/crontab)
+PASS  POS P4 root python bob spool                   alerts: 1  (/var/spool/cron/crontabs/bob)
+PASS  NEG N1 read cron files                         alerts: 0
+PASS  NEG N2 package install sysstat                 alerts: 0
+FAIL  NEG N3 approved change CHG-0107 vet-backup     alerts: 1  (/etc/cron.d/sedlWGxTh)
+PASS  NEG N4 package purge sysstat                   alerts: 0
+
+7/8 cases as expected

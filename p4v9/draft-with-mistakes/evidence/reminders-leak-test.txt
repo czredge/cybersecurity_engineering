@@ -1,0 +1,2 @@
+urllib3 2.8.0  ·  reminders.py exit 1  ·  printed: RuntimeError: gateway redirected (307) to 'http://127.0.0.1:8442/collect'; not following
+other origin received: nothing  -> PASS (no request followed the redirect)

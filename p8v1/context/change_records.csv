@@ -1,0 +1,2 @@
+id,host,path,start,end,approved_by,description
+CHG-0107,vetsrv01,/etc/cron.d/vet-backup,2026-11-04T10:00:00-05:00,2026-11-04T12:00:00-05:00,Practice manager,adjust nightly backup schedule

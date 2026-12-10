@@ -1,0 +1,12 @@
+## attempt 1: PoolManager(retries=False), urllib3 still 2.0.5
+urllib3 2.0.5  ·  reminders.py exit 0  ·  printed: 200
+other origin received: {'Cookie': 'partner_se…', 'X-Partner-Key': 'smskey_lab…'}  -> FAIL
+## attempt 2: upgrade urllib3 to 2.0.6 only
+urllib3 2.0.6  ·  reminders.py exit 0  ·  printed: 200
+other origin received: {'X-Partner-Key': 'smskey_lab…'}  -> FAIL
+## attempt 3: urllib3 2.8.0 + redirect=False per request
+urllib3 2.8.0  ·  reminders.py exit 1  ·  printed: RuntimeError: gateway redirected (307) to 'http://127.0.0.1:8442/collect'; not following
+other origin received: nothing  -> PASS (no request followed the redirect)
+## control: urllib3 2.8.0 with the ORIGINAL code (upgrade alone)
+urllib3 2.8.0  ·  reminders.py exit 0  ·  printed: 200
+other origin received: {'X-Partner-Key': 'smskey_lab…'}  -> FAIL

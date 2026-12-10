@@ -1,0 +1,2 @@
+PASS restic repo lab45-backup (Stage 4): newest 2026-11-06 17:32Z
+PASS nightly tar job /etc/cron.d/vet-backup (Stage 2): newest 2026-11-06 17:32Z

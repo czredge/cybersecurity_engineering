@@ -1,0 +1,9 @@
+599 audit records, 230 events
+
+share_read                     98 records   18591 bytes
+no key: CRED_ACQ               50 records   11052 bytes
+no key: USER_START             50 records   12452 bytes
+no key: USER_END               50 records   12402 bytes
+no key: CRED_DISP              50 records   11102 bytes
+backup_tool                    31 records    5900 bytes
+no key: NETFILTER_CFG           4 records     595 bytes

@@ -1,0 +1,14 @@
+3d006b1 move secrets to environment variables
+
+diff --git a/config.py b/config.py
+index cfce268..e13bfe1 100644
+--- a/config.py
++++ b/config.py
+@@ -1,3 +1,4 @@
+-SECRET_KEY = "examplevet-flask-7f3a9c2e1b8d4f60a5e2c9d7b3f1e8a4"
+-REMINDER_API_TOKEN = "rmd_live_Q2xpbmljUmVtaW5kZXJzTGFiT25seTIwMjY"
+-STAFF = {"frontdesk": "Spring2026!"}
++import os
++SECRET_KEY = os.environ["VETBOOK_SECRET_KEY"]
++REMINDER_API_TOKEN = os.environ["VETBOOK_REMINDER_TOKEN"]
++STAFF = {"frontdesk": os.environ["VETBOOK_FRONTDESK_PASSWORD"]}

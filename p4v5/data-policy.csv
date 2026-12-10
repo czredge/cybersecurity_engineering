@@ -1,0 +1,6 @@
+folder,class,read,write,retention_days,rule
+records,Confidential,frontdesk;clinical,frontdesk,,client contact details
+treatment,Confidential,clinical,clinical,,medical notes: clinical staff only
+invoices,Internal,finance;frontdesk,finance,,
+marketing,Public,staff,staff,,nothing about individual clients
+exports,Confidential,finance,finance,30,encrypted at rest; deleted after 30 days

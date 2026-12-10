@@ -1,0 +1,60 @@
+## Cases
+CASE-0001 2026-11-03T14:56:29Z critical open   alerts   4  R4 indicator match: 198.51.100.23
+          4 × no change record or registered test explains it
+CASE-0002 2026-11-03T15:31:03Z medium   open   alerts   1  R4 indicator match: exfil.example
+          1 × inside test window STAGE5-VERIFY but NOT confirmed (no marker, no case-log match)
+CASE-0003 2026-11-04T16:45:03Z high     open   alerts   8  R1 cron change: vm:root
+          8 × inside test window SIM-0003 but NOT confirmed (no marker, no case-log match)
+CASE-0004 2026-11-04T17:30:09Z high     open   alerts   2  R1 cron change: vm:alice
+          2 × inside test window SIM-0003 but NOT confirmed (no marker, no case-log match)
+CASE-0005 2026-11-04T17:30:12Z high     open   alerts  16  R1 cron change: vm:root
+         16 × inside test window SIM-0003 but NOT confirmed (no marker, no case-log match)
+CASE-0006 2026-11-04T21:00:03Z high     open   alerts   1  R1 cron change: vm:vetadmin
+          1 × inside test window SIM-2026-011 but NOT confirmed (no marker, no case-log match)
+
+## Explained (no case)
+   24 × test SIM-0003 confirmed by path marker 'lab-'
+   18 × test SIM-2026-011 confirmed by path marker 'lab-p7v5'
+    2 × test P7-V1-RUN confirmed by path marker 'lab-p7v1'
+    2 × test P7-V1-RUN confirmed by case log line '09:54:00 cleanup done; leftovers: 0'
+    2 × test P7-V4-LAB confirmed by path marker 'lab-p7v4'
+    2 × test P7-V4-LAB confirmed by case log line '10:22:55 cleanup; leftovers: 0'
+    2 × test SIM-2026-011 confirmed by case log line '13:51:53 auditd restarted | rules=0 audi'
+    2 × test SIM-2026-011 confirmed by case log line '13:52:34 auditd restarted | rules=7 audi'
+    2 × test SIM-2026-011 confirmed by case log line '13:54:04 auditd restarted | rules=7 audi'
+    1 × test P7-V1-RUN confirmed by case log line '09:53:56 P1 alice: crontab -'
+    1 × test P7-V1-RUN confirmed by case log line '09:53:58 P3 root: python appends /etc/cr'
+    1 × test P7-V1-RUN confirmed by case log line '09:53:59 P4 root: python writes bob's sp'
+    1 × test P7-V4-LAB confirmed by case log line '10:22:34 POS P1 alice crontab -'
+    1 × test P7-V4-LAB confirmed by case log line '10:22:38 POS P3 root python /etc/crontab'
+    1 × test P7-V4-LAB confirmed by case log line '10:22:40 POS P4 root python bob spool'
+    1 × test SIM-2026-011 confirmed by case log line '13:51:21 POS P1 alice crontab - | rules='
+    1 × test SIM-2026-011 confirmed by case log line '13:51:25 POS P3 root python /etc/crontab'
+    1 × test SIM-2026-011 confirmed by case log line '13:51:37 POS P9 CHG-0107 change outside '
+    1 × test SIM-2026-011 confirmed by case log line '13:51:41 NEG N2 touch (timestamp only) |'
+    1 × test SIM-2026-011 confirmed by case log line '13:52:02 POS P1 alice crontab - | rules='
+    1 × test SIM-2026-011 confirmed by case log line '13:52:07 POS P3 root python /etc/crontab'
+    1 × test SIM-2026-011 confirmed by case log line '13:52:19 POS P9 CHG-0107 change outside '
+    1 × test SIM-2026-011 confirmed by case log line '13:52:23 NEG N2 touch (timestamp only) |'
+    1 × test SIM-2026-011 confirmed by case log line '13:53:32 POS P1 alice crontab - | rules='
+    1 × test SIM-2026-011 confirmed by case log line '13:53:36 POS P3 root python /etc/crontab'
+    1 × test SIM-2026-011 confirmed by case log line '13:53:38 POS P4 root python bob spool | '
+    1 × test SIM-2026-011 confirmed by case log line '13:53:48 POS P9 CHG-0107 change outside '
+    1 × test SIM-2026-011 confirmed by case log line '13:53:52 NEG N2 touch (timestamp only) |'
+    1 × change record CHG-0108
+
+## Actions
+  CASE-0001  [read-only] done (automatic)   pivot: everything this indicator touched
+  CASE-0001  [read-only] done (automatic)   look up source in intel and the other rules
+  CASE-0001  [change   ] approved: recorded, not executed in lab (matches INC-0042; address on 3 feeds) block source at the firewall  (by Incident lead)
+  CASE-0001  [change   ] approved: recorded, not executed in lab (alice confirmed she did not log in from 198.51.100.23 [lab stand-in]) disable the account's sessions and force a password reset  (by Incident lead)
+  CASE-0002  [read-only] done (automatic)   pivot: everything this indicator touched
+  CASE-0003  [read-only] done (automatic)   collect crontab + audit records for the path
+  CASE-0004  [read-only] done (automatic)   collect crontab + audit records for the path
+  CASE-0005  [read-only] done (automatic)   collect crontab + audit records for the path
+  CASE-0006  [read-only] done (automatic)   collect crontab + audit records for the path
+
+## Retry queue
+  1946ee070e3cfacf change   done     change-record system unavailable (simulated outage)
+
+alerts 108 · in cases 32 · explained 76 · cases 6

@@ -1,0 +1,48 @@
+----
+type=PROCTITLE msg=audit(11/05/26 15:43:49.990:53) : proctitle=auditctl -w /etc/examplevet/backup.env -p r -k cred_read 
+type=PATH msg=audit(11/05/26 15:43:49.990:53) : item=0 name=/etc/examplevet/ inode=1573427 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:43:49.990:53) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:43:49.990:53) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:43:49.990:53) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x4 a1=0x7ffd0ba6a600 a2=0x444 a3=0x0 items=1 ppid=1628 pid=1707 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:43:49.990:53) : auid=unset ses=unset subj=kernel op=add_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:00.233:10) : proctitle=auditctl -w /etc/examplevet/backup.env -p r -k cred_read 
+type=PATH msg=audit(11/05/26 15:50:00.233:10) : item=0 name=/etc/examplevet/ inode=1573427 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:00.233:10) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:50:00.233:10) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:50:00.233:10) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x4 a1=0x7fff060d0a80 a2=0x444 a3=0x0 items=1 ppid=136 pid=218 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:50:00.233:10) : auid=unset ses=unset subj=kernel op=add_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:47.041:19) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/05/26 15:50:47.041:19) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:50:47.041:19) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x3 a1=0x7fff6cd8b350 a2=0x444 a3=0x0 items=0 ppid=306 pid=314 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:50:47.041:19) : auid=unset ses=unset subj=kernel op=remove_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:50:53.185:28) : proctitle=auditctl -w /etc/examplevet/backup.env -p r -k cred_read 
+type=PATH msg=audit(11/05/26 15:50:53.185:28) : item=0 name=/etc/examplevet/ inode=1573427 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:50:53.185:28) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:50:53.185:28) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:50:53.185:28) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x4 a1=0x7ffe3e777db0 a2=0x444 a3=0x0 items=1 ppid=293 pid=371 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:50:53.185:28) : auid=unset ses=unset subj=kernel op=add_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:00.813:36) : proctitle=cat /etc/examplevet/backup.env 
+type=PATH msg=audit(11/05/26 15:51:00.813:36) : item=0 name=/etc/examplevet/backup.env inode=1573868 dev=fe:00 mode=file,640 ouid=root ogid=extit-adm rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:51:00.813:36) : cwd=/home/extit-adm 
+type=SYSCALL msg=audit(11/05/26 15:51:00.813:36) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7fff59cf1d48 a2=O_RDONLY a3=0x0 items=1 ppid=389 pid=398 auid=unset uid=extit-adm gid=extit-adm euid=extit-adm suid=extit-adm fsuid=extit-adm egid=extit-adm sgid=extit-adm fsgid=extit-adm tty=(none) ses=unset comm=cat exe=/usr/bin/cat subj=kernel key=cred_read 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:33.921:48) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/05/26 15:51:33.921:48) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:51:33.921:48) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x3 a1=0x7ffdcd826330 a2=0x444 a3=0x0 items=0 ppid=487 pid=495 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:51:33.921:48) : auid=unset ses=unset subj=kernel op=remove_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:40.041:57) : proctitle=auditctl -w /etc/examplevet/backup.env -p r -k cred_read 
+type=PATH msg=audit(11/05/26 15:51:40.041:57) : item=0 name=/etc/examplevet/ inode=1573427 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:51:40.041:57) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:51:40.041:57) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:51:40.041:57) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x4 a1=0x7ffe279ee440 a2=0x444 a3=0x0 items=1 ppid=474 pid=547 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:51:40.041:57) : auid=unset ses=unset subj=kernel op=add_rule key=cred_read list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/05/26 15:51:47.681:65) : proctitle=cat /etc/examplevet/backup.env 
+type=PATH msg=audit(11/05/26 15:51:47.681:65) : item=0 name=/etc/examplevet/backup.env inode=1573868 dev=fe:00 mode=file,640 ouid=root ogid=extit-adm rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:51:47.681:65) : cwd=/home/extit-adm 
+type=SYSCALL msg=audit(11/05/26 15:51:47.681:65) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7ffc4adf5d48 a2=O_RDONLY a3=0x0 items=1 ppid=565 pid=574 auid=unset uid=extit-adm gid=extit-adm euid=extit-adm suid=extit-adm fsuid=extit-adm egid=extit-adm sgid=extit-adm fsgid=extit-adm tty=(none) ses=unset comm=cat exe=/usr/bin/cat subj=kernel key=cred_read 

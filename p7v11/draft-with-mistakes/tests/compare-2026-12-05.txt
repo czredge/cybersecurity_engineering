@@ -1,0 +1,9 @@
+compare.py · today 2026-12-05 · indicators in force (≤ 30 days): 
+
+case expected DET-002 threshold  DET-003 sequence   DET-004 v5         DET-006 indicator  description
+C1   alert    ALERT              ALERT              ALERT              -                  INC-0042 as recorded (real) (70 events)
+C2   alert    ALERT              ALERT              ALERT              -                  same attack, new address not in any feed (70 events)
+C3   alert    -                  -                  -                  -                  feed address logs in first try, reads 5 records (6 events)
+C4   none     -                  -                  -                  -                  staff typo then success from a clinic PC (3 events)
+
+C1 real (INC-0042 replay); C2-C4 synthetic, built in memory: C2 = C1 moved to 203.0.113.77 and +4 h

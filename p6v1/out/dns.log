@@ -1,0 +1,13 @@
+Nov  3 14:03:05 dnsmasq[216]: started, version 2.91 cachesize 150
+Nov  3 14:03:05 dnsmasq[216]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Nov  3 14:03:05 dnsmasq[216]: warning: no upstream servers configured
+Nov  3 14:03:05 dnsmasq[216]: cleared cache
+Nov  3 14:03:14 dnsmasq[216]: 1 127.0.0.1/40748 query[A] 6578616d706c65.exfil.example from 127.0.0.1
+Nov  3 14:03:14 dnsmasq[216]: 1 127.0.0.1/40748 config error is REFUSED (EDE: not ready)
+Nov  3 14:03:15 dnsmasq[216]: 2 127.0.0.1/48606 query[A] 7669652d646174.exfil.example from 127.0.0.1
+Nov  3 14:03:15 dnsmasq[216]: 2 127.0.0.1/48606 config error is REFUSED (EDE: not ready)
+Nov  3 14:03:15 dnsmasq[216]: 3 127.0.0.1/46244 query[A] 612d6c65616b2d.exfil.example from 127.0.0.1
+Nov  3 14:03:15 dnsmasq[216]: 3 127.0.0.1/46244 config error is REFUSED (EDE: not ready)
+Nov  3 14:03:15 dnsmasq[216]: 4 127.0.0.1/34494 query[A] 6c61622d6f6e6c.exfil.example from 127.0.0.1
+Nov  3 14:03:15 dnsmasq[216]: 4 127.0.0.1/34494 config error is REFUSED (EDE: not ready)
+Nov  3 14:03:24 dnsmasq[216]: exiting on receipt of SIGTERM

@@ -1,0 +1,5 @@
+id,check,detects,metric,threshold,fault_test,alert_text,evidence
+Q1,silent source,missing,events per 10 s window vs baseline rate,0 events in a window when baseline ≥ 1/s,endpoint source stopped 40–80 s,SILENT     endpoint,evidence/quality-faults.txt
+Q2,freshness,delayed,p95 of arrival − event time,> 60 s,DNS server clock 2 h behind from 110 s,FRESHNESS  dns,evidence/quality-faults.txt
+Q3,parse failures,parsing,% of parseable records that fail,> 5% in a window,app upgrade renamed src_ip → client at 70 s,PARSING    app,evidence/quality-faults.txt
+Q4,completeness (policy-aware),missing,delivered ÷ (sent − dropped by policy),< 99.9%,gateway down 30 s with agent restart (in-memory queue),missing 206,evidence/recovery-B-default-restart.txt

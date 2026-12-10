@@ -1,0 +1,29 @@
+Passed checks: 21 Failed checks: 28
+CKV_AWS_24 aws_security_group.vetapp01 - Ensure no security groups allow ingress from 0.0.0.0:0 to port 22
+CKV_AWS_382 aws_security_group.vetapp01 - Ensure no security groups allow egress from 0.0.0.0:0 to port -1
+CKV_AWS_23 aws_security_group.vetapp01 - Ensure every security group and rule has a description
+CKV_AWS_70 aws_s3_bucket_policy.backups_share - Ensure S3 bucket does not allow an action with any Principal
+CKV_AWS_70 aws_s3_bucket_policy.site_public - Ensure S3 bucket does not allow an action with any Principal
+CKV_AWS_273 aws_iam_user.backup - Ensure access is controlled through SSO and not AWS IAM defined users
+CKV_AWS_290 aws_iam_user_policy.backup - Ensure IAM policies does not allow write access without constraints
+CKV_AWS_288 aws_iam_user_policy.backup - Ensure IAM policies does not allow data exfiltration
+CKV_AWS_289 aws_iam_user_policy.backup - Ensure IAM policies does not allow permissions management / resource exposure without constraints
+CKV_AWS_40 aws_iam_user_policy.backup - Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)
+CKV_AWS_355 aws_iam_user_policy.backup - Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions
+CKV2_AWS_6 aws_s3_bucket.backups - Ensure that S3 bucket has a Public Access block
+CKV2_AWS_6 aws_s3_bucket.site - Ensure that S3 bucket has a Public Access block
+CKV2_AWS_62 aws_s3_bucket.backups - Ensure S3 buckets should have event notifications enabled
+CKV2_AWS_62 aws_s3_bucket.site - Ensure S3 buckets should have event notifications enabled
+CKV2_AWS_11 aws_vpc.main - Ensure VPC flow logging is enabled in all VPCs
+CKV_AWS_18 aws_s3_bucket.backups - Ensure the S3 bucket has access logging enabled
+CKV_AWS_18 aws_s3_bucket.site - Ensure the S3 bucket has access logging enabled
+CKV2_AWS_5 aws_security_group.vetapp01 - Ensure that Security Groups are attached to another resource
+CKV2_AWS_12 aws_vpc.main - Ensure the default security group of every VPC restricts all traffic
+CKV2_AWS_61 aws_s3_bucket.backups - Ensure that an S3 bucket has a lifecycle configuration
+CKV2_AWS_61 aws_s3_bucket.site - Ensure that an S3 bucket has a lifecycle configuration
+CKV_AWS_144 aws_s3_bucket.backups - Ensure that S3 bucket has cross-region replication enabled
+CKV_AWS_144 aws_s3_bucket.site - Ensure that S3 bucket has cross-region replication enabled
+CKV_AWS_145 aws_s3_bucket.backups - Ensure that S3 buckets are encrypted with KMS by default
+CKV_AWS_145 aws_s3_bucket.site - Ensure that S3 buckets are encrypted with KMS by default
+CKV_AWS_21 aws_s3_bucket.backups - Ensure all data stored in the S3 bucket have versioning enabled
+CKV_AWS_21 aws_s3_bucket.site - Ensure all data stored in the S3 bucket have versioning enabled

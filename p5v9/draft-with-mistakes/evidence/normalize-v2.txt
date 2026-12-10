@@ -1,0 +1,30 @@
+1. golden samples
+  PASS  #12  syslog.dnsmasq      
+  PASS  #14  nginx.access        
+  PASS  #15  sshd.auth           
+  PASS  #17  sshd.auth           
+  PASS  #18  auditd.exec         
+  PASS  #31  auditd.exec         
+  PASS  #21  cloud.audit         
+  PASS  #54  restic.inventory    
+  PASS  #74  p5v1.nginx.access   
+  PASS  #153 p5v1.werkzeug       
+  PASS  #234 p5v1.portal.events  
+  11 of 11 golden samples match
+
+2. field types against ECS 9.5.0
+  0 type/value problems · non-ECS field sets: {'restic': 15, 'auditd': 8, 'portal': 44}
+
+3. parse rate per source
+  auditd.exec              4 events    0 parse failures    0 timestamps from observed time
+  cloud.audit             12 events    0 parse failures    0 timestamps from observed time
+  nginx.access             4 events    0 parse failures    0 timestamps from observed time
+  p5v1.nginx.access       75 events    0 parse failures    0 timestamps from observed time
+  p5v1.portal.events      75 events    0 parse failures    0 timestamps from observed time
+  p5v1.werkzeug           88 events    0 parse failures    0 timestamps from observed time
+  restic.inventory        15 events    0 parse failures    0 timestamps from observed time
+  sshd.auth               14 events    0 parse failures   14 timestamps from observed time
+  syslog.dnsmasq          15 events    0 parse failures    0 timestamps from observed time
+
+4. cross-source time check: the same request in nginx and in the portal's events (joined by request id)
+  75 pairs · largest difference 0.979 s · PASS (must be under 1 s)

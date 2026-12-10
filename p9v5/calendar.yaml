@@ -1,0 +1,13 @@
+# Who does what, how often, and what proves it was done (LAB). Every task has an owner role and an evidence file or check.
+- {task: "answer pages (DET-000 … DET-018)",          cadence: continuous,  owner: "on-call (scenario B: supplier; C: MDR provider)", proof: "pager log acknowledged within SLA"}
+- {task: "backup freshness check (DET-018)",          cadence: hourly,      owner: "pipeline → IT supplier", proof: "backup_fresh.py PASS"}
+- {task: "schedule the restic backup (it has none)",  cadence: once,        owner: "IT supplier", proof: "backup_fresh.py PASS two days running"}
+- {task: "design claims check (verify.py)",           cadence: daily,       owner: "pipeline → Practice manager reads failures weekly", proof: "verify output"}
+- {task: "restore test",                              cadence: monthly,     owner: "IT supplier", proof: "restore log + timing (REQ-04)"}
+- {task: "detection tuning review",                   cadence: monthly,     owner: "IT supplier", proof: "alert volume and false-positive notes"}
+- {task: "admin group membership review",             cadence: quarterly,   owner: "Practice manager", proof: "getent group role-admins, signed (C01 depends on it)"}
+- {task: "clinic drill: read records with the server gone", cadence: quarterly, owner: "Head vet", proof: "REQ-01 drill result per clinic"}
+- {task: "end-to-end detection validation (validate.py)", cadence: "after every change + quarterly", owner: "IT supplier", proof: "VALIDATED for every testable behaviour"}
+- {task: "assistant test sets (C08)",                 cadence: every release, owner: "Practice manager", proof: "50 cross-client, 30 medical: results"}
+- {task: "lessons learned after any incident",        cadence: per incident, owner: "Security lead (supplier)", proof: "P8-V8 task_check.py output"}
+- {task: "operating-plan assumptions re-measured",    cadence: quarterly,   owner: "Practice manager", proof: "assumptions.yaml labels move from assumed to measured"}

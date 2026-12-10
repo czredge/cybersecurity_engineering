@@ -16,13 +16,17 @@ Your Stage 5 store, including its retention policy. Time: about 75 minutes, incl
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `ANOMALY-REVIEW.md`
+- `anomaly-worksheet.md`
 - `anomaly.py`
 - `investigate.py`
+- `investigate_v1.py`
+- `lifecycle-apply.txt`
+- `lifecycle.json`
+- `out/` (5 files)
 - `sensitivity.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -34,9 +38,22 @@ The options below are the ones used in the video.
 4. Test the detector's limits: `python3 sensitivity.py` adds a small attack to an ordinary hour.
 5. Write the review: flags, explanations, incidents, and the smallest change it can see.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Find volume anomalies in the P5-V7 store (127.0.0.1:5544; read-only queries) and investigate each one without assuming it's malicious.
+
+```bash
+python3 anomaly.py       # 16 flags → out/anomalies.json, out/anomaly-run.txt
+python3 investigate.py   # what is inside each flag + context (retention, holds, DST) → out/investigate-run.txt
+python3 sensitivity.py   # how many extra events before a flag → out/sensitivity.txt
+```
+
+- `ANOMALY-REVIEW.md`: verdict per flag, each with the independent fact that confirms it; evaluation; limitations; follow-ups.
+- `investigate_v1.py` + `out/investigate-run-v1.txt`: the version that got the DST hour wrong (63 of 123 events).
+- `lifecycle.json`, `lifecycle-apply.txt`: the Stage 5 retention policy and the run that applied it (context for A7–A9, A14).
+- `anomaly-worksheet.md`: your own review.
+
+The background is generated (seeded, evenly spread). INC-0042 and the Stage 5 collection check are real lab events. Fictional data only.
 
 ## You're done when
 

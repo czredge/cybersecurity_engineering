@@ -1,0 +1,12 @@
+# detector catch-up test (2026-11-04): events stored while the detector is down must still alert after restart
+detectors running: 0
+trace port-58508  vetadmin from 127.0.0.66
+written    16:00:04.607  +      0 ms   total   0.00 s
+collected  16:00:04.725  +    119 ms   total   0.12 s
+processed  16:00:04.771  +     46 ms   total   0.16 s
+stored     16:00:04.773  +      2 ms   total   0.17 s
+alert      —
+case       —
+## after restart
+alert 37257 -> case 1 (vetadmin from 127.0.0.66)
+unalerted privileged logins from non-bastion sources: 0

@@ -1,0 +1,29 @@
+PASS  all deliverables present
+PASS  architecture: all six layers, every component has an owner and a failure behaviour
+PASS  architecture: every flow states TLS and authentication
+PASS  risks: every flow without TLS or authentication is a listed residual risk
+PASS  risks: each residual risk has an owner and a review date
+PASS  tool map: every requirement has a primary tool and a status (tested/claimed/partial)
+PASS  tool map: claimed/partial rows have a gap action; every row's evidence file exists
+PASS  access: the last two runs both pass every boundary (tests run twice)
+PASS  access: the matrix tests refusals (≥ 5) across ≥ 2 doors and ≥ 2 tenants or roles
+PASS  access: the audit log shows refused requests
+PASS  health: every alert's fault test fired (alert text in its evidence file)
+PASS  health: every alert is quiet on a healthy run (or the condition is marked as really true)
+PASS  health: alerts cover delayed data, missing data, capacity and the detection engine itself
+PASS  dashboards: analyst and management views, every number independently checked
+PASS  capacity: hardware stated; sustained rate, bytes per event and disk headroom [measured]
+PASS  capacity: estimates and assumptions labelled
+PASS  capacity: the sustained-rate run reconciles (0 missing, 0 duplicates)
+PASS  runbook: ≥ 3 procedures, each with a measured recovery and 'Last tested:' within 12 months
+PASS  runbook: node failure verified by reconciling event IDs (missing 0, duplicates 0)
+PASS  runbook: says what isn't tested yet
+PASS  investigation: a question answered; every query and output it cites is in the package
+PASS  value: operating cost, freshness, reliability and investigation usability measured
+PASS  value: how platform failures undermine detection (≥ 4 failures, each with a control)
+PASS  decisions: at least five, each with alternatives and what would change your mind
+PASS  AI use: each AI-assisted component lists validation and what it got wrong
+PASS  hygiene: only reserved example domains and private/documentation IPs
+PASS  hygiene: no secrets
+
+27/27 checks passed. Structure and evidence checked; quality is for the reviewer.

@@ -1,0 +1,10 @@
+user_agent,expected,from
+python-requests/2.32.3,script,lab data
+curl/8.5.0,cli-tool,lab data
+Mozilla/5.0 (clinic-pc),browser,lab data
+Boto3/1.43.123 md/Botocore#1.43.123,sdk,lab data
+Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm),crawler,added: common crawler
+Wget/1.21.4,cli-tool,added: common tool
+Go-http-client/1.1,script,added: Go default client
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",browser,added: desktop browser
+Mozilla/5.0 zgrab/0.x,unknown,added: scanner that mimics a browser prefix

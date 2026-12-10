@@ -16,13 +16,15 @@ Your INC-0043 record and the lab VM from P8-V2. Time: about 75 minutes, includin
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `contain.sh`
+- `CONTAINMENT.md`
+- `INC-0043.yaml`
+- `keys/` (1 file)
 - `metrics.md`
-- `case_check.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `out/` (8 files)
+- `quarantine/` (1 file)
 
 ## Steps
 
@@ -33,11 +35,21 @@ The options below are the ones used in the video.
 3. Test each option with `contain.sh`: isolate the server, block the address, replace the key, sinkhole the domain, and restart cloud logging.
 4. Record what each option stops and what it breaks, and reject the ones that fail a requirement.
 5. Write and test a rollback for every applied control.
-6. Record what you couldn't test, update the record, and define your timing metrics in `metrics.md`. Check it with `case_check.py`.
+6. Record what you couldn't test, update the record, and define your timing metrics in `metrics.md`. Check it with the P8-V3 checker: `python3 ../p8v3/case_check.py INC-0043.yaml`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+```bash
+sudo bash contain.sh   # LAB ONLY: starts the Stage 5 lab services, then applies, tests and rolls back containment options for INC-0043
+```
+- `CONTAINMENT.md`: options, operational impact, tested results, decisions. `metrics.md`: timing metric definitions and INC-0043 values.
+- `INC-0043.yaml`: the P8-V3 record, updated (status contained, actions, decisions, metrics). `out/case-check.txt` holds the P8-V3 checker result.
+  - The first run scored 13/14: an empty `recovered_utc: ""` is not a time. The key was left out instead.
+- `out/`: containment log, test results, pre-containment state with SHA256SUMS. `quarantine/`: the removed key line. `keys/admin-new.pub`: the rotated admin key (the private key isn't in the kit).
+- Needs `p5v2` (sshd 2222, dnsmasq 127.0.0.2, the moto emulator, nft) and `p8v3` (the evidence register).
+- The emulator's state is lost on container restart, so contain.sh recreates the trail in the stopped state the incident left. It can't test key deactivation.
+
+Lab only. All keys and names are fictional.
 
 ## You're done when
 

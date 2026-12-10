@@ -1,0 +1,10 @@
+FAIL  T-01   structure: owner 'everyone' is not a role; no priority; vague title ['more', 'careful']; no acceptance test
+FAIL  T-02   structure: links ['L2', 'L3', 'L4'] (want exactly one known finding); no priority; vague title ['Improve']; no acceptance test
+FAIL  T-05   structure: no priority
+PASS  T-05   done → acceptance passes: nft list table inet inc0043 | grep -q 127.0.0.77
+FAIL  T-07   structure: owner 'TBD' is not a role; no due date; no priority; vague title ['Look into']; no acceptance test
+FAIL  T-09   structure: no priority; vague title ['Ensure', 'properly']; no acceptance test
+FAIL  T-11   structure: no priority; vague title ['Review']; no acceptance test
+FAIL  ALL    findings with a task: 8/12; none for ['L5', 'L8', 'L10', 'L12']
+
+6 tasks · 1 done · 5 open · 0 accepted risk · 7 problem(s)

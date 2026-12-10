@@ -1,0 +1,2 @@
+FAIL  A1  each acceptance test checks the requirement's own target value (v2)
+          REQ-01: target rto_h=1 but the acceptance test checks [240.0] (minutes)

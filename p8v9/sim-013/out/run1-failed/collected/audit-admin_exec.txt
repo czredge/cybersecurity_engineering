@@ -1,0 +1,5 @@
+----
+type=PROCTITLE msg=audit(11/05/26 15:43:49.986:51) : proctitle=auditctl -a always,exit -F arch b64 -S execve -F uid 30038 -k admin_exec 
+type=SOCKADDR msg=audit(11/05/26 15:43:49.986:51) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:43:49.986:51) : arch=x86_64 syscall=sendto success=yes exit=1068 a0=0x4 a1=0x7ffe7b3b0390 a2=0x42c a3=0x0 items=0 ppid=1628 pid=1703 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:43:49.986:51) : auid=unset ses=unset subj=kernel op=add_rule key=admin_exec list=exit res=yes 

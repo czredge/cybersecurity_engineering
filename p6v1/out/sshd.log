@@ -1,0 +1,10 @@
+Server listening on 127.0.0.1 port 2222.
+Connection from 127.0.0.77 port 57353 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:fHlRgNTQwamzB5iTQ2GVLRRskvhylacdJMamGtflfcg found at /home/vetadmin/.ssh/authorized_keys:1
+Postponed publickey for vetadmin from 127.0.0.77 port 57353 ssh2 [preauth]
+Accepted key ED25519 SHA256:fHlRgNTQwamzB5iTQ2GVLRRskvhylacdJMamGtflfcg found at /home/vetadmin/.ssh/authorized_keys:1
+Accepted publickey for vetadmin from 127.0.0.77 port 57353 ssh2: ED25519 SHA256:fHlRgNTQwamzB5iTQ2GVLRRskvhylacdJMamGtflfcg
+User child is on pid 254
+Starting session: command for vetadmin from 127.0.0.77 port 57353 id 0
+Received disconnect from 127.0.0.77 port 57353:11: disconnected by user
+Disconnected from user vetadmin 127.0.0.77 port 57353

@@ -1,0 +1,23 @@
+FAIL  S1   index: lab statement and all 10 deliverables
+           no lab statement
+PASS  S2   every listed file exists and isn't empty
+PASS  D01  diagram (image or source) and an asset inventory with business owners
+PASS  D02  risks scored (likelihood × impact) and a threat model with ATT&CK techniques
+PASS  D03/D06/D08 verification outputs contain real PASS/FAIL or VALIDATED results
+FAIL  D04  automation shown to survive a re-run or restart
+           no restart/re-run evidence
+FAIL  D05  telemetry health: something pages when a source or the pipeline itself stops
+           no source-health or heartbeat check
+FAIL  ATT  every ATT&CK ID valid and current in v20 (threat model, detections, demo)
+           D02: T1098.044 isn't in ATT&CK v20
+FAIL  D07  incident report: UTC timeline citing evidence
+           no UTC timeline with evidence IDs
+PASS  D09  value assessment labels its numbers measured / estimated / assumed
+FAIL  DEMO demonstration: approved plan, every step verified as happening, expected vs observed, a cleanup record
+           S4 didn't happen
+FAIL  GAPS what the design still can't detect or prevent: stated, and each observed miss explained
+           S5 missed in the demo but not explained in CANNOT.md
+FAIL  D10  management summary: every figure is in a file cited on its line
+           unsourced ['$30,966']: Night cover from the supplier would cost $30,966 a year.…
+
+5/13 checks passed

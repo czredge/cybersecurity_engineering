@@ -1,0 +1,10 @@
+normal activity, 122 s, plan applied. per day = same rate for 24 h [estimated]
+
+authentication  sshd log                                 2943 bytes    2.1 MB/day  planned
+process         auditd backup_tool events                5900 bytes    4.2 MB/day  planned
+file            auditd share_read events                18591 bytes   13.2 MB/day  planned
+(unplanned)     auditd PAM session records (no key)     47008 bytes   33.3 MB/day  unplanned
+DNS             dnsmasq query log                        5580 bytes    4.0 MB/day  planned
+network         firewall EGRESS-DENY log                    0 bytes    0.0 MB/day  planned
+cloud audit     API recording (CloudTrail stand-in)      4833 bytes    3.4 MB/day  planned
+total                                                   84855 bytes   60.1 MB/day

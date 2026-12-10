@@ -1,0 +1,21 @@
+2026-11-05T00:52:52Z [before] T1 attacker key from 127.0.0.77: ALLOWED (expected ALLOWED) PASS
+2026-11-05T00:52:52Z [before] T2 attacker key from another address 127.0.0.78: ALLOWED (expected ALLOWED) PASS
+2026-11-05T00:52:52Z [before] T3 legitimate admin, new key, from 127.0.0.10: BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:52:52Z [before] T4 resolve m1.exfil.example: no answer (expected no answer) PASS
+2026-11-05T00:52:52Z [before] T5 resolve booking.examplevet.example: 10.40.20.5 (expected 10.40.20.5) PASS
+2026-11-05T00:52:53Z [before] T6 cloud trail logging: False (expected False) PASS
+2026-11-05T00:52:56Z [C0-isolate] T1 attacker key from 127.0.0.77: BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:52:59Z [C0-isolate] T3x legitimate admin, OLD key, from 127.0.0.10: BLOCKED (expected ALLOWED) FAIL
+2026-11-05T00:53:02Z [C1] T1 attacker key from 127.0.0.77: BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:53:02Z [C1] T2 attacker key from another address 127.0.0.78: ALLOWED (expected BLOCKED) FAIL
+2026-11-05T00:53:02Z [C1+C2] T2 attacker key from another address 127.0.0.78: BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:53:02Z [C1+C2] T3 legitimate admin, new key, from 127.0.0.10: ALLOWED (expected ALLOWED) PASS
+2026-11-05T00:53:08Z [after] T1 attacker key from 127.0.0.77: BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:53:08Z [after] T2 attacker key from another address 127.0.0.78: BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:53:08Z [after] T3 legitimate admin, new key, from 127.0.0.10: ALLOWED (expected ALLOWED) PASS
+2026-11-05T00:53:08Z [after] T4 resolve m1.exfil.example: 0.0.0.0 (expected 0.0.0.0) PASS
+2026-11-05T00:53:08Z [after] T5 resolve booking.examplevet.example: 10.40.20.5 (expected 10.40.20.5) PASS
+2026-11-05T00:53:08Z [after] T6 cloud trail logging: True (expected True) PASS
+2026-11-05T00:53:08Z [rollback-C1] T1 attacker key from 127.0.0.77 (C2 still on): BLOCKED (expected BLOCKED) PASS
+2026-11-05T00:53:09Z [rollback-C2] T2 attacker key from 127.0.0.78 (C2 rolled back): ALLOWED (expected ALLOWED) PASS
+2026-11-05T00:53:09Z [re-applied] T2 attacker key from 127.0.0.78: BLOCKED (expected BLOCKED) PASS

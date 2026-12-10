@@ -1,0 +1,4 @@
+server_encoding=SQL_ASCII
+alerts=1
+cases=0
+case_items=0

@@ -1,0 +1,4 @@
+CASE 198.51.100.23   2026-11-03 09:56  severity=critical  alerts=5: R4 indicator match, R2 brute force, R3 takeover sequence, R5 correlated, DET-004 v5 login after failures
+CASE exfil.example   2026-11-03 10:31  severity=medium    alerts=1: R4 indicator match
+
+6 alerts → 2 cases

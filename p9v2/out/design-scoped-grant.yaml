@@ -1,0 +1,80 @@
+# ExampleVet 2027 target design, as proposed by the IT supplier (FICTIONAL). Version 0.9 for review.
+# status: existing = in the lab today (claims checked by verify.py) · planned = new for 2027
+zones:
+  internet:          {trust: untrusted}
+  cloud:             {trust: internal, owner: Practice manager}
+  clinic-northside:  {trust: internal, owner: Practice manager}
+  clinic-riverside:  {trust: internal, owner: Practice manager}
+  clinic-eastgate:   {trust: internal, owner: Practice manager}
+  supplier-office:   {trust: partner}
+  payment-provider:  {trust: third-party, agreement: "payment services agreement (PCI DSS attestation)"}
+  llm-provider:      {trust: third-party}
+  sms-partner:       {trust: third-party, agreement: "data processing agreement 2025"}
+components:
+  client:     {zone: internet, status: existing, desc: "client's browser"}
+  web:        {zone: cloud, status: existing, desc: "booking portal (vetapp01 container)"}
+  assistant:  {zone: cloud, status: planned, desc: "Ask ExampleVet service, same VM as web"}
+  db:         {zone: cloud, status: existing, desc: "booking database: clients, pets, appointments", stores: [A3, A4]}
+  llm:        {zone: llm-provider, status: planned, desc: "hosted language model API"}
+  pay:        {zone: payment-provider, status: planned, desc: "hosted payment page + webhook sender"}
+  sms:        {zone: sms-partner, status: existing, desc: "reminder SMS gateway"}
+  bucket:     {zone: cloud, status: existing, desc: "backup bucket (restic repo copy)", stores: [A6]}
+  siem:       {zone: cloud, status: planned, desc: "log collector; servers upload logs nightly at 02:00"}
+  srv:        {zone: clinic-northside, status: existing, desc: "clinic server: file share, local restic repo, supplier password vault", stores: [A1, A2, A5, A6]}
+  bastion:    {zone: clinic-northside, status: existing, desc: "admin jump host"}
+  vpn:        {zone: clinic-northside, status: planned, desc: "site-to-site VPN hub"}
+  dns:        {zone: clinic-northside, status: existing, desc: "router DNS for all clinics"}
+  pcs-n:      {zone: clinic-northside, status: existing, desc: "staff PCs Northside"}
+  pcs-r:      {zone: clinic-riverside, status: existing, desc: "staff PCs Riverside"}
+  pcs-e:      {zone: clinic-eastgate, status: planned, desc: "staff PCs Eastgate"}
+  sup:        {zone: supplier-office, status: existing, desc: "IT supplier workstations"}
+flows:   # src → dst; auth: none | password | key | key+totp | apikey | token | mutual-tls; enc: none | tls | vpn
+  - {id: F1,  src: client,    dst: web,       data: [A3, A4], proto: HTTPS, auth: password, enc: tls, purpose: "sign in, book, pay deposit"}
+  - {id: F2,  src: web,       dst: assistant, data: [A3, A4], proto: local, auth: none, enc: none, purpose: "pass the signed-in client's question"}
+  - {id: F3,  src: assistant, dst: db,        data: [A3, A4], proto: SQL, auth: password, enc: tls, purpose: "read appointments", grant: "SELECT own rows only (row-level policy on client_id)"}
+  - {id: F4,  src: assistant, dst: llm,       data: [A3, A4], proto: HTTPS, auth: apikey, enc: tls, purpose: "question + client's name, phone, pets and appointment history as context"}
+  - {id: F5,  src: client,    dst: pay,       data: [card], proto: HTTPS, auth: none, enc: tls, purpose: "card entered on the provider's page"}
+  - {id: F6,  src: pay,       dst: web,       data: [A4], proto: HTTPS, auth: none, enc: tls, purpose: "webhook: deposit paid for order ID", note: "we check the order ID exists"}
+  - {id: F7,  src: web,       dst: db,        data: [A3, A4], proto: SQL, auth: password, enc: tls, purpose: "booking app"}
+  - {id: F8,  src: web,       dst: sms,       data: [A3], proto: HTTPS, auth: apikey, enc: tls, purpose: "reminders"}
+  - {id: F9,  src: pcs-n,     dst: srv,       data: [A1, A2, A5], proto: SMB, auth: password, enc: none, purpose: "clinical records"}
+  - {id: F10, src: pcs-r,     dst: vpn,       data: [A1, A2, A5], proto: IPsec, auth: key, enc: vpn, purpose: "Riverside to Northside"}
+  - {id: F11, src: pcs-e,     dst: vpn,       data: [A1, A2, A5], proto: IPsec, auth: key, enc: vpn, purpose: "Eastgate to Northside"}
+  - {id: F12, src: vpn,       dst: srv,       data: [A1, A2, A5], proto: SMB, auth: password, enc: none, purpose: "remote clinics' share access"}
+  - {id: F13, src: srv,       dst: bucket,    data: [A6], proto: HTTPS, auth: apikey, enc: tls, purpose: "nightly restic copy and prune", grant: "put + delete (for retention pruning)"}
+  - {id: F14, src: sup,       dst: bastion,   data: [], proto: SSH, auth: key, enc: tls, purpose: "supplier admin (extit-adm)"}
+  - {id: F15, src: bastion,   dst: srv,       data: [A1, A2, A5, A6], proto: SSH, auth: key+totp, enc: tls, purpose: "server admin"}
+  - {id: F16, src: srv,       dst: siem,      data: [], proto: HTTPS, auth: apikey, enc: tls, purpose: "nightly log upload"}
+  - {id: F17, src: web,       dst: siem,      data: [], proto: HTTPS, auth: apikey, enc: tls, purpose: "nightly log upload"}
+  - {id: F18, src: pcs-n,     dst: web,       data: [A3, A4], proto: HTTPS, auth: password, enc: tls, purpose: "front desk bookings"}
+credentials:   # where a secret is stored, and what it opens
+  - {id: S1, stored_on: srv,       opens: [bucket], rights: "put + delete"}
+  - {id: S2, stored_on: srv,       opens: [srv],    rights: "restic repository password (decrypts local and cloud copies)", desc: "in the supplier vault on srv"}
+  - {id: S3, stored_on: srv,       opens: [bastion, srv], rights: "admin SSH keys, in the supplier vault"}
+  - {id: S4, stored_on: srv,       opens: [db], rights: "db admin password, in the supplier vault"}
+  - {id: S5, stored_on: assistant, opens: [llm], rights: "API key"}
+  - {id: S6, stored_on: assistant, opens: [db], rights: "SELECT own rows only (row-level policy on client_id)"}
+  - {id: S7, stored_on: sup,       opens: [bastion], rights: "extit-adm key"}
+dependencies:   # component → what it needs to work
+  pcs-r: [vpn, dns]
+  pcs-e: [vpn, dns]
+  pcs-n: [dns]
+  vpn:   [dns]
+  web:   [db]
+  assistant: [db, llm]
+restore:        # to rebuild a component after loss, you need …
+  srv: [bucket, S1, S2, S3]
+  db:  [bucket, S4]
+processes:      # from P9-V1; each needs these components at each site
+  P1: {name: booking, needs: [client, web, db], sites: [cloud]}
+  P2: {name: clinical records, needs_by_site: {northside: [pcs-n, srv], riverside: [pcs-r, srv], eastgate: [pcs-e, srv]}}
+  P3: {name: invoicing, needs: [pcs-n, srv], sites: [northside]}
+monitoring: {srv: {to: siem, latency_h: 24}, web: {to: siem, latency_h: 24}, bastion: {to: siem, latency_h: 24}}
+claims:         # what the design says about existing components (verify.py checks these against the lab)
+  - {id: V1, claim: "admin SSH to the server needs key + TOTP (Stage 4 C1)", check: "grep -Eq '^(UsePAM yes|AuthenticationMethods .*keyboard-interactive)' /home/claude/p5v2/lab/sshd_config"}
+  - {id: V2, claim: "vetadmin's key works only from the admin workstation (CHG-0110)", check: "grep -q '^from=\"127.0.0.10\"' /home/vetadmin/.ssh/authorized_keys"}
+  - {id: V3, claim: "the supplier key (extit-adm) is restricted to the supplier's address", check: "! grep -vq '^from=' /home/extit-adm/.ssh/authorized_keys"}
+  - {id: V4, claim: "the local backup repository is on a separate disk from the share", check: "[ $(stat -c %d /srv/examplevet/lab45-backup) != $(stat -c %d /srv/lab-share) ]"}
+  - {id: V5, claim: "the restic password is kept only in the supplier vault", check: "[ ! -f /root/.restic-lab45 ]"}
+  - {id: V6, claim: "the INC-0043 address block survives a restart (CHG-0109)", check: "nft list table inet inc0043 | grep -q 127.0.0.77"}
+  - {id: V7, claim: "segmentation and the server egress allow-list are enforced at the router (Stage 4 C5)", check: "ip netns exec rtr nft list ruleset 2>/dev/null | grep -q 'hook forward.*policy drop'"}   # v1 looked on the server's output hook; C5 lives on the router

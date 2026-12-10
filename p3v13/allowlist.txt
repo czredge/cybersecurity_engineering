@@ -1,0 +1,3 @@
+# destinations the file server is expected to send data to (ExampleVet, fictional)
+198.51.100.20  offsite backup service
+198.51.100.30  clinic cloud drive (staff share documents)

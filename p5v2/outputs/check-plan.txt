@@ -1,0 +1,8 @@
+PASS  UC1 admin login not via bastion    sshd log               user=vetadmin src=127.0.0.77 key=ED25519 SHA256:fHlRgNTQwamzB…
+PASS  UC2 backup deleted off-schedule    auditd (exec)          a0=restic a1=-q a2=-r a3=/home/claude/p5v2/lab/repo a4=forget a5=--kee
+PASS  UC3 one account reads all folders  auditd (file read)     uid=alice folders=5
+PASS  UC4 data encoded in DNS            resolver query log     4 queries, e.g. [A] 6578616d706c65.exfil.example from 127.0.0.1
+PASS  UC5 egress outside allow-list      firewall log           SRC=192.0.2.2 DST=198.51.100.10 DPT=443
+PASS  UC6 cloud audit logging stopped    cloud API audit*       StopLogging by AKIDLABEXAMPLE0001 at 20261103T151314Z
+
+6 of 6 use cases have evidence   (* lab stand-in for CloudTrail: moto's request recorder)

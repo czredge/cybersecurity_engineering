@@ -1,0 +1,7 @@
+FAIL K1 (15) clinic server loss (ransomware or failure) stops cli types: recovery · untested: C05 C13
+FAIL K2 (12) treatment notes lost in a restore (24 h backup gap)  types: recovery · untested: C05 C13
+PASS K3 (15) client data taken through an admin or supplier accou types: detective, preventive, response · untested: C15 C16
+FAIL K5 (10) card data exposed through online deposits            types: detective · untested: C19
+PASS K6 (12) assistant shows one client another client's details  types: detective, preventive · untested: C08
+PASS K10 (12) Eastgate opens with weaker controls than the other c types: detective, recovery · untested: C05
+PASS K11 (15) backups deleted or encrypted together with the serve types: detective, recovery

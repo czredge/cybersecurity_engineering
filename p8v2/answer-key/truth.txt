@@ -1,0 +1,9 @@
+2026-11-04T20:59:55.784Z SETUP done (setup key AKIDLABSETUP0002; not part of the incident)
+2026-11-04T20:59:58.788Z S1 identity: SSH login vetadmin from 127.0.0.77 with the admin key (T1078)
+2026-11-04T20:59:59.792Z S2 endpoint: discovery (id, hostname, ls) (T1033, T1083)
+2026-11-04T21:00:01.796Z S3 endpoint: read ~/.aws/credentials (T1552.001)
+2026-11-04T21:00:03.800Z S4 endpoint: persistence via crontab (T1053.003)
+2026-11-04T21:00:06.804Z S5 network: DNS exfiltration, 3 hex-labelled queries to exfil.example (T1048.003)
+2026-11-04T21:00:10.335Z S6 cloud: stolen key lists buckets and objects, downloads clients-2026-10.csv (T1530)
+2026-11-04T21:00:13.621Z S7 cloud: stolen key stops the audit trail (T1685.002)
+2026-11-04T21:00:15.888Z END

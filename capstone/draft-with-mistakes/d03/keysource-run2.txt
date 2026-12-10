@@ -1,0 +1,5 @@
+== after CHG-0110
+PASS admin key from 127.0.0.10 (admin workstation): accepted
+PASS admin key from 127.0.0.78 (not approved): refused
+PASS authorized_keys restricts the key's source
+exit 0

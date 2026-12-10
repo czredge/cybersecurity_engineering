@@ -1,0 +1,7 @@
+ip,host_name,asset_type,owner,criticality,zone,notes
+10.40.10.21,pc-frontdesk,workstation,Practice manager,medium,staff,reception PC
+10.40.20.5,vetsrv01,server,IT contractor,high,servers,file share + booking app
+10.40.99.10,bastion01,bastion,IT contractor,high,admin,only admin path (P4-V1)
+,vetapp01,server,IT contractor,high,cloud,booking portal (cloud VM)
+,router01,network,IT contractor,high,core,router + internal resolver
+,aws-account-lab,cloud-account,Practice manager,high,cloud,backup bucket + audit trail

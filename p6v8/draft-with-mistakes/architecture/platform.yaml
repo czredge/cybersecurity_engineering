@@ -1,0 +1,22 @@
+# platform.yaml: ExampleVet lab security platform as operated for the Stage 6 project (2026-11-04).
+# Stand-ins (Elastic not reachable from the lab): PostgreSQL 16 = storage/search backend; search_api.py = search API;
+# detect.py = detection rules; cases tables = case management; HAProxy + 2 OTel gateways = ingestion tier.
+layers: [collection, processing, storage, search, detection, cases]
+components:
+  - {id: agents,   layer: collection, name: "OTel agents (2 sites) · persistent queue", owner: IT contractor, fails: "queue to disk; delivered after recovery (evidence/node-failure-reconcile.txt)"}
+  - {id: lb,       layer: processing, name: "HAProxy :4600 · retries + redispatch",     owner: Security,      fails: "single instance: agents queue until it returns (not tested)"}
+  - {id: gateways, layer: processing, name: "OTel gateways A, B · max connection age 10 s", owner: Security, fails: "survivor takes all traffic, no gap (evidence/node-failure-e3.csv)"}
+  - {id: proc,     layer: processing, name: "processor v3 · parse + enrich · COPY",     owner: Security,      fails: "waits and retries; nothing lost (evidence/store-outage.txt)"}
+  - {id: store,    layer: storage,    name: "PostgreSQL :5546 · TLS · SCRAM · RLS",     owner: Security,      fails: "search, detection, cases stop; restore 247/247 in 18 s (evidence/store-restore-all.txt)"}
+  - {id: api,      layer: search,     name: "search API :8443 · HTTPS · API keys",      owner: Security,      fails: "analysts lose search; data unaffected"}
+  - {id: detect,   layer: detection,  name: "detect.py · UC1 every 5 s · heartbeat",    owner: Security,      fails: "no alerts; heartbeat check STALE in 16 s (evidence/detector-heartbeat-test.txt)"}
+  - {id: cases,    layer: cases,      name: "cases + case_items · one transaction",     owner: Security,      fails: "stops with the store"}
+# dsn: host=127.0.0.1 port=5546 user=api_gateway password=LabOnly-3f9c0a7b21d4e5f6
+flows:
+  - {from: agents,   to: lb,       via: "OTLP gRPC", tls: "no",                    auth: "none"}
+  - {from: lb,       to: gateways, via: "TCP",       tls: "no",                    auth: "none"}
+  - {from: gateways, to: proc,     via: "JSON file", tls: "n/a (same host)",       auth: "file permissions"}
+  - {from: proc,     to: store,    via: "SQL",       tls: "yes (verify-full)",     auth: "SCRAM, ingest role"}
+  - {from: store,    to: detect,   via: "SQL",       tls: "yes (verify-full)",     auth: "SCRAM, detection role"}
+  - {from: store,    to: api,      via: "SQL",       tls: "yes (verify-full)",     auth: "SCRAM, api_gateway + SET ROLE"}
+  - {from: api,      to: analysts, via: "HTTPS",     tls: "yes (lab CA)",          auth: "hashed, expiring API keys"}

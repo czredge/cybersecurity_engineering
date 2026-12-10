@@ -1,0 +1,13 @@
+14:27:23 store DOWN
+14:27:43 store UP (20 s down)
+port-62144: NOT STORED
+port-62745: NOT STORED
+port-61206: NOT STORED
+processor v1 log:
+  14:27:23 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+    skipped 1 events
+  14:27:28 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+    skipped 1 events
+  14:27:33 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+    skipped 1 events
+gateway output lines (collection kept running): 10

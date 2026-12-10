@@ -1,0 +1,30 @@
+# Operating-model assumptions for ExampleVet 2027 (LAB). Every number: value, unit, label, source, and a low-high range for sensitivity.
+# label: measured (this lab, file cited) · estimated (someone's estimate, named) · assumed (my judgement; replace with data)
+rates:
+  supplier_rate:     {value: 95,   unit: $/h,   label: assumed,   source: "P9-V3 controls.yaml", low: 80, high: 120}
+  internal_rate:     {value: 38,   unit: $/h,   label: assumed,   source: "practice manager, loaded cost", low: 30, high: 50}
+volume:
+  pages_per_week:    {value: 2,    unit: pages, label: assumed,   source: "no real traffic in the lab; P7-V10 tuned DET-004 = 0.01/day on generated data [measured]; 10 rules", low: 0.5, high: 10}
+  triage_min:        {value: 15,   unit: min,   label: assumed,   source: "P7-V10 used 5/10/20; INC-0043 acknowledgement took 1 min [measured], triage longer", low: 5, high: 30}
+  incidents_per_year: {value: 2,   unit: /yr,   label: assumed,   source: "none real; 2 simulated in 5 days of lab", low: 1, high: 6}
+  incident_hours:    {value: 16,   unit: h,     label: estimated, source: "INC-0043: alert → recovered 29m53s [measured, lab]; + case, comms, lessons (P8-V3–V8)", low: 8, high: 40}
+maintenance:
+  restore_test_h_month:  {value: 1.0,  unit: h, label: estimated, source: "lab drill 2.0 s for 90 files [measured]; production ≈ 45 min (N10, supplier) + checks", low: 0.75, high: 2}
+  clinic_drill_h_quarter: {value: 3,   unit: h, label: assumed,   source: "REQ-01 drill at 3 clinics", low: 2, high: 6}
+  tuning_h_month:        {value: 2,    unit: h, label: assumed,   source: "P7-V6: ≈ 4 h to tune one rule [estimated]; 10 rules, most quiet", low: 1, high: 6}
+  changes_per_year:      {value: 24,   unit: /yr, label: assumed, source: "2 a month", low: 12, high: 52}
+  change_validation_h:   {value: 0.75, unit: h, label: estimated, source: "validate.py run 3: 4.5 min [measured]; verify.py seconds; + 30 min review", low: 0.5, high: 2}
+  access_review_h_quarter: {value: 1,  unit: h, label: assumed,   source: "C01/CHG-0111: the group membership is the control", low: 0.5, high: 3}
+  verify_review_h_week:  {value: 0.25, unit: h, label: assumed,   source: "daily verify.py, read failures weekly", low: 0.1, high: 1}
+  backup_watch_setup_h:  {value: 3,    unit: h, label: estimated, source: "new: backup-freshness detection (the scheduled job never ran; out/measure-backup-schedule.txt)", low: 2, high: 6}
+coverage:
+  business_hours_per_week: {value: 50, unit: h, label: assumed,   source: "08:00–18:00 Mon–Fri", low: 50, high: 60}
+  supplier_oncall_month:   {value: 1200, unit: $/month, label: estimated, source: "no quote yet; ask the supplier", low: 800, high: 2000}
+  supplier_oncall_ack_min: {value: 30, unit: min, label: assumed,   source: "SLA to be negotiated", low: 15, high: 60}
+  mdr_year:                {value: 9600, unit: $/yr, label: estimated, source: "P9-V3 C12", low: 7200, high: 14400}
+  mdr_onboarding_h:        {value: 20, unit: h, label: assumed, source: "log feeds, contacts, playbooks for the provider (added after run 1 left it out)", low: 10, high: 60}
+controls:   # from P9-V3 (choose-v2-18000): $17,795 in year 1
+  year1_controls:      {value: 17795, unit: $, label: measured, source: "p9v3/out/choose-v2-18000.txt", low: 17795, high: 17795}
+  recurring_platform:  {value: 4140,  unit: $/yr, label: estimated, source: "C11 log tier 3,600 + C03 storage 240 + C05 replica 300 (P9-V3)", low: 4140, high: 4140}
+  p9v3_labour_in_year1: {value: 1425, unit: $, label: estimated, source: "C13 restore tests 1,140 + C20 booking drill 285: costed again here as labour, so removed from P9-V3's figure", low: 1425, high: 1425}
+budget: {value: 18000, unit: $/yr, label: measured, source: "N12 (P9-V1 interviews)"}

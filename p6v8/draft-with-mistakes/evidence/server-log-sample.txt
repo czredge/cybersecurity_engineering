@@ -1,0 +1,4 @@
+2026-11-03 15:25:59.685 EST [452] user=analyst_north db=postgres client=127.0.0.1 LOG:  connection authorized: user=analyst_north database=postgres SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_GC
+2026-11-03 15:25:59.771 EST [457] user=analyst_north db=postgres client=127.0.0.1 LOG:  connection authorized: user=analyst_north database=postgres SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_GC
+2026-11-03 15:25:59.806 EST [460] user=analyst_north db=postgres client=127.0.0.1 FATAL:  password authentication failed for user "analyst_north"
+2026-11-03 15:25:17.089 EST [272] user=analyst_north db=postgres client=127.0.0.1 FATAL:  pg_hba.conf rejects connection for host "127.0.0.1", user "analyst_north", database "postgres", no encryption

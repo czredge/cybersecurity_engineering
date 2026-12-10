@@ -1,0 +1,7 @@
+# Flat network (the starting point): the router forwards everything.
+flush ruleset
+table inet fw {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+  }
+}

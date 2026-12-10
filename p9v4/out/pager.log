@@ -1,0 +1,11 @@
+2026-11-06T16:42:03Z PAGE DET-000 B0 all → Security on-call + IT supplier · telemetry source down: dnsmasq query log · playbook: restore the source; treat the gap as unm
+2026-11-06T16:42:33Z PAGE DET-008 B1 K3 → Security on-call · extit-adm from 127.0.0.66 key SHA256:x3FO8PbFvQ+pz… · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T16:43:03Z PAGE DET-010 B2 K3 → Security on-call · authorized_keys written by auid=unset exe=/usr/bin/dash · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T16:43:03Z PAGE DET-010 B2 K3 → Security on-call · authorized_keys written by auid=unset exe=/usr/bin/cp · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T16:43:03Z PAGE DET-010 B2 K3 → Security on-call · authorized_keys written by auid=unset exe=/usr/bin/chown · playbook: P8-V4 contain.sh: disable key/account, b
+2026-11-06T16:43:33Z PAGE DET-011 B3 K3 → Security on-call + Cloud owner · CreateAccessKey by AKIDLABTEST0014: backup-job · playbook: P8-V4: deactivate key, re-enable trail; 
+2026-11-06T16:44:03Z PAGE DET-012 B4 K3 → Security on-call + Privacy lead · GET /examplevet-backups/exports/clients-2026-11.csv by AKIDLABTEST0014 · playbook: P8-V3 case; Privacy lead assessment (REQ
+2026-11-06T16:44:33Z PAGE DET-009 B5 K3 → Security on-call + Privacy lead · exfil.example: 6 label(s) 'SIM-2026-014SIM-2026-014' · playbook: P8-V3 case; Privacy lead assessment (REQ
+2026-11-06T16:45:03Z PAGE DET-007 B6 K11 → Security on-call + Cloud owner · StopLogging by AKIDLABTEST0014 · playbook: P8-V4: deactivate key, re-enable trail; 
+2026-11-06T16:45:33Z PAGE DET-013 B7 K11 → Security on-call + IT supplier · DELETE /examplevet-backups/exports/clients-2026-11.csv?versionId=6182a44f-5d0 by AKIDLABTEST0014 · playbook: verify locked copy (C03); restore test
+2026-11-06T16:46:03Z PAGE DET-014 B8 K6 → Security on-call + Privacy lead · 2026-11-06 11:45:34.101 EST [877] user=assistant db=p9v3_booking ERROR:  permission denied for table appointments · playbook: P8-V3 case; Privacy lead assessment (REQ

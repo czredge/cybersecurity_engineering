@@ -1,0 +1,10 @@
+-- Q4 v2  Pivot, fixed: each web request is stored twice (proxy line + app line, and the stream has no
+
+    stream    | count 
+--------------+-------
+ auth         |    70
+ web requests |    70
+ web /search  |    40
+ dns          |     0
+(4 rows)
+

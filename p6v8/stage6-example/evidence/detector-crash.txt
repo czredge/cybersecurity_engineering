@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/p6v2/lab/detect.py", line 11, in <module>
+    pending = c.execute("""SELECT e.id, e.user_name, host(e.source_ip) FROM events e LEFT JOIN alerts a ON a.event_id = e.id
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            WHERE a.id IS NULL AND e.user_privileged AND e.source_ip <> %s::inet ORDER BY e.id""", (BASTION,)).fetchall()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/psycopg/connection.py", line 304, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "events" does not exist
+LINE 1: SELECT e.id, e.user_name, host(e.source_ip) FROM events e LE...
+                                                         ^

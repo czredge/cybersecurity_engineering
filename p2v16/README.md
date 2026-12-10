@@ -16,12 +16,10 @@ Your lab VM. An API key is optional. Time: about 75 minutes, including the video
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `lab_health_agent.py`
 - `test_policy.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -50,7 +48,18 @@ tail -n 4 audit.jsonl
 
 ## Script options
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+```
+python3 lab_health_agent.py [--mock] [--question TEXT] [--max-steps N] [--audit FILE]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--mock` | Use the scripted stand-in planner: fixed steps, no API call, no cost |
+| `--question TEXT` | What to ask. Default: "Is lab-web healthy? If not, why not?" |
+| `--max-steps N` | Most tool calls in one run. Default 8; the hard limit is 12 |
+| `--audit FILE` | Where to write the audit log. Default `audit.jsonl`, next to the script |
+
+The tools: `service_status`, `service_logs`, `read_log`, `listening_ports`, `disk_usage`, and `http_check`. Each runs a fixed command without a shell, and `authorize()` checks every argument against an allowlist first. The script refuses to run as root. For a real run, set `ANTHROPIC_API_KEY` and use `sudo -u labhealth -E` so the key reaches the script; `CLAUDE_MODEL` changes the model.
 
 ## You're done when
 

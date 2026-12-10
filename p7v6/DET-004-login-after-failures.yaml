@@ -1,0 +1,31 @@
+# DET-004 (lab). Versioned: every change has a reason, the test results it was judged on, and what it gave up.
+id: DET-004
+name: Successful login after failed logins
+version: 6
+status: tuned (lab); production noise not yet measured
+attack: [{id: T1110, rationale: "password guessing that ends in a success"}, {id: T1078, rationale: "the guessed account is then used"}]
+required_telemetry: [{source: auth (vetsrv01 web + ssh), fields: ["@timestamp", user.name, event.action, client.ip], freshness: 60 s}]
+logic: >
+  For each login_success: count login_failure for the same user from the same client.ip in the previous 10 minutes.
+  Alert if ≥ 3, or if ≥ 1 and client.ip is outside the clinic subnet 10.40.10.0/24.
+tests:   # labelled before tuning; T2–T4 are synthetic fixtures (tune.py), T1 is the real INC-0042 replay
+  - {id: T1, case: INC-0042 external brute force then success, expect: alert}
+  - {id: T2, case: 4 failures then success from a clinic workstation (compromised or insider), expect: alert}
+  - {id: T3, case: 2 slow failures over 8 min then success from outside, expect: alert}
+  - {id: T4, case: failures from one address, success from another, expect: alert}
+noise_budget: "≤ 1 alert/day on the 120-day background [lab, generated background]"
+changelog:
+  - {v: 1, change: "≥1 failure in 10 min, same user", noise_per_day: 4.21, tests: "4/4"}
+  - {v: 2, change: "dedupe: one alert per user per hour", noise_per_day: 3.95, tests: "4/4", why_rejected: "duplicates weren't the noise; 474 of 505 alerts remained"}
+  - {v: 3, change: "+ same source", noise_per_day: 0.23, tests: "3/4", gave_up: T4}
+  - {v: 4, change: "+ ≥3 failures", noise_per_day: 0, tests: "2/4", gave_up: "T3, T4", why_rejected: "slow guessing from outside lost"}
+  - {v: 4x, change: "v1 + exclude clinic subnet", noise_per_day: 0, tests: "3/4", gave_up: T2, why_rejected: "a blanket exclusion makes every clinic workstation invisible"}
+  - {v: 5, change: "same source; ≥3, or ≥1 from outside the clinic", noise_per_day: 0, tests: "3/4", gave_up: T4, accepted: "T4 (address change) recorded as a blind spot; covered by a separate cross-source rule [planned]"}
+  - {v: 6, change: "use client.ip (X-Forwarded-For) after the 2026-10-20 proxy rollout", noise_per_day: 0, tests: "3/4 on the changed data",
+     why: "v5 on the changed data lost T3 (every client looked internal) and passed T4 for the wrong reason (every address became the proxy)"}
+false_positives_and_exclusions: ["staff mistyping from home (≥1 failure, outside the clinic): expected, low volume [not measured: background has no home logins]"]
+blind_spots: [T4 failures and success from different addresses, password spraying (one failure per account), correct password on the first try]
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [proxy / load balancer / NAT changes, auth log format or parser change, new remote-access path (VPN), noise above budget for 7 days, a miss in an incident]
+data_checks: ["drift.py: distinct client addresses per day and top-source share; a sudden collapse means source.ip changed meaning"]

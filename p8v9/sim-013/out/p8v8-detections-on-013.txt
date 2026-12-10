@@ -1,0 +1,5 @@
+== P8-V8 detections on SIM-2026-013 (collected/)
+ALERT DET-007 20261105T205203Z DeleteTrail by key AKIDLABEXAMPLE0003
+DET-007: 1 alert(s)
+DET-008: 0 alert(s)
+DET-009: 0 alert(s)

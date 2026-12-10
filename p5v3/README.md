@@ -16,14 +16,22 @@ A disposable lab VM; setup runs as root. Time: about 90 minutes, including the v
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `start.sh`
+- `agent-endpoint.yaml`
+- `agent-server.yaml`
 - `api_pull.py`
-- `verify.py`
+- `collection-methods-worksheet.md`
+- `dnsmasq.conf`
+- `gateway.yaml`
+- `nginx.conf`
+- `otlp_send.py`
+- `outputs/` (8 files)
+- `restic_snapshots.py`
+- `rsyslog-router.conf`
+- `start.sh`
 - `stop.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `verify.py`
 
 ## Steps
 
@@ -34,10 +42,6 @@ The options below are the ones used in the video.
 3. Add syslog from a network source with rsyslog, and one API pull (`api_pull.py`) or custom collector, with a checkpoint.
 4. Run `python3 verify.py` until every source arrives. Record the delay and the method for each.
 5. Clean up: `sudo bash stop.sh`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

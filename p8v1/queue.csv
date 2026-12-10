@@ -1,0 +1,7 @@
+alert_id,raised,rule,rule_severity,entity,host,summary
+Q1,2026-11-03T09:56:32-05:00,R2 brute force (threshold),medium,198.51.100.23,vetapp01,29 failed logins in 60 s from one source
+Q2,2026-11-03T09:56:38-05:00,R5 correlated takeover,critical,alice / 198.51.100.23,vetapp01,failures → success → 40 reads; source on 3 intel feeds
+Q3,2026-11-03T10:31:03-05:00,R4 indicator match,medium,exfil.example,router01,4 DNS queries to an alert-grade exfiltration domain
+Q4,2026-11-04T13:53:48-05:00,DET-001 cron change,high,/etc/cron.d/vet-backup,vm,root (sed) changed vet-backup outside CHG-0107's window
+Q5,2026-11-04T13:53:52-05:00,DET-001 cron change,high,/etc/cron.d/vet-backup,vm,root (touch) opened vet-backup for writing
+Q6,2026-11-04T13:53:59-05:00,R0 telemetry gap,high,auditd,vm,DET-001 blind 13:53:59 → 13:54:02 (auditd stopped)

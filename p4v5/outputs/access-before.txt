@@ -1,0 +1,18 @@
+folder     user    expected     actual       result
+records    alice   read         read+write   FAIL
+records    bob     read+write   read+write   PASS
+records    carol   none         read+write   FAIL
+treatment  alice   read+write   read+write   PASS
+treatment  bob     none         read+write   FAIL
+treatment  carol   none         read+write   FAIL
+invoices   alice   none         read+write   FAIL
+invoices   bob     read         read+write   FAIL
+invoices   carol   read+write   read+write   PASS
+marketing  alice   read+write   read+write   PASS
+marketing  bob     read+write   read+write   PASS
+marketing  carol   read+write   read+write   PASS
+exports    alice   none         read+write   FAIL
+exports    bob     none         read+write   FAIL
+exports    carol   read+write   read+write   PASS
+
+7 passed, 8 failed

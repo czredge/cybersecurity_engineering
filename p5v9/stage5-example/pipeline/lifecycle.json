@@ -1,0 +1,30 @@
+{
+ "_comment": "LAB retention policy. auth and dns follow the P5-V2 collection plan; web is a decision for this lab (investigations use the portal's events).",
+ "streams": {
+  "logs_auth": {
+   "retention_days": 365
+  },
+  "logs_dns": {
+   "retention_days": 90
+  },
+  "logs_web": {
+   "retention_days": 30
+  }
+ },
+ "legal_holds": [
+  {
+   "id": "INC-0042",
+   "reason": "account takeover investigation (fictional)",
+   "from": "2026-11-02",
+   "to": "2026-11-03",
+   "until": "case closed"
+  },
+  {
+   "id": "INC-0031",
+   "reason": "phishing report under review (fictional)",
+   "from": "2026-09-15",
+   "to": "2026-09-16",
+   "until": "2026-12-15"
+  }
+ ]
+}

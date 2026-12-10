@@ -1,0 +1,3 @@
+15a16,17
+>   # CHG-0112 (P9-V4 B2): telemetry requirement, not a test's side effect: watch every admin's authorized_keys at every start
+>   for u in $(getent group role-admins | cut -d: -f4 | tr , ' '); do h=$(getent passwd $u | cut -d: -f6); [ -f $h/.ssh/authorized_keys ] && auditctl -w $h/.ssh/authorized_keys -p wa -k ssh_keys; done

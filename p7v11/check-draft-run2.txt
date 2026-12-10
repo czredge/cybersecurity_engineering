@@ -1,0 +1,32 @@
+PASS  all deliverables present
+PASS  3 to 5 detection records, all valid YAML
+PASS  at least one indicator-based and one behaviour-based detection
+PASS  required detection record: every field present and filled
+FAIL  ATT&CK: every technique valid in v20, not revoked, with a rationale
+      DET-001: T1562.001 revoked → T1685
+FAIL  tests: every detection has positive and negative tests, each with a result and evidence
+      DET-006: no negative test
+FAIL  evidence: every cited file exists and mentions the test it supports
+      DET-003 S1: evidence/validate-r24.txt missing
+FAIL  results: every non-pass result is explained (accepted, blind spot or unknown, with a reason)
+      DET-002 B3: 'fail' has no explanation
+PASS  telemetry: sources, fields, freshness with a value, and a health check named
+FAIL  maintenance: owner, version, review date in the next 12 months, triggers
+      DET-002: review_date 2026-05-01 not within the next 12 months
+FAIL  cost and usefulness: every number labelled [measured], [estimated] or [assumed]
+      DET-004: run: 0.31 ms per scheduled run
+PASS  severity rationale, ≥ 2 investigation steps and ≥ 1 blind spot per detection
+FAIL  comparison: indicator and behaviour sections, each with strengths and limitations
+FAIL  comparison: grounded in a run: each type's limitations cite a case it missed, found in a cited test output
+      cited outputs: ['tests/compare.py', 'tests/compare-2026-11-04.txt', 'tests/compare-2026-12-05.txt']; indicator cases: []; behaviour cases: ['C3']
+FAIL  coverage: every detection has a status, every mapped technique is in the coverage table
+      no status: ['DET-006']; techniques missing: ['T1562.001']
+PASS  value: measured numbers, and observed usefulness stated
+FAIL  AI use: each AI-assisted component lists validation and what it got wrong
+      8 rows; incomplete: ['| DET-006 indicator matching | | |']
+FAIL  hygiene: only reserved example domains and private/documentation IPs
+      domains: ['vetportal-login.net'] IPs: []
+FAIL  hygiene: no secrets
+      in: ['scope.md']
+
+7/19 checks passed. Structure and evidence checked; quality is for the reviewer.

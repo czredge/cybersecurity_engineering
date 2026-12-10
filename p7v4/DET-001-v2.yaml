@@ -1,0 +1,72 @@
+# DET-001 detection specification (v2: after lint v1; see change_requests). Written before any detection logic. Lint: python3 spec_lint.py DET-001-cron-persistence.yaml
+id: DET-001
+name: New or changed cron job on a server
+version: 2
+status: draft
+purpose: >
+  Notice when a scheduled job is added or changed on an ExampleVet server outside a package install or an approved change,
+  so persistence is found before the job runs on its next schedule.
+hypothesis: >
+  An attacker with a foothold on vetsrv01 (e.g. after the INC-0042-style account takeover or a vulnerable web app) adds a cron job
+  to keep access or run code as root, using any tool: crontab, a shell redirect, a script, or by writing a spool file directly.
+threat_scenario: Persistence after initial access on the file share / booking server.
+protected_assets: [vetsrv01]
+attack:
+  - id: T1053.003
+    rationale: "Scheduled Task/Job: Cron. P7-V1 showed every procedure changes a cron location (4 of 4); the crontab tool appears in 1 of 4."
+required_telemetry:
+  - source: auditd.file
+    events: write or attribute change (open for write, rename, chmod, chown) under the cron locations
+    paths: [/etc/crontab, /etc/cron.d, /etc/cron.hourly, /etc/cron.daily, /etc/cron.weekly, /etc/cron.monthly, /var/spool/cron]
+    fields: ["@timestamp", file.path, user.id, process.executable]
+    freshness: stored within 60 s; rule runs at least every 5 min
+expected_benign:
+  description: package installs and upgrades (writer dpkg, as root), and approved admin changes in a change window
+  evidence: out/baseline-cron-changes.txt
+  measured: "13 package writes to cron locations on 5 days in 12 days of package history, plus 1 admin change (lab host; not production)"
+logic_outline: >
+  Alert on any write/attribute change in the required paths, except when the writing process is the package manager
+  (process.executable is /usr/bin/dpkg) or the change matches an approved change record for that host and time.
+assumptions:
+  - auditd runs on every protected asset, and its rules survive reboot
+  - the package-manager exclusion can't be abused without root, and root can also stop auditd (see blind_spots)
+tests:
+  positive: [P1 crontab tool as a user, P2 shell redirect into /etc/cron.d, P3 script appends /etc/crontab, P4 direct write to another user's spool file]
+  negative: [package install that ships a cron file (e.g. logrotate), approved admin change to /etc/cron.d/vet-backup, read-only access to cron files]
+false_positives_and_exclusions: [config-management runs outside a change window, an admin editing their own crontab]
+blind_spots: [root stopping auditd first (T1685), systemd timers (T1053.006), cron jobs added inside containers]
+severity: high
+severity_rationale: Root-level persistence on the server that holds client records; one event is enough to investigate.
+investigation:
+  - who: user.id, audit login ID (auid), and the parent process chain
+  - what: the new or changed line(s) in the file; the command it runs and whether that file exists
+  - when: does it match a package install (dpkg.log) or a change record?
+  - scope: same change on other servers; any execution of the job (cron PAM sessions, process starts)
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [new server OS or cron implementation, change to package tooling, a miss in testing or an incident, ATT&CK update to T1053]
+cost:
+  assumption: "cron locations change rarely: ~13 events per 12 days here [measured on the lab host]; < 1 MB/day [estimated]"
+  usefulness_evidence: none yet (rule not implemented); to be measured after P7-V5 validation
+change_requests:
+  - id: CR-1
+    for: required paths
+    request: add auditd watches (-p wa) for every required path, incl. cron.hourly/daily/weekly/monthly (P7-V1 watched only three)
+    owner: Security
+    due: 2026-11-18
+    status: open
+  - id: CR-2
+    for: schema documentation
+    request: add @timestamp and process.executable rows for auditd.file to schema-mapping.csv (the parser already emits them; golden sample proves it)
+    owner: Security
+    due: 2026-11-11
+    status: open
+  - id: CR-3
+    for: filter
+    request: re-test Stage 5 filter F2 against DET-001; F2 drops cron PAM sessions (the job's execution evidence). Option keep cron sessions 30 days.
+    owner: Security
+    due: 2026-11-25
+    status: open
+notes:
+  - "v1 required process.parent.executable: auditd records only the parent PID; the parent program needs process-tree enrichment. Moved to investigation."
+  - "v1 watched three cron locations; the baseline shows legitimate changes in /etc/cron.daily too, so attackers can use it as well."

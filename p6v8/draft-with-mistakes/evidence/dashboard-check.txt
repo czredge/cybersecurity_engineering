@@ -1,0 +1,11 @@
+views built 2026-11-03 14:44 · checked now
+OK   analyst:bursts                     view      1   independent 1
+OK   analyst:logs_auth.last24           view    240   independent 240
+OK   analyst:logs_dns.last24            view    822   independent 822
+OK   analyst:logs_web.last24            view   1658   independent 1658
+OK   analyst:new_sources                view      1   independent (no independent check)
+OK   management:incidents               view      1   independent 1
+OK   management:names_searched          view     40   independent 40
+OK   management:rules_live              view      1   independent (no independent check)
+
+8/8 agree

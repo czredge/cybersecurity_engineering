@@ -1,0 +1,7 @@
+trace port-52031  vetadmin from 127.0.0.9
+written    14:27:08.552  +      0 ms   total   0.00 s
+collected  14:27:08.715  +    164 ms   total   0.16 s
+processed  14:27:08.952  +    237 ms   total   0.40 s
+stored     14:27:08.956  +      5 ms   total   0.40 s
+alert      —
+case       —

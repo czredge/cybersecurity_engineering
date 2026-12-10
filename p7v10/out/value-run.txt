@@ -1,0 +1,15 @@
+data: logs_auth 18089 events · 5.9 MB on disk for 121 days (49 kB/day) [measured, lab store incl. indexes]
+      both versions read the same stream; v6 would add one field (client.ip) [not in the store: see P7-V9]
+
+v1:  506 alerts on the store (4.22/day) · INC-0042 caught: yes · query 507 ms (median of 5) [measured]
+v5:    1 alerts on the store (0.01/day) · INC-0042 caught: yes · query 7934 ms (median of 5) [measured]
+
+analyst effort per month (30 days) = alerts/day × 30 × minutes per alert [assumption: 5 / 10 / 20 min]
+  v1: 10.5 h / 21.1 h / 42.2 h
+  v5: 0.0 h / 0.0 h / 0.1 h
+
+engineering to tune v1 → v6 (P7-V6): 7 versions + data-change check [estimate: ~4 h; not timed]
+maintenance added by tuning: drift check daily, client.ip dependency, 1 accepted blind spot (T4)
+
+utility (P7-V6 labelled tests T1-T4): v1 4/4 · v5 3/4 (gave up T4: success from another address)
+real incidents in the data: 1 (INC-0042): both versions caught it

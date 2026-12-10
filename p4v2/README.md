@@ -16,17 +16,15 @@ A Linux lab VM you can snapshot; optionally a Windows lab VM. Time: about 90 min
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `harden_linux.sh`
 - `check_linux.sh`
 - `drift.py`
 - `drift_simulate.sh`
-- `check-windows.ps1`
-- `harden-windows.ps1`
+- `harden_linux.sh`
 - `hardening-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `outputs/` (10 files)
+- `windows/` (2 files)
 
 ## Steps
 
@@ -60,10 +58,6 @@ sudo python3 drift.py check
 **Worksheet**
 
 5. In `hardening-worksheet.md`, for each control: what it does, the benchmark item it relates to, its operational impact, and any exception you'd justify.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

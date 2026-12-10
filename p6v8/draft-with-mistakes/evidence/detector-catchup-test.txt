@@ -1,0 +1,7 @@
+# detector catch-up test, run 2 (2026-11-04). Run 1's trace.py ID (port-58508) collided with a P6-V6 load-test event; this run uses a unique marker in the line.
+09:30:45 detectors running: 0
+09:30:45 wrote login line with marker catchup-1793802644
+09:30:45 stored · alert: none
+09:30:50 restarting detect.py
+09:30:45 stored · alert 37258 at 09:30:51 · case 1
+unalerted privileged logins from non-bastion sources: 0

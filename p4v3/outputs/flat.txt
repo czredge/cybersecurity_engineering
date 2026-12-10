@@ -1,0 +1,20 @@
+      from     to                     expect got    why
+PASS  staff1   10.40.20.5:443         allow  allow  staff use the booking app
+PASS  staff1   10.40.20.5:445         allow  allow  staff use the file share
+FAIL  staff1   10.40.20.5:22          deny   allow  admin only via the bastion
+PASS  staff1   10.40.99.10:22         allow  allow  admins reach the bastion (MFA, P4-V1)
+FAIL  staff1   10.40.20.5:5432        deny   allow  only the app talks to the database
+PASS  staff1   10.40.20.53:53/udp     allow  allow  internal resolver
+FAIL  staff1   203.0.113.53:53/udp    deny   allow  no DNS around the resolver
+PASS  staff1   203.0.113.80:443       allow  allow  web browsing
+FAIL  guest1   10.40.20.5:445         deny   allow  guests never reach internal systems
+FAIL  guest1   10.40.10.21:445        deny   allow  guests never reach staff PCs
+PASS  guest1   203.0.113.80:443       allow  allow  guest internet
+PASS  guest1   203.0.113.53:53/udp    allow  allow  guests use public DNS
+PASS  bastion  10.40.20.5:22          allow  allow  admin path
+FAIL  bastion  10.40.20.5:5432        deny   allow  database admin through SSH on the server
+PASS  srv      203.0.113.80:443       allow  allow  update mirror
+FAIL  srv      203.0.113.80:80        deny   allow  no other egress from servers (P3-V13)
+FAIL  inet     10.40.20.5:22          deny   allow  no SSH from the internet
+
+9 of 17 flows match the policy

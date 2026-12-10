@@ -1,0 +1,12 @@
+# detector heartbeat fault test, run 2 (2026-11-04, P6-V2 lab platform; run 1 found the detector alive but not cycling after the database's crash recovery)
+## healthy
+2026-11-04 09:26:30  OK detector: heartbeat 3.3 s ago
+2026-11-04 09:26:36  OK detector: heartbeat 4.2 s ago
+## fault: detect.py stopped (kill by PID 240)
+2026-11-04 09:26:42  OK detector: heartbeat 5.0 s ago
+2026-11-04 09:26:48  OK detector: heartbeat 0.7 s ago
+2026-11-04 09:26:54  OK detector: heartbeat 1.5 s ago
+2026-11-04 09:27:00  OK detector: heartbeat 2.3 s ago
+## recovery: detect.py restarted
+2026-11-04 09:27:08  OK detector: heartbeat 2.5 s ago
+Terminated

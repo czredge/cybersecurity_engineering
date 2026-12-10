@@ -1,0 +1,2 @@
+-w /home/extit-adm/.ssh/authorized_keys -p wa -k ssh_keys
+-w /home/vetadmin/.ssh/authorized_keys -p wa -k ssh_keys

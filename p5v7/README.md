@@ -16,17 +16,17 @@ Your lab VM with PostgreSQL 16 and moto. Time: about 75 minutes, including the v
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `setup_streams.py`
 - `lifecycle.json`
-- `snapshot.py`
 - `lifecycle.py`
-- `snapshot_lifecycle.py`
+- `outputs/` (8 files)
 - `restore.py`
 - `restore_all_test.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `setup_streams.py`
+- `snapshot.py`
+- `snapshot_lifecycle.py`
+- `storage-worksheet.md`
 
 ## Steps
 
@@ -38,10 +38,6 @@ The options below are the ones used in the video.
 4. Apply retention to the data and the snapshots: `python3 lifecycle.py`, then `python3 snapshot_lifecycle.py`.
 5. Destroy one partition, restore it through a scratch database, and verify rows and hash: `python3 restore.py`.
 6. Time a full restore: `python3 restore_all_test.py`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

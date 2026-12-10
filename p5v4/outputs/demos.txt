@@ -1,0 +1,21 @@
+A. an unknown line (constructed for this test, not from the lab):
+   {'event.original': 'Connection closed by authenticating user root 203.0.113.9 port 4242 [preauth]', 'tags': ['_parse_failure', 'timestamp_from_observed']}
+
+B. naive time handling (werkzeug sample #153, '03/Nov/2026 09:56:29', no zone):
+   read as UTC:               2026-11-03T09:56:29Z
+   read as America/New_York:  2026-11-03T14:56:29.000Z
+   dnsmasq's own timestamp in the syslog body: 'Nov  3 10:31:03' -> no year, no zone; the RFC 5424 header is used instead
+
+C. one query across sources: source.ip == '127.0.0.50' (the P5-V1 attacker), first 8 by @timestamp
+   {'p5v1.nginx.access': 70, 'p5v1.werkzeug': 70, 'p5v1.portal.events': 70}
+   2026-11-03T14:56:29.000Z  p5v1.nginx.access    POST /login 401 
+   2026-11-03T14:56:29.000Z  p5v1.werkzeug        POST /login 401 
+   2026-11-03T14:56:29.684Z  p5v1.portal.events   login_failure   alice
+   2026-11-03T14:56:29.999Z  p5v1.portal.events   login_failure   alice
+   2026-11-03T14:56:30.000Z  p5v1.nginx.access    POST /login 401 
+   2026-11-03T14:56:30.000Z  p5v1.nginx.access    POST /login 401 
+   2026-11-03T14:56:30.000Z  p5v1.nginx.access    POST /login 401 
+   2026-11-03T14:56:30.000Z  p5v1.nginx.access    POST /login 401 
+
+D. auditd: 10 records -> events: 4
+   {'@timestamp': '2026-11-03T15:32:45.452Z', 'process.executable': '/usr/bin/printf', 'process.args': ['/usr/bin/printf', 'marker-19965'], 'process.command_line': '/usr/bin/printf marker-19965', 'process.pid': 1103, 'user.id': '30034'}

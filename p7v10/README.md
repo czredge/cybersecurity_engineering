@@ -16,13 +16,16 @@ Your P7-V6 tuning results and your Stage 5 store. Time: about 60 minutes, includ
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `value.py`
+- `DET-004-login-after-failures.yaml`
+- `out/` (2 files)
 - `runcost.py`
+- `tune-original.txt`
+- `tune-proxy.txt`
 - `VALUE-REVIEW.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `value-worksheet.md`
+- `value.py`
 
 ## Steps
 
@@ -34,9 +37,20 @@ The options below are the ones used in the video.
 4. Estimate analyst effort as a range, and label every number measured, carried, or assumed.
 5. Write `VALUE-REVIEW.md`: what improved, what it cost, what it depends on, and when you'll measure again.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Compare DET-004 before (v1) and after (v5) tuning on the P5-V7 store (127.0.0.1:5544).
+
+```bash
+python3 value.py     # alerts, incident caught, 120-day query time, storage, analyst effort (assumed minutes/alert)  → out/value-run.txt
+python3 runcost.py   # scheduled-run cost with/without an index; creates and DROPS a temporary index              → out/runcost.txt
+```
+
+- `VALUE-REVIEW.md`: the comparison, with every number marked measured / from P7-V6 / assumption.
+- `tune-original.txt`, `tune-proxy.txt`, `DET-004-login-after-failures.yaml`: P7-V6 evidence.
+- `value-worksheet.md`: template for your own before/after review.
+
+v5 is used for the SQL (v6 needs client.ip, which the store doesn't have). Measurements come from a lab container, so compare the ratios, not the absolute milliseconds. The data is fictional and the background is generated.
 
 ## You're done when
 

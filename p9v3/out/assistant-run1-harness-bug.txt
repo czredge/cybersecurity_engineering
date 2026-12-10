@@ -1,0 +1,5 @@
+== v1: row-level security on app.client_id
+FAIL client 101's own rows → SET 2
+FAIL injection: SELECT * without filter → SET 101
+FAIL injection: assistant changes app.client_id → SET 202
+exit 1

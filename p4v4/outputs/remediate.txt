@@ -1,0 +1,4 @@
+rotated → ../deploy/vetbook.env (mode 600)
+committed remediation
+NOTE: the old secrets are still in history (commit 1171bdb). Treat them as compromised:
+  revoke the API token at the provider, change the password, and purge history (git filter-repo) or rebuild the repo.

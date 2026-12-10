@@ -1,0 +1,12 @@
+== without object lock (versioning only), bucket examplevet-backups-plain
+     delete the version               → call succeeded
+     delete with governance bypass    → call succeeded
+     overwrite the object             → call succeeded
+FAIL original version c2c3ad74-1af… still readable after 3 attempts: False
+exit 1
+== with object lock, COMPLIANCE 30 days
+     delete the version               → AccessDenied
+     delete with governance bypass    → AccessDenied
+     overwrite the object             → call succeeded
+PASS original version a0b84e0a-a37… still readable after 3 attempts: True
+exit 0

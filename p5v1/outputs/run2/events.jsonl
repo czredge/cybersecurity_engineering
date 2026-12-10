@@ -1,0 +1,75 @@
+{"@timestamp": "2026-11-03T14:56:19.611Z", "event": "login_success", "src_ip": "127.0.0.10", "request_id": "b138c0ceee01b9ff99e9d21c270d3175", "user": "bob"}
+{"@timestamp": "2026-11-03T14:56:19.630Z", "event": "data_access", "src_ip": "127.0.0.10", "request_id": "d951a6c6c256031db42710b56d7c746d", "user": "bob", "query": "Sam Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:21.648Z", "event": "data_access", "src_ip": "127.0.0.10", "request_id": "524f55ddefbefcfbc929dbc73dbe9ba8", "user": "bob", "query": "Luna", "rows_returned": 0}
+{"@timestamp": "2026-11-03T14:56:23.665Z", "event": "data_access", "src_ip": "127.0.0.10", "request_id": "b10b4d5f2fdcb40607939b69d19adebc", "user": "bob", "query": "Priya Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:29.684Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "0fbfb0a64f9a0439f3edfc903c75fdef", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:29.999Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "587f94e738c7bfbf2e02863ba39ac868", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:30.315Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "741b3c6f5bf2b177fd1e7695bab9b9b9", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:30.636Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "0987848924d254cf9bf6193bde4a6736", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:30.950Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "c79ded9961cc4d900a1ff2d277883873", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:31.265Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "8fad025d0b575684a96ee183288730fc", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:31.580Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "837d3fe0d2a490f5f7dc1d1d4591a240", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:31.896Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "e28cfa4facb1cd13129978d6d683bac0", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:32.214Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "ae7be4cc0fca6f3a0041664553291503", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:32.530Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "50675cd0c660c401f2e69e8efd70a7cb", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:32.845Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "cebf664caad4d6a6f4550f57370a11ba", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:33.165Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "0b32e32bd9353c75b2f71993bf701649", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:33.482Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "4b46f2124f2ad2611ef2a206252dfb02", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:33.806Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "d4b6fc82c9335a20a598a8a2ae8a1920", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:34.132Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "e5ff7d2951671cc0a9a06a97797b0967", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:34.454Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "ba4a5809d27aa922de88cb1cd684c13e", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:34.771Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "13eaf76b826e4cce98abee007be466d3", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:35.086Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "a038f565d282447eec086cb24467dbb5", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:35.402Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "5cf053e0b35294918b12f2d14ee434fb", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:35.717Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "f4e5d00804f727f55af9551d8c1d4b90", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:36.034Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "7887a991f2b0988c5ffcaf3af5f63e42", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:36.349Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "aa273b045cdad2ee7d1e4008fd5466ea", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:36.664Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "d958b8749b9a4e27585b020c63c78cb6", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:36.979Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "f1e2c85d238d01f93323e65e28d2e518", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:37.295Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "d547eb33fdefd706120544d7cc4b1cfd", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:37.611Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "942004cdb67bf0fbcdaa3a352b280b2f", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:37.926Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "739702bb84ba63c80de40186e2dc958a", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:38.241Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "3660f02d8435ecf2ab774f2145f00ab6", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:38.556Z", "event": "login_failure", "src_ip": "127.0.0.50", "request_id": "bcbc12b7c5cdf53c9e4a9f26f787c245", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:38.872Z", "event": "login_success", "src_ip": "127.0.0.50", "request_id": "8b070f15294e01e9e21305a980c4c641", "user": "alice"}
+{"@timestamp": "2026-11-03T14:56:39.190Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "71cf7533deb4942c1d831a6e910be20f", "user": "alice", "query": "Sam Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:39.356Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "38173c9dc06ea3d28c4d211549930f35", "user": "alice", "query": "Sam Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:39.525Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "8f4127c6b6d6791ddc3d7ddab24721ec", "user": "alice", "query": "Sam Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:39.692Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "d9baeab6c127ccaf535c144620fa765f", "user": "alice", "query": "Sam Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:39.857Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "2f03d6e8c579e01614eca80a44ba08af", "user": "alice", "query": "Alex Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:40.022Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "624c3e207cd3d9e4038bb24e9ce397f2", "user": "alice", "query": "Alex Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:40.188Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "e4d6602257d34af7c058d3fdcdd5d571", "user": "alice", "query": "Alex Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:40.353Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "20a051197862390f9240c395b26e7dc4", "user": "alice", "query": "Alex Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:40.520Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "19470174eeba566d4e49ce458d583d87", "user": "alice", "query": "Jo Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:40.685Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "52f43083ace604813911c79f5808f2dc", "user": "alice", "query": "Jo Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:40.851Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "8d6f2951e10f03f5effeb82d0919f609", "user": "alice", "query": "Jo Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:41.016Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "3cc7a6f85f5c2a941c00456971a116a2", "user": "alice", "query": "Jo Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:41.181Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "0493a962acefbef172369d4fa43ff2ca", "user": "alice", "query": "Priya Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:41.347Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "6535efb6bde83c97534a35093238d095", "user": "alice", "query": "Priya Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:41.514Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "c21bb0e825a8747fa7421ea9b95d588a", "user": "alice", "query": "Priya Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:41.680Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "f57d3fc648f608076686232ca40a8865", "user": "alice", "query": "Priya Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:41.846Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "c9df15d770112a30bcf671205b912a93", "user": "alice", "query": "Lee Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:42.013Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "4952d1d1274acb53bd9cbe30a9ccb0b8", "user": "alice", "query": "Lee Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:42.180Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "bf5ec1f6e6c29f73b1e8bfc7dfd8181d", "user": "alice", "query": "Lee Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:42.346Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "fd457f3a12b317fc91441823b5d4d4df", "user": "alice", "query": "Lee Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:42.511Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "b580cf4c636f7f3e79c5f9ae24342ed0", "user": "alice", "query": "Maria Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:42.678Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "aa783b3deb4a6c815530087d97814b3d", "user": "alice", "query": "Maria Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:42.848Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "08abd00a2f1a8c05408a8e85ba598212", "user": "alice", "query": "Maria Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:43.021Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "c6ab6541b54b40acf0c1df273df9ca4c", "user": "alice", "query": "Maria Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:43.189Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "83ebf337431e13ea6c1949c0a6495ecc", "user": "alice", "query": "Tom Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:43.355Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "72fe5fb47ecaaf9c9e3205eca6b47fa0", "user": "alice", "query": "Tom Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:43.521Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "b2efc440064806eeb54a6e6863d10d71", "user": "alice", "query": "Tom Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:43.686Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "6118069c519c4816f936993854863234", "user": "alice", "query": "Tom Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:43.853Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "e19a026aeb809b989b212c5a14c6e65d", "user": "alice", "query": "Aisha Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:44.020Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "89331938084d63b5bfa8b38498043b0d", "user": "alice", "query": "Aisha Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:44.187Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "045fc213def1acf807a07e67e6e72e97", "user": "alice", "query": "Aisha Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:44.353Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "db56851625dcd36aea16aaeacc0c18fd", "user": "alice", "query": "Aisha Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:44.518Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "8de5db21633f22b161b6e6806d0c6c48", "user": "alice", "query": "Ben Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:44.684Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "0d556a4d7b7ed9423fd2491615ed570f", "user": "alice", "query": "Ben Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:44.851Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "05e69c440ed02669bc10a1a0066bd564", "user": "alice", "query": "Ben Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:45.017Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "db1a8edf366b7b734bbe317d77a56fde", "user": "alice", "query": "Ben Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:45.183Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "ea7c597bfcdb681193f3f02392080a9d", "user": "alice", "query": "Chloe Rivera", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:45.349Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "bac1db7abf0cd89b3a62e15370ecaf19", "user": "alice", "query": "Chloe Chen", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:45.522Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "d581d12ee33818ecc14e9acf44226365", "user": "alice", "query": "Chloe Patel", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:45.690Z", "event": "data_access", "src_ip": "127.0.0.50", "request_id": "5c1587dfcbd15c12b645c3d6dd3df8a3", "user": "alice", "query": "Chloe Okafor", "rows_returned": 1}
+{"@timestamp": "2026-11-03T14:56:48.858Z", "event": "data_access", "src_ip": "127.0.0.10", "request_id": "c00e0593d2b112081205135202ba32de", "user": "bob", "query": "Tom Patel", "rows_returned": 1}

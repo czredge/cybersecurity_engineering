@@ -1,0 +1,9 @@
+-- Q6  Scope: other accounts tried from 198.51.100.23, and alice's activity after the burst (any source).
+
+                        check_                         | result 
+-------------------------------------------------------+--------
+ accounts tried from 198.51.100.23                     | alice
+ alice events after 09:56:46                           | 10
+ searches with a user-agent other than python-requests | 0
+(3 rows)
+

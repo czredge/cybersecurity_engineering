@@ -1,0 +1,60 @@
+
+### Q1  R2 brute force (threshold)  (rule severity medium) · 29 failed logins in 60 s from one source
+  validate: raw events from 198.51.100.23: 29 failures, 1 success, 40 data_access (logs_auth)
+  context:  asset vetapp01 criticality high (context/assets.csv)
+  context:  intel: clinicsec-isac;community-blocklist;vendorx · confidence 90 · last seen 2026-11-03 (context/intel-assessment.csv)
+  context:  account alice: normal logins from clinic workstations only, 120 days (HUNT-001 B1)
+  context:  test register: no test or change at that time
+  DISPOSITION: true positive: real failures then a success and reads from an external address that three feeds report; no test or change explains it
+  severity high · confidence 0.95 · priority 8.5 · next: escalate: one case for Q1+Q2 (INC-0042); contain the account (P8-V4)
+
+### Q2  R5 correlated takeover  (rule severity critical) · failures → success → 40 reads; source on 3 intel feeds
+  validate: raw events from 198.51.100.23: 29 failures, 1 success, 40 data_access (logs_auth)
+  context:  asset vetapp01 criticality high (context/assets.csv)
+  context:  intel: clinicsec-isac;community-blocklist;vendorx · confidence 90 · last seen 2026-11-03 (context/intel-assessment.csv)
+  context:  account alice: normal logins from clinic workstations only, 120 days (HUNT-001 B1)
+  context:  test register: no test or change at that time
+  DISPOSITION: true positive: real failures then a success and reads from an external address that three feeds report; no test or change explains it
+  severity critical · confidence 0.95 · priority 11.4 · next: escalate: one case for Q1+Q2 (INC-0042); contain the account (P8-V4)
+
+### Q3  R4 indicator match  (rule severity medium) · 4 DNS queries to an alert-grade exfiltration domain
+  validate: raw DNS queries: 4 (m19863.exfil.example, m19965.exfil.example, m20041.exfil.example, m20084.exfil.example) (logs_dns)
+  context:  asset router01 criticality high (context/assets.csv)
+  context:  intel: vendorx only · confidence 70 · last seen 2026-10-15
+  context:  test register: ['STAGE5-VERIFY']
+  context:  markers: 4 of 4 DNS names have a /marker-N web request with the same N (the test's signature)
+  context:  DNS client is the resolver (127.0.0.1): the workstation can't be identified (HUNT-001 gap)
+  DISPOSITION: benign true positive: the indicator really matched, but the activity is the registered Stage 5 collection check, confirmed by its markers, not just by the time window
+  severity low · confidence 0.9 · priority 2.7 · next: close; link HUNT-001; follow-up: tests must use a domain no feed lists
+
+### Q4  DET-001 cron change  (rule severity high) · root (sed) changed vet-backup outside CHG-0107's window
+  validate: raw audit: /usr/bin/sed pid 992 ppid 843 wrote /etc/cron.d/vet-backup (evidence/audit-cron.txt)
+  context:  asset vetsrv01 criticality high (context/assets.csv) · alert host 'vm' = lab stand-in
+  context:  parent 843 also ran 21 auditctl commands in the same log: the simulation script, not a login shell
+  context:  change record CHG-0107: window 10:00-12:00: alert at 13:53 is OUTSIDE it
+  context:  test register: ['SIM-2026-011'] · simulation case log at 13:53:48: POS P9 CHG-0107 change outside its window
+  DISPOSITION: benign true positive: a real change outside the change window, made by the authorised simulation (case P9, parent = simulate.sh)
+  severity low · confidence 0.9 · priority 2.7 · next: close with references; no host action
+
+### Q5  DET-001 cron change  (rule severity high) · root (touch) opened vet-backup for writing
+  validate: raw audit: /usr/bin/touch pid 1020 ppid 843 wrote /etc/cron.d/vet-backup (evidence/audit-cron.txt)
+  context:  asset vetsrv01 criticality high (context/assets.csv) · alert host 'vm' = lab stand-in
+  context:  parent 843 also ran 21 auditctl commands in the same log: the simulation script, not a login shell
+  context:  change record CHG-0107: window 10:00-12:00: alert at 13:53 is OUTSIDE it
+  context:  test register: ['SIM-2026-011'] · simulation case log at 13:53:52: NEG N2 touch (timestamp only)
+  DISPOSITION: false positive (known, accepted): touch opens for write without changing content; accepted in DET-001 v4 (N2)
+  severity low · confidence 0.9 · priority 2.7 · next: close with references; no host action
+
+### Q6  R0 telemetry gap  (rule severity high) · DET-001 blind 13:53:59 → 13:54:02 (auditd stopped)
+  validate: audit log:  (ausearch)
+  validate: R0 output: blind 13:53:59 → 13:54:02 (evidence/health-run3.txt)
+  context:  asset vetsrv01 criticality high (context/assets.csv) · alert host 'vm' = lab stand-in
+  context:  test register: ['SIM-2026-011'] · simulation case log: POS M2 P2 again, auditd stopped
+  context:  during the gap DET-001 saw nothing: any real cron change in those 3 s is unknown
+  DISPOSITION: benign true positive: auditd really stopped; the simulation stopped it (case M2) and it restarted 3 s later
+  severity low · confidence 0.8 · priority 2.4 · next: close; confirm no cron change in the 3 s gap from the file system (mtimes) [not done here]
+
+## Queue order
+as raised, by rule severity: Q2(critical) Q4(high) Q5(high) Q6(high) Q1(medium) Q3(medium)
+after triage, by priority:   Q2(11.4) Q1(8.5) Q3(2.7) Q4(2.7) Q5(2.7) Q6(2.4)
+open after triage: Q1, Q2 · closed with references: Q3, Q4, Q5, Q6

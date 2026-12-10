@@ -1,0 +1,11 @@
+baseline window: 122 s of normal activity
+
+source                            lines    bytes     per day [estimated]
+sshd log (auth)                      37     2943             2.1 MB/day
+auditd: backup_tool (process)         5     1502             1.1 MB/day
+auditd: share_read (file)            24     7998             5.7 MB/day
+auditd: all records                 599    81687            57.9 MB/day
+dnsmasq queries (DNS)                55     5291             3.7 MB/day
+dnsmasq log total                    58     5580             4.0 MB/day
+firewall log (network)                0        0             0.0 MB/day
+cloud API recording (cloud)           5     4833             3.4 MB/day

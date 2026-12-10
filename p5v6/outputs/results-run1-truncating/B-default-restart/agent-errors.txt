@@ -1,0 +1,2 @@
+     31 Exporting failed. Will retry the request after interval.	
+     10 Exporting failed. Dropping data.	

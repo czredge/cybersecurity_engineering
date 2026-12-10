@@ -16,14 +16,18 @@ Your lab VM with Python, Git, `gitleaks`, `pip-audit`, and `git-filter-repo`. Ti
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `appsec-worksheet.md`
 - `attack_demo.sh`
+- `booking-mini-fixed.bundle`
+- `booking-mini-flawed.bundle`
+- `forge_session.py`
 - `gitleaks-examplevet.toml`
+- `outputs/` (14 files)
+- `pre-commit`
 - `rotate_secrets.sh`
 - `verify_fix.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -47,10 +51,6 @@ gitleaks detect --source booking-mini --config gitleaks-examplevet.toml
 3. Fix it, in this order: rotate (`bash rotate_secrets.sh`), move the secrets out of the repository, remove the debug endpoint, clean the history with `git filter-repo`, and install the kit's `pre-commit` hook.
 4. Verify: `bash verify_fix.sh`, until all eight checks pass.
 5. List every copy of the secret you found, such as clones, `__pycache__` files, and backups, and the ones you can't reach.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

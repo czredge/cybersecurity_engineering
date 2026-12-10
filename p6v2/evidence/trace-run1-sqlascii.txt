@@ -1,0 +1,7 @@
+written    19:22:03.633  trace port-56956  vetadmin from 127.0.0.77
+written    14:22:03.633  +      0 ms   total   0.00 s
+collected  14:22:03.816  +    183 ms   total   0.18 s
+processed  14:22:04.119  +    304 ms   total   0.49 s
+stored     14:22:04.126  +      7 ms   total   0.49 s
+alert      14:22:06.939  +   2812 ms   total   3.31 s
+case       —

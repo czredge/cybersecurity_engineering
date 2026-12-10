@@ -1,0 +1,27 @@
+----
+type=PROCTITLE msg=audit(11/04/26 20:09:47.220:6) : proctitle=auditctl -w /etc/crontab -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 20:09:47.220:6) : item=0 name=/etc/ inode=42 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 20:09:47.220:6) : cwd=/home/claude/p8v5/lab 
+type=SOCKADDR msg=audit(11/04/26 20:09:47.220:6) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 20:09:47.220:6) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7ffe04bbc7e0 a2=0x438 a3=0x0 items=1 ppid=178 pid=241 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 20:09:47.220:6) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 20:09:47.220:7) : proctitle=auditctl -w /etc/cron.d -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 20:09:47.220:7) : item=0 name=/etc/cron.d inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 20:09:47.220:7) : cwd=/home/claude/p8v5/lab 
+type=SOCKADDR msg=audit(11/04/26 20:09:47.220:7) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 20:09:47.220:7) : arch=x86_64 syscall=sendto success=yes exit=1076 a0=0x4 a1=0x7fff62af60e0 a2=0x434 a3=0x0 items=1 ppid=178 pid=243 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 20:09:47.220:7) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 20:09:47.224:8) : proctitle=auditctl -w /var/spool/cron -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 20:09:47.224:8) : item=0 name=/var/spool/cron inode=804950 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 20:09:47.224:8) : cwd=/home/claude/p8v5/lab 
+type=SOCKADDR msg=audit(11/04/26 20:09:47.224:8) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 20:09:47.224:8) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7fffc16d7c10 a2=0x438 a3=0x0 items=1 ppid=178 pid=245 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 20:09:47.224:8) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 20:09:47.252:12) : proctitle=crontab -r -u vetadmin 
+type=PATH msg=audit(11/04/26 20:09:47.252:12) : item=1 name=crontabs/vetadmin inode=805067 dev=fe:00 mode=file,600 ouid=vetadmin ogid=crontab rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 20:09:47.252:12) : item=0 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 20:09:47.252:12) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 20:09:47.252:12) : arch=x86_64 syscall=unlink success=yes exit=0 a0=0x7fff4008c020 a1=0x7f4bc1bc9ba0 a2=0xffffffffffffff88 a3=0xffffffff items=2 ppid=178 pid=268 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 

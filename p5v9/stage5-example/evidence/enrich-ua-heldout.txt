@@ -1,0 +1,9 @@
+held-out user agents (labelled before running v2 on them)
+  correct  Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.  expected crawler    got crawler
+  correct  Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/2010  expected browser    got browser
+  correct  Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS   expected browser    got browser
+  unknown  facebookexternalhit/1.1 (+http://www.facebook.com/ex  expected crawler    got unknown
+  unknown  Python-urllib/3.12                                    expected script     got unknown
+  unknown  PostmanRuntime/7.39.0                                 expected api-client got unknown
+  unknown  Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; T  expected browser    got unknown
+  3 correct · 4 unknown · 0 WRONG

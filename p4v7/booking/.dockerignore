@@ -1,0 +1,5 @@
+.git
+*.env
+secrets*
+!secrets.env.example
+__pycache__

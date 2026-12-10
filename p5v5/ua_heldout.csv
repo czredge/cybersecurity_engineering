@@ -1,0 +1,8 @@
+user_agent,expected
+Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html),crawler
+Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0,browser
+"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",browser
+facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php),crawler
+Python-urllib/3.12,script
+PostmanRuntime/7.39.0,api-client
+Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0),browser

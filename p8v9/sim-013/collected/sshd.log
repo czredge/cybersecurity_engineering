@@ -1,0 +1,20 @@
+Server listening on 127.0.0.1 port 2222.
+Connection from 127.0.0.66 port 38699 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:x3FO8PbFvQ+pzfb3G9oY6hzyImaqNqYj3FxMoyJ4phA found at /home/extit-adm/.ssh/authorized_keys:2
+Postponed publickey for extit-adm from 127.0.0.66 port 38699 ssh2 [preauth]
+Accepted key ED25519 SHA256:x3FO8PbFvQ+pzfb3G9oY6hzyImaqNqYj3FxMoyJ4phA found at /home/extit-adm/.ssh/authorized_keys:2
+Accepted publickey for extit-adm from 127.0.0.66 port 38699 ssh2: ED25519 SHA256:x3FO8PbFvQ+pzfb3G9oY6hzyImaqNqYj3FxMoyJ4phA
+User child is on pid 564
+Starting session: command for extit-adm from 127.0.0.66 port 38699 id 0
+Close session: user extit-adm from 127.0.0.66 port 38699 id 0
+Received disconnect from 127.0.0.66 port 38699:11: disconnected by user
+Disconnected from user extit-adm 127.0.0.66 port 38699
+Connection from 127.0.0.66 port 39445 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:x3FO8PbFvQ+pzfb3G9oY6hzyImaqNqYj3FxMoyJ4phA found at /home/extit-adm/.ssh/authorized_keys:2
+Postponed publickey for extit-adm from 127.0.0.66 port 39445 ssh2 [preauth]
+Accepted key ED25519 SHA256:x3FO8PbFvQ+pzfb3G9oY6hzyImaqNqYj3FxMoyJ4phA found at /home/extit-adm/.ssh/authorized_keys:2
+Accepted publickey for extit-adm from 127.0.0.66 port 39445 ssh2: ED25519 SHA256:x3FO8PbFvQ+pzfb3G9oY6hzyImaqNqYj3FxMoyJ4phA
+User child is on pid 584
+Starting session: command for extit-adm from 127.0.0.66 port 39445 id 0
+Received disconnect from 127.0.0.66 port 39445:11: disconnected by user
+Disconnected from user extit-adm 127.0.0.66 port 39445

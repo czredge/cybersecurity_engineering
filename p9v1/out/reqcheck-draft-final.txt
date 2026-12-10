@@ -1,0 +1,32 @@
+FAIL  Q1  every requirement has an ID, a 'shall' statement, a priority and a business owner
+          REQ-01: no 'shall'
+          REQ-02: owner 'IT supplier' is not a business owner
+          REQ-04: no 'shall'
+          REQ-05: no 'shall', owner 'None' is not a business owner
+          REQ-06: no 'shall'
+FAIL  Q2  testable: no vague words, and an acceptance test with a measurable pass condition
+          REQ-01: vague ['never']; no measurable acceptance
+          REQ-03: vague ['secure']; no measurable acceptance
+          REQ-04: vague ['high availability']; no measurable acceptance
+          REQ-05: vague ['comply with', 'safe']; no measurable acceptance
+FAIL  Q3  design-neutral: says what's needed, not which product (that's P9-V3)
+          REQ-04: names ['Kubernetes']
+FAIL  T1  traceable: every requirement cites known assets, risks and interview notes or documents
+          REQ-03: risks
+FAIL  T2  every critical asset has a business owner and at least one requirement
+          A2 (controlled drug register): no requirement
+          A5 (invoices): no requirement
+          A6 (backups): no requirement
+FAIL  B1  recovery targets within the BIA's maximum RTO and RPO
+          REQ-02: RTO 4 h > BIA max 2 h for P2 (clinical consultations and treatment records; driver ['patient_safety'])
+          REQ-02: RPO 24 h > BIA max 0.25 h for P2
+FAIL  B2  every process with a finite MTD has an RTO requirement
+          P1 (booking and appointments): MTD 24 h, no requirement
+FAIL  R1  every risk is treated by a requirement, or accepted by someone with the authority for its rating
+          K8 (Medium, 8): marked treat, but no requirement treats it
+          K10 (High, 12): marked treat, but no requirement treats it
+          K11 (Very high, 15): accepted by 'IT supplier', who can't accept Very high (allowed: nobody: treat it)
+PASS  C1  no two requirements set different values for the same target
+PASS  A1  each acceptance test checks the requirement's own target value (v2)
+
+2/10 checks passed

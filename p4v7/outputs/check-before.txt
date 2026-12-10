@@ -1,0 +1,14 @@
+FAIL  I1 no secrets in image files             /app/secrets.env 
+FAIL  I2 no secrets in image config (ENV)      BOOKING_PAYMENT_API_KEY 
+FAIL  I3 no .git directory in the image        /app/.git present
+FAIL  I4 OS: no pending security updates       55 package(s) with security updates
+PASS  I5 Python dependencies audited           No known vulnerabilities found
+FAIL  I6 signature verifies (cosign)           no signatures found
+FAIL  R1 runs as non-root                      uid 0
+FAIL  R2 not privileged                        Privileged=true
+FAIL  R3 no Docker socket mounted              mounts: /var/run/docker.sock 
+FAIL  R4 caps dropped, no-new-privs, read-only CapDrop=[] SecurityOpt=[label=disable] ReadonlyRootfs=false
+FAIL  R5 published on loopback only            0.0.0.0:5002 
+FAIL  R6 no secrets in docker inspect          BOOKING_SECRET_KEY BOOKING_DATABASE_URL BOOKING_PAYMENT_API_KEY 
+
+1 passed, 11 failed

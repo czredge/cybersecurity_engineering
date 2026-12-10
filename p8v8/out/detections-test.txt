@@ -1,0 +1,6 @@
+PASS DET-007 incident: 1 alert(s)
+PASS DET-007 benign (trail restarts, key rotation): 0 alert(s)
+PASS DET-008 incident: 2 alert(s)
+PASS DET-008 benign (admin from .10): 0 alert(s)
+PASS DET-009 incident: 1 alert(s)
+PASS DET-009 benign (booking lookups): 0 alert(s)

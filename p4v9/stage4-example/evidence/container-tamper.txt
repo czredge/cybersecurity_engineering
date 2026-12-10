@@ -1,0 +1,6 @@
+$ ./deploy.sh 127.0.0.1:5000/examplevet/booking:1.0
+refusing: deploy by digest, not by tag
+exit=2
+$ ./deploy.sh 127.0.0.1:5000/examplevet/booking@sha256:85896ea2d068386d3e9…
+refusing: no valid signature for 127.0.0.1:5000/examplevet/booking@sha256:85896ea2d068386d3e9…
+exit=3

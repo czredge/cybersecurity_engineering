@@ -16,14 +16,19 @@ A disposable lab VM with the OpenTelemetry Collector. Time: about 75 minutes, in
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `run.sh`
-- `gen.py`
+- `agent-backpressure-v2.yaml`
+- `agent-backpressure.yaml`
+- `agent-default.yaml`
+- `agent-persistent.yaml`
+- `agent-shortretry.yaml`
 - `check.py`
+- `gateway.yaml`
+- `gen.py`
 - `ingestion-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `outputs/` (69 files)
+- `run.sh`
 
 ## Steps
 
@@ -34,10 +39,6 @@ The options below are the ones used in the video.
 3. Restart the agent during the outage, and record what's lost.
 4. Fix whatever loses data, such as a persistent queue, exporter retries, and backpressure instead of dropping, and run it again.
 5. In `ingestion-worksheet.md`, write down every limit in your pipeline: how much loss you accept, and when.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

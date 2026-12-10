@@ -1,0 +1,26 @@
+PASS  all deliverables present
+PASS  risk register: likelihood and impact 1–5, before and after treatment
+PASS  risk register: every risk has an owner and a treatment
+PASS  risk register: residual risk not higher than inherent
+PASS  threat model: trust boundary, threats, decisions, review
+PASS  ATT&CK mapping: evidence is observed / assumed / unknown
+PASS  ATT&CK mapping: every step links to a risk in the register
+FAIL  ATT&CK mapping: IDs and tactics valid in Enterprise ATT&CK v20.0
+      step 1: T1193 revoked → T1566.001
+PASS  controls: at least one preventive control per high risk (score ≥ 15)
+FAIL  controls: every technique they cite is in the mapping
+      controls citing unmapped techniques: ['C1']
+PASS  controls: each has an owner, a status and a way to verify it
+FAIL  telemetry: every mapped technique has a requirement (or an explicit decision not to monitor)
+      no telemetry row for: T1193, T1490
+PASS  telemetry: evidence type, source, fields, retention and availability stated
+PASS  detection value: at least two prioritized opportunities (## D1, ## D2)
+PASS  detection value: all six questions answered for each opportunity
+FAIL  detection value: numbers labeled measured / assumed / estimated
+      use the three labels
+FAIL  detection value: no savings assigned per alert
+      don't assign financial savings to each alert
+FAIL  hygiene: only reserved example domains and private/documentation IPs
+      check: ['examplevet.com'] ['8.8.8.8']
+
+12/18 checks passed. Structure checked; quality is for the reviewer.

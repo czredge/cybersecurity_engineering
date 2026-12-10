@@ -1,0 +1,2 @@
+urllib3 2.0.5  ·  reminders.py exit 0  ·  printed: 200
+other origin received: {'Cookie': 'partner_se…', 'X-Partner-Key': 'smskey_lab…'}  -> FAIL

@@ -1,0 +1,86 @@
+
+## S0  What data covers the hunt window?
+   auth  2026-07-06 → 2026-11-03   18089 events
+   web   2026-09-14 → 2026-11-03   49667 events
+   dns   2026-08-04 → 2026-11-03   72815 events
+   → auth 120 days, DNS 92, web 51: the look-back differs per source
+
+## B1  Baseline: addresses per account (logins and SSH, before 2026-11-03)
+   alice     20 addresses (10.40.10.20 … 10.40.10.39)  2962 logins
+   bob       20 addresses (10.40.10.20 … 10.40.10.39)  3018 logins
+   carol     20 addresses (10.40.10.20 … 10.40.10.39)  2960 logins
+   vetadmin  20 addresses (10.40.10.20 … 10.40.10.39)  3048 logins
+   → every account uses the same 20 clinic workstations: a new address for an account is unusual here
+
+## H1  Logins from an address new for that account (30-day look-back)
+   2026-11-03 09:56:38  alice     198.51.100.23   login_success
+   → only alice from 198.51.100.23 (INC-0042) in 89 days: no second foothold address
+
+## P1  Pivot on 198.51.100.23: all sources
+   auth  data_access    alice    40  09:56:39 → 09:56:46
+   auth  login_failure  alice    29  09:56:30 → 09:56:39
+   auth  login_success  alice     1  09:56:39 → 09:56:39
+   dns   -              -         0   → 
+   web   /login         -        60  09:56:29 → 09:56:38
+   web   /search        -        80  09:56:39 → 09:56:45
+   → one account (alice), web only, 16 s; no SSH, no other account
+
+## P2  Pivot on alice, 2026-11-03: all addresses and actions
+   login_failure  10.40.10.38        1  01:18:06 → 01:18:06
+   login_failure  10.40.10.27        2  02:21:19 → 13:08:05
+   login_success  10.40.10.32        2  03:18:41 → 12:44:13
+   login_success  10.40.10.33        2  03:40:56 → 17:26:24
+   login_success  10.40.10.24        1  03:42:50 → 03:42:50
+   login_failure  10.40.10.30        2  05:54:03 → 12:02:23
+   login_failure  10.40.10.25        1  06:01:38 → 06:01:38
+   login_success  10.40.10.21        2  06:27:51 → 08:53:48
+   login_failure  10.40.10.29        1  06:29:30 → 06:29:30
+   login_failure  10.40.10.32        1  06:55:31 → 06:55:31
+   ssh_login      10.40.10.34        1  07:30:11 → 07:30:11
+   login_success  10.40.10.23        2  07:32:39 → 15:37:22
+   login_failure  10.40.10.20        1  07:56:06 → 07:56:06
+   login_success  10.40.10.22        1  09:20:54 → 09:20:54
+   login_success  10.40.10.29        1  09:24:28 → 09:24:28
+   login_failure  198.51.100.23     29  09:56:30 → 09:56:39
+   login_success  198.51.100.23      1  09:56:39 → 09:56:39
+   data_access    198.51.100.23     40  09:56:39 → 09:56:46
+   ssh_login      10.40.10.20        1  14:00:13 → 14:00:13
+   ssh_login      10.40.10.30        1  14:30:25 → 14:30:25
+   ssh_login      10.40.10.24        1  16:02:29 → 16:02:29
+   ssh_login      10.40.10.22        1  16:04:35 → 16:04:35
+   login_success  10.40.10.20        1  17:07:38 → 17:07:38
+   → her normal workstation logins continue; nothing after 09:56:45 from the attacker's address
+
+## P3  Pivot on time: real (non-generated) events 09:50-11:00 on the servers
+   09:56:13  web  vetapp01  /metrics                    -        127.0.0.1    ×13
+   09:56:19  web  vetapp01  /login                      -        10.40.10.21  ×2
+   09:56:19  web  vetapp01  /search                     -        10.40.10.21  ×8
+   09:56:20  auth vetapp01  login_success               bob      10.40.10.21  ×1
+   09:56:20  auth vetapp01  data_access                 bob      10.40.10.21  ×4
+   10:30:16  auth vetsrv01  sshd_listening              -        -            ×2
+   10:30:35  dns  router01  booking.examplevet.example  -        127.0.0.1    ×1
+   10:31:03  web  vetsrv01  /marker-19863               -        127.0.0.1    ×1
+   10:31:04  auth vetsrv01  -                           vetadmin 10.40.10.35  ×4
+   10:31:04  auth vetsrv01  ssh_login                   vetadmin 10.40.10.35  ×4
+   10:31:04  auth vetsrv01  -                           -        10.40.10.35  ×4
+   10:31:04  dns  router01  m19863.exfil.example        -        127.0.0.1    ×1
+   10:32:45  dns  router01  m19965.exfil.example        -        127.0.0.1    ×1
+   10:32:45  web  vetsrv01  /marker-19965               -        127.0.0.1    ×1
+   10:34:01  web  vetsrv01  /marker-20041               -        127.0.0.1    ×1
+   10:34:02  dns  router01  m20041.exfil.example        -        127.0.0.1    ×1
+   10:34:44  web  vetsrv01  /marker-20084               -        127.0.0.1    ×1
+   10:34:44  dns  router01  m20084.exfil.example        -        127.0.0.1    ×1
+   → an admin SSH login, a request and a DNS query to exfil.example (an alert-grade indicator) four times, 10:31-10:34
+
+## P4  Pivot on the 10:31-10:34 cluster: same second, same number?
+   10:31:03  /marker-19863  m19863.exfil.example   ssh vetadmin from 127.0.0.77
+   10:32:45  /marker-19965  m19965.exfil.example   ssh vetadmin from 127.0.0.77
+   10:34:01  /marker-20041  m20041.exfil.example   ssh vetadmin from 127.0.0.77
+   10:34:44  /marker-20084  m20084.exfil.example   ssh vetadmin from 127.0.0.77
+   → each burst = SSH + /marker-N + mN.exfil.example in the same second, curl, from 127.0.0.77: machine-made, matches P5-V3 verify.py
+
+## P5  bob logged in at 09:56:19, in the attack minute: what did he do?
+   login_success  10.40.10.21        1  09:56:20 → 09:56:20
+   data_access    10.40.10.21        4  09:56:20 → 09:56:49
+   → his usual workstation, no failures, 4 reads; no data_access baseline exists to compare with
+   data_access events in the store: 44, all on 2026-11-03 → no baseline for 'normal' reading volume

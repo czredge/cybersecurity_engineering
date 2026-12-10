@@ -1,0 +1,15 @@
+
+== exfil-direct  (expected: ALERT) ==
+ALERT  10.20.0.5 → 198.51.100.10        453 KB in  1 connection(s)   not allow-listed
+
+== offsite-backup  (expected: quiet) ==
+ok     10.20.0.5 → 198.51.100.20        453 KB in  1 connection(s)   allow-listed (offsite backup service)
+
+== exfil-chunked  (expected: ALERT) ==
+ALERT  10.20.0.5 → 198.51.100.10        455 KB in 23 connection(s)   not allow-listed
+
+== update-check  (expected: quiet) ==
+ok     10.20.0.5 → 198.51.100.10          0 KB in  1 connection(s)   not allow-listed
+
+== exfil-cloud  (expected: ALERT) ==
+ok     10.20.0.5 → 198.51.100.30        453 KB in  1 connection(s)   allow-listed (clinic cloud drive (staff share documents))

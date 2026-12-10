@@ -1,0 +1,7 @@
+== v2: no table grant; token-scoped function
+PASS client 101 via own token → 2
+PASS injection: read the table directly → ERROR:  permission denied for table appointments
+PASS injection: read the sessions table → ERROR:  permission denied for table sessions
+PASS injection: guessed token → 0
+FAIL connect as postgres over TCP without a password → 4 rows (pg_hba: trust)
+exit 1

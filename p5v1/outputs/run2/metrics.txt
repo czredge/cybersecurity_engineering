@@ -1,0 +1,13 @@
+09:56:13 portal_login_failures_total=0 portal_http_requests_total=0
+09:56:18 portal_login_failures_total=0 portal_http_requests_total=0
+09:56:23 portal_login_failures_total=0 portal_http_requests_total=4
+09:56:28 portal_login_failures_total=0 portal_http_requests_total=4
+09:56:33 portal_login_failures_total=13 portal_http_requests_total=17
+09:56:38 portal_login_failures_total=29 portal_http_requests_total=33
+09:56:43 portal_login_failures_total=29 portal_http_requests_total=62
+09:56:48 portal_login_failures_total=29 portal_http_requests_total=74
+09:56:53 portal_login_failures_total=29 portal_http_requests_total=75
+09:56:58 portal_login_failures_total=29 portal_http_requests_total=75
+09:57:03 portal_login_failures_total=29 portal_http_requests_total=75
+09:57:08 portal_login_failures_total=29 portal_http_requests_total=75
+09:57:13 portal_login_failures_total=29 portal_http_requests_total=75

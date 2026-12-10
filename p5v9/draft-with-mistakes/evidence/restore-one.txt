@@ -1,0 +1,16 @@
+dropped logs_auth_2026_11_03 (simulated evidence destruction)
+rows for 2026-11-03 now: 0
+manifest: {'rows': 239, 'content_md5': 'ef13154405a21465fce0307cbf5a0bc1', 'taken': '2026-11-03T17:14:55Z'}
+dump sha256 matches manifest: True
+NOTICE:  database "restoretest" does not exist, skipping
+pg_restore into scratch db: exit 1 (0.05 s)
+    pg_restore: error: could not execute query: ERROR:  relation "public.logs_auth" does not exist
+    Command was: ALTER TABLE ONLY public.logs_auth ATTACH PARTITION public.logs_auth_2026_11_03 FOR VALUES FROM ('2026-11-03 00:00:00+00') TO ('2026-11-04 00:00:00+00');
+    
+    
+    pg_restore: warning: errors ignored on restore: 1
+standalone table rows: 239
+1. scratch: pg_restore exit 0 · rows 239 (manifest 239) · content hash matches → VERIFIED
+2. production: pg_restore exit 0 · parent table sees 239 rows for logs_auth_2026_11_03 · hash matches
+restore time (download + scratch + verify + production): 0.63 s
+alice login from 198.51.100.23 back: 1

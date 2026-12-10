@@ -16,13 +16,14 @@ Your P5-V7 store. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `run_all.py`
-- `perf.sh`
 - `investigation-answer.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `out/` (12 files)
+- `perf.sh`
+- `queries/` (11 files)
+- `run_all.py`
+- `search-worksheet.md`
 
 ## Steps
 
@@ -35,9 +36,20 @@ The options below are the ones used in the video.
 5. Measure the effect of a time range with `bash perf.sh`.
 6. Write the answer in `investigation-answer.md`, including what the data can't tell you. Here, which client records were returned isn't logged: that's a collection gap for the Stage 5 plan.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Data: the P5-V7 PostgreSQL store (`logs_auth`, `logs_web`, `logs_dns`; 120 days, mostly generated background `synthetic = true`; the incident-day events are real lab output from P5-V1/P5-V5). Start it on port 5544 as in P5-V7. Fictional ExampleVet data; 198.51.100.23 is a documentation address.
+
+| File | What |
+|---|---|
+| `queries/q1-sources.sql` … `q6-scope.sql` | the investigation, final versions |
+| `queries/q4-pivot-v1.sql`, `q5-timeline-v1.sql`, `q5-timeline-v2.sql`, `q6-scope-v1.sql` | earlier versions with the mistakes, kept |
+| `queries/elastic-equivalents.md` | ES|QL / KQL / EQL translations (NOT RUN: Elastic not reachable) |
+| `run_all.py` | re-runs the final queries through the database API → `out/api-run.txt` |
+| `perf.sh` | time range vs partitions scanned → `out/perf.txt` |
+| `investigation-answer.md` | the answer, claims table, confidence and gaps |
+| `search-worksheet.md` | the method, for your own question |
+| `out/` | every real output |
 
 ## You're done when
 

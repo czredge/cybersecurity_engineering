@@ -16,19 +16,17 @@ Your Stage 4 project, and the labs from P5-V1 to P5-V8. Time: about 15 to 20 hou
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `stage5-project-brief.md`
-- `collection-plan.csv`
-- `schema-mapping.csv`
-- `quality.csv`
-- `recovery.md`
-- `storage.md`
-- `cost.md`
-- `ai-use.md`
+- `attack_map.py`
+- `check-draft-run1.txt`
+- `check-draft.txt`
+- `check-run1.txt`
+- `check-run2.txt`
 - `check_package.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `draft-with-mistakes/` (48 files)
+- `stage5-example/` (48 files)
+- `stage5-project-brief.md`
 
 ## Steps
 
@@ -50,6 +48,26 @@ The lab uses these files. Some come with this folder; others you create as you w
 4. Hand in the folder, the checker output, and the decision log.
 
 **Rubric:** the same six questions as every stage, each scored 0, 1, or 2.
+
+## About this kit
+
+- `../stage5-project-brief.md`: brief and hand-in checklist.
+- `stage5-example/`: the ExampleVet worked example, assembled from the real outputs of P5-V1 to P5-V8 (plus `normalize_v3.py` and 22 golden samples built for this package). Passes all checks.
+- `draft-with-mistakes/`: the same package with nine typical mistakes. Fix it until the checker passes, and explain each fix.
+- `check_package.py` (+ `attack_map.py`): checks structure, cross-references and evidence, not quality.
+- `check-run1.txt`, `check-run2.txt`, `check-draft-run1.txt`, `check-draft.txt`: reference runs.
+
+Data (not bundled):
+
+```bash
+mkdir -p data
+curl -L -o data/enterprise-attack.json https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+curl -L -o data/ecs_flat.yml https://raw.githubusercontent.com/elastic/ecs/v9.5.0/generated/ecs/ecs_flat.yml
+pip install pyyaml
+python3 check_package.py stage5-example --today 2026-11-03
+```
+
+Without the data files, the ATT&CK and ECS checks are skipped with a WARN.
 
 ## You're done when
 

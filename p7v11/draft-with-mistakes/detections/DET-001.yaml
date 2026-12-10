@@ -1,0 +1,46 @@
+id: DET-001
+name: New or changed cron job on a server
+type: behaviour
+version: 4
+status: validated (lab); DEGRADED until CR-3 closes
+purpose: Find persistence through cron before the job runs on its next schedule.
+scenario: After initial access to vetsrv01, an attacker adds or changes a cron job, with any tool, to keep access or run code as root.
+protected_assets: [vetsrv01]
+attack:
+  - {id: T1562.001, rationale: "attacker may disable auditd first"}
+  - {id: T1053.003, rationale: "P7-V1: every procedure changed a cron location (4 of 4); the crontab tool appeared in only 1 of 4"}
+telemetry:
+  sources: [auditd.file (watches on the 7 cron locations, key cron_file)]
+  fields: ["@timestamp", file.path, file.path.previous, event.action, user.id, process.executable, process.pid]
+  freshness: stored within 60 s; rule runs at least every 5 min
+  health_check: R0 (health.py) alerts when cron_file watches are removed or auditd stops; coverage.py checks 7/7 watches daily
+logic: >
+  Group cron-location write events by process (one change per process). Alert unless the writer is dpkg, or every final file
+  (rename destination, else written file) matches an approved change record in its time window.
+assumptions: [auditd and its rules start at boot (they didn't in the lab: see coverage), only root can stop auditd]
+tests:
+  positive:
+    - {id: P1, case: crontab tool as alice, result: pass, evidence: evidence/evaluate-run3.txt}
+    - {id: P5, case: mv from /tmp into /etc/cron.d, result: pass, evidence: evidence/evaluate-run3.txt}
+    - {id: P7, case: hard link into /etc/cron.d, result: pass, evidence: evidence/evaluate-run3.txt}
+    - {id: P9, case: approved change made outside its window, result: pass, evidence: evidence/evaluate-run3.txt}
+    - {id: M2, case: P2 with auditd stopped, result: unknown (R0 gap alert raised), evidence: evidence/evaluate-run3.txt}
+  negative:
+    - {id: N1, case: read cron files + crontab -l, result: pass, evidence: evidence/evaluate-run3.txt}
+    - {id: N2, case: touch on a cron file, result: fail (accepted false positive), evidence: evidence/evaluate-run3.txt}
+    - {id: N3, case: write outside cron paths, result: pass, evidence: evidence/evaluate-run3.txt}
+false_positives: [touch of a cron file (accepted: audit can't tell open-for-write from a content change), config management outside a change window]
+exclusions: [writer /usr/bin/dpkg, approved change records (path + window)]
+blind_spots: [systemd timers (T1053.006), cron inside containers, events while auditd is down (kernel log only), execution evidence dropped by Stage 5 filter F2 (CR-3)]
+severity: high
+severity_rationale: Root-level persistence on the server holding client records; one event is enough to investigate.
+investigation: [who - uid and parent PID, what - new line and the command it runs, when - dpkg.log and change records, scope - same change on other servers]
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [new OS or cron implementation, package-tool change, a miss in testing or an incident, ATT&CK update to T1053]
+cost:
+  - "data: ~13 cron-location changes per 12 days on the lab host [measured, P7-V3 baseline]"
+  - "analyst: ≤ 1 alert/week expected [estimated from the baseline]"
+usefulness:
+  - "9/9 positive procedures detected in authorised simulation [measured, P7-V5]"
+  - "no production alerts yet [measured]"

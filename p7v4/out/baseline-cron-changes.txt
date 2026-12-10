@@ -1,0 +1,16 @@
+# legitimate changes to cron locations on the lab host, from /var/log/dpkg.log + package file lists (2026-10-24 .. 2026-11-04)
+2026-10-24 14:05:11 package=dpkg writer=dpkg (root) /etc/cron.daily/dpkg 
+2026-10-24 14:05:12 package=dpkg writer=dpkg (root) /etc/cron.daily/dpkg 
+2026-10-24 14:05:12 package=e2fsprogs writer=dpkg (root) /etc/cron.d/e2scrub_all 
+2026-10-24 14:05:17 package=apt writer=dpkg (root) /etc/cron.daily/apt-compat 
+2026-10-24 14:05:22 package=apt writer=dpkg (root) /etc/cron.daily/apt-compat 
+2026-10-24 14:06:06 package=dpkg writer=dpkg (root) /etc/cron.daily/dpkg 
+2026-10-24 14:06:11 package=e2fsprogs writer=dpkg (root) /etc/cron.d/e2scrub_all 
+2026-10-24 14:11:53 package=dpkg writer=dpkg (root) /etc/cron.daily/dpkg 
+2026-10-24 14:11:55 package=apt writer=dpkg (root) /etc/cron.daily/apt-compat 
+2026-10-24 14:11:56 package=e2fsprogs writer=dpkg (root) /etc/cron.d/e2scrub_all 
+2026-10-30 20:12:29 package=php-common writer=dpkg (root) /etc/cron.d/php 
+2026-11-01 19:41:15 package=cron-daemon-common writer=dpkg (root) /etc/crontab /var/spool/cron /var/spool/cron/crontabs 
+2026-11-03 10:28:11 package=logrotate writer=dpkg (root) /etc/cron.daily/logrotate 
+2026-11-02 10:09:26 admin change: /etc/cron.d/vet-backup (ExampleVet nightly backup, created during lab setup)
+# days with a legitimate cron change: 6 days of package activity; cron-touching on 2026-10-24, 10-30, 11-01, 11-02 (admin), 11-03

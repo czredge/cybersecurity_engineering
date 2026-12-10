@@ -16,14 +16,12 @@ Your lab VM, with the P3-V6 app if you want a test target. Time: about 60 minute
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `evidence.py`
 - `rules-of-engagement.md`
 - `scope.conf`
 - `scope_guard.py`
-- `evidence.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -35,10 +33,6 @@ The options below are the ones used in the video.
 4. Run one allowed test and one refused test through the guard, for example `python3 scope_guard.py curl -I http://127.0.0.1:8080/` and the same against an address outside scope.
 5. Collect one piece of evidence, then verify it: `python3 evidence.py collect <file>`, then `python3 evidence.py verify`.
 6. Write one finding the way the template shows.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

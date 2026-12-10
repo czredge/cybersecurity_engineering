@@ -1,0 +1,74 @@
+=== A-default
+11:49:37 start: 1200 events at 20/s
+11:49:52 gateway DOWN
+11:50:22 gateway UP
+11:51:15 all 1200 delivered, 53 s after the gateway came back
+11:51:17 done
+sent 1200 · delivered 1200 unique · missing 0 · duplicates 0
+=== B-default-restart
+11:51:21 start: 1200 events at 20/s
+11:51:36 gateway DOWN
+11:51:46 agent stopped (as in a reboot)
+11:51:51 agent started again
+11:52:06 gateway UP
+Traceback (most recent call last):
+  File "/home/claude/p5v6/lab/check.py", line 6, in <module>
+    for rl in json.loads(line)["resourceLogs"]:
+              ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 2277 (char 2276)
+Traceback (most recent call last):
+  File "/home/claude/p5v6/lab/check.py", line 6, in <module>
+    for rl in json.loads(line)["resourceLogs"]:
+              ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 2 (char 1)
+11:54:07 gave up waiting: 994 delivered after 120 s
+11:54:09 done
+sent 1200 · delivered 994 unique · missing 206 (291-496) · duplicates 0
+=== C-persistent-restart
+11:54:13 start: 1200 events at 20/s
+11:54:28 gateway DOWN
+11:54:38 agent stopped (as in a reboot)
+11:54:43 agent started again
+11:54:58 gateway UP
+Traceback (most recent call last):
+  File "/home/claude/p5v6/lab/check.py", line 6, in <module>
+    for rl in json.loads(line)["resourceLogs"]:
+              ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 1036 (char 1035)
+11:55:25 all 1200 delivered, 27 s after the gateway came back
+11:55:27 done
+sent 1200 · delivered 1200 unique · missing 0 · duplicates 0
+=== D-shortretry
+11:55:31 start: 1200 events at 20/s
+11:55:46 gateway DOWN
+11:56:16 gateway UP
+11:58:17 gave up waiting: 362 delivered after 120 s
+11:58:19 done
+sent 1200 · delivered 362 unique · missing 838 (291-993, 1005-1024, 1033-1044, 1053-1064, 1085-1175) · duplicates 0

@@ -1,0 +1,12 @@
+---
+- name: Stage 2 project 1 - roll back SSH hardening drop-in
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Remove the drop-in
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d/20-stage2.conf
+        state: absent
+    - name: Confirm sshd config is still valid
+      ansible.builtin.command: /usr/sbin/sshd -t
+      changed_when: false

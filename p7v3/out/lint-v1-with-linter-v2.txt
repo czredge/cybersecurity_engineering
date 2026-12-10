@@ -1,0 +1,2 @@
+7/11 pass · 0 open (change request) · 4 fail · DET-001 v1
+verdict: not ready: fix the spec

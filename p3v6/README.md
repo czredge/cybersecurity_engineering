@@ -16,13 +16,11 @@ Your lab VM. The kit's booking app is deliberately vulnerable: run it only on lo
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `bookingapp.py`
-- `threat-model.md`
 - `misuse_tests.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `threat-model.md`
 
 ## Steps
 
@@ -34,10 +32,6 @@ The options below are the ones used in the video.
 4. Turn four threats into misuse tests, and run them: `bash misuse_tests.sh`.
 5. Fix two of them in the app, and run the tests again.
 6. Write what's still open, including at least one thing the model missed. The app has several flaws the video doesn't mention.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

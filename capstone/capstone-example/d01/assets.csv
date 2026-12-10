@@ -1,0 +1,10 @@
+id,asset,processes,business_owner,custodian,data,confidentiality,integrity,availability,critical,source
+A1,clinical records and treatment notes,P2,Head vet,IT supplier,client and animal health records,high,high,high,yes,N4 N5 N8
+A2,controlled drug register,P2,Head vet,IT supplier,drug stock and administration,medium,high,medium,yes,N13
+A3,client contact records,P1 P2 P3 P4,Practice manager,IT supplier,personal data,high,medium,medium,yes,N1 N9
+A4,booking app and online deposits,P1 P3,Practice manager,IT supplier,appointments; payment tokens,medium,high,medium,yes,N3 N6 N14
+A5,invoices,P3,Finance manager,IT supplier,financial records,medium,high,low,yes,N7
+A6,backups,P2 P3,Practice manager,IT supplier,copies of A1 A2 A3 A5,high,high,high,yes,N10
+A7,admin and supplier accounts,all,Practice manager,IT supplier,access to everything,high,high,medium,yes,P8 INC-0043 and SIM-2026-013
+A8,Ask ExampleVet assistant,P1,Practice manager,IT supplier,reads a client's own appointments,high,medium,low,yes,N11
+A9,reminder SMS service,P4,Practice manager,SMS partner,phone numbers,medium,low,low,no,N3

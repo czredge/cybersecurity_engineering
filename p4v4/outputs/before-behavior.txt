@@ -1,0 +1,6 @@
+# app running with the leaked env (before remediation)
+leaked-key session cookie on /admin/clients:  HTTP 200
+no cookie on /admin/clients:                  HTTP 403
+search name=" ' OR '1'='1 " (injection):
+[["Alex Example"],["Sam Example"],["Jo Example"]]
+

@@ -1,0 +1,11 @@
+step,procedure,technique,tactic,evidence,risk
+1,email with invoice.zip attachment sent to the front desk,T1566.001,Initial Access,observed,R1
+2,receptionist double-clicks invoice.js inside the zip,T1204.002,Execution,observed,R1
+3,invoice.js runs under Windows Script Host,T1059.007,Execution,assumed,R1
+4,encryptor and tools downloaded over HTTPS,T1105,Command and Control,assumed,R1
+5,file shares on clinic-fs enumerated,T1135,Discovery,assumed,R1
+6,client records read from the share,T1039,Collection,assumed,R7
+7,records packed into an archive with tar,T1560.001,Collection,assumed,R7
+8,archive uploaded over HTTP to an attacker server,T1048.003,Exfiltration,unknown,R7
+9,files on the share encrypted to *.age; READ_ME.txt left,T1486,Impact,observed,R1
+10,attempt to delete or encrypt backups,T1490,Impact,unknown,R1

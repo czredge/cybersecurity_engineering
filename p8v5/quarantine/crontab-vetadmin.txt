@@ -1,0 +1,1 @@
+*/30 * * * * /bin/true # P8-V2-SIM beacon

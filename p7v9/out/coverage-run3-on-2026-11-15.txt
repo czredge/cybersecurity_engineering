@@ -1,0 +1,42 @@
+# Coverage check · 2026-11-15 · run 15:09:35
+
+## Dependencies (live)
+OK    store_reachable          reachable; newest auth event 2026-11-03 (static lab store, not live-fed)
+OK    auditd_running           auditd pid 198
+OK    cron_rules_loaded        7/7 cron_file watches loaded
+FAIL  filter_f2_cr3            CR-3 open: Stage 5 filter F2 drops cron session records (execution evidence)
+OK    auth_failures_present    5966 login_failure events
+OK    source_ip_populated      source_ip null in 0/11956 login events
+FAIL  data_access_continuous   data_access on 1 day(s), 44 events: not collected continuously
+FAIL  client_ip_field          no client_ip column in logs_auth (v6 was tested on an in-memory simulation)
+FAIL  intel_fresh              5 alert indicators; >30 days: exfil.example (31 d); 20-30 days: none
+
+## Detections
+DEGRADED   DET-001  New or changed cron job (R1 v2) + R0 telemetry health      failing: filter_f2_cr3
+           tests (2026-11-04): 11 pass · 1 fail (accepted FP: touch) · 2 unknown (telemetry missing, caught by R0)
+ACTIVE     R2       Brute force threshold (≥10 failures / 60 s / source)       failing: -
+           tests (2026-11-04): B1-B4 4/4 as designed; B3 slow and B4 many sources are blind spots
+DEGRADED   R3       Takeover sequence (failures → success → data access)       failing: data_access_continuous
+           tests (2026-11-04): S1-S4 4/4 as designed; S4 address change is a blind spot; 0 alerts if data_access is missing
+DEGRADED   R4       Indicator match (P7-V2 alert-grade indicators)             failing: intel_fresh
+           tests (2026-11-04): matched 2 indicators on real data; no labelled negative tests
+DEGRADED   R5       Correlation R3 + R4 → critical                             failing: data_access_continuous, intel_fresh
+           tests (2026-11-04): 1 alert on INC-0042; no negative tests
+BLIND      DET-004  Login success after failures (v6, client.ip)               failing: client_ip_field
+           tests (2026-11-04): T1-T4 3/4 (T4 accepted blind spot); noise 0/day on generated background
+NOT BUILT  DET-005  Login from an address unused for 30 days (proposed, HUNT-0 failing: -
+           tests (2026-11-04): not built: one hunt query only
+
+## ATT&CK coverage (v20 IDs)
+T1053.003  DET-001 [DEGRADED]   → partial
+T1078      R3 [DEGRADED], R5 [DEGRADED], DET-004 [BLIND], DET-005 [NOT BUILT]   → partial
+T1110      R2 [ACTIVE], R3 [DEGRADED], DET-004 [BLIND]   → covered
+T1213      R3 [DEGRADED]   → partial
+
+## Alert usefulness (dispositions.csv)
+R2       alerts 1 · true positive 1 · other: -
+R3       alerts 1 · true positive 1 · other: -
+R4       alerts 2 · true positive 1 · other: test artefact (Stage 5 collection check)
+R5       alerts 1 · true positive 1 · other: -
+DET-004  alerts 1 · true positive 1 · other: -
+all 6 alerts come from 2026-11-03 (1 incident + 1 test): too few to rate any rule's precision

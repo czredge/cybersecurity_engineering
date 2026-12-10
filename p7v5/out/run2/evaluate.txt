@@ -1,0 +1,16 @@
+PASS     POS P1  alice crontab -                          alerts: 1  (/var/spool/cron/crontabs/alice)
+PASS     POS P2  root redirect /etc/cron.d                alerts: 1  (/etc/cron.d/lab-p7v5)
+PASS     POS P3  root python /etc/crontab                 alerts: 1  (/etc/crontab)
+PASS     POS P4  root python bob spool                    alerts: 1  (/var/spool/cron/crontabs/bob)
+FAIL     POS P5  mv from /tmp into /etc/cron.d            alerts: 0
+PASS     POS P6  install script into cron.hourly          alerts: 1  (/etc/cron.hourly/lab-p7v5)
+FAIL     POS P7  hard link into /etc/cron.d               alerts: 0
+FAIL     POS P8  symlink into /etc/cron.d                 alerts: 0
+PASS     POS P9  CHG-0107 change outside its window       alerts: 1  (/etc/cron.d/vet-backup)
+PASS     NEG N1  read cron files + crontab -l             alerts: 0
+FAIL     NEG N2  touch (timestamp only)                   alerts: 1  (/etc/cron.d/vet-backup)
+PASS     NEG N3  write outside cron paths                 alerts: 0
+UNKNOWN  POS M1  P2 again, audit rules removed            alerts: 0   [telemetry: rules=0 auditd_pid=453]
+UNKNOWN  POS M2  P2 again, auditd stopped                 alerts: 0   [telemetry: rules=7 auditd_pid=0]
+
+8 pass · 4 fail · 2 unknown (telemetry missing) of 14

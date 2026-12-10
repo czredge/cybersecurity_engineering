@@ -16,14 +16,15 @@ Your lab VM. Take a snapshot first. Time: about 75 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `access-policy.csv`
-- `priv_audit.py`
-- `fix-privileges.sh`
+- `after1.txt`
+- `after2.txt`
+- `before.txt`
 - `fix-pagers.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `fix-privileges.sh`
+- `priv_audit.py`
 
 ## Steps
 
@@ -35,10 +36,6 @@ The options below are the ones used in the video.
 4. Write the correction as a script, review it, and run it. The kit's `fix-privileges.sh` and `fix-pagers.sh` are the video's two passes.
 5. Audit again until it's clean.
 6. For each change, write one line: what you removed, and what the person can still do.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

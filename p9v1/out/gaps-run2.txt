@@ -1,0 +1,16 @@
+req     status      target     now                                      basis
+REQ-01  GAP-EST     60 min     45 min [estimated] + 60 min decide (N15) N10 IT supplier (production share ~40 GB); lab full restore of 81 file
+REQ-02  GAP         15 min     1440 min [measured]                      nightly backup at 01:30 (P2 backup-policy.md; P4 recovery.md)
+REQ-03  UNVERIFIED  480 min    5 min [estimated]                        redeploy by digest (P4 recovery.md); not yet drilled
+REQ-04  MET         1440 min   1440 min [measured]                      same nightly backup
+REQ-05  GAP         yes        0 bool [measured]                        P4 residual: backup repo on the same host; no append-only copy yet
+REQ-06  GAP         15 min     220 min [measured]                       INC-0043 TTD 3h40m01s (lab: detection ran over exports; P8 metrics.md)
+REQ-07  MET         1440 min   5 min [measured]                         INC-0043: Privacy lead escalated at 00:45Z
+REQ-08  GAP         yes        0 bool [measured]                        TOTP on the bastion (P4); lab sshd on vetsrv01 has UsePAM no
+REQ-09  NONE        -          -                                        nothing measured yet; acceptance test still to run
+REQ-10  NONE        -          -                                        nothing measured yet; acceptance test still to run
+REQ-11  NONE        -          -                                        nothing measured yet; acceptance test still to run
+REQ-12  NONE        -          -                                        nothing measured yet; acceptance test still to run
+REQ-13  NONE        -          -                                        nothing measured yet; acceptance test still to run
+
+MET 2 · GAP 4 · GAP-EST 1 · UNVERIFIED 1 · NONE 5

@@ -1,0 +1,1 @@
+examplevet-audit multi-region log validation IsLogging True

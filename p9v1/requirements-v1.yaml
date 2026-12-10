@@ -1,0 +1,11 @@
+# FIRST DRAFT, kept with its mistakes (P9-V1). Written from the interviews in one sitting.
+- {id: REQ-01, statement: "Clinical records must never be down.", assets: [A1], risks: [K1], owner: Head vet, priority: MUST, sources: [N4]}
+- {id: REQ-02, statement: "The file share shall be restored within 4 h with at most 24 h of data loss.", assets: [A1], risks: [K1, K2], owner: IT supplier, priority: MUST,
+   acceptance: "restore drill: RTO 4 h, RPO 24 h", targets: {process: P2, rto_h: 4, rpo_h: 24}, sources: [P4 recovery.md]}
+- {id: REQ-03, statement: "The system shall be secure.", assets: [A3], owner: Practice manager, priority: MUST, sources: [N1]}
+- {id: REQ-04, statement: "Use Kubernetes with high availability for the booking app.", assets: [A4], risks: [K4], owner: Practice manager, priority: SHOULD, sources: [N3]}
+- {id: REQ-05, statement: "The AI assistant should be safe and comply with GDPR.", assets: [A8], risks: [K6, K7], priority: MUST, sources: [N11]}
+- {id: REQ-06, statement: "Detect unapproved access to client records within 15 min and notify on-call.", assets: [A3, A7], risks: [K3], owner: Practice manager, priority: MUST,
+   acceptance: "simulation: time from first malicious event to on-call notification ≤ 15 min", targets: {detect_min: 15}, sources: [N9, INC-0043]}
+- {id: REQ-07, statement: "Card data shall not be stored, processed or transmitted by ExampleVet systems.", assets: [A4], risks: [K5], owner: Finance manager, priority: MUST,
+   acceptance: "after 20 test deposits, a scan of the database, logs and backups finds 0 card numbers", sources: [N6]}

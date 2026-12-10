@@ -16,14 +16,16 @@ Your Stage 7 detections and their test evidence. Time: about 60 minutes, includi
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `detections.yaml`
-- `coverage.py`
-- `dispositions.csv`
+- `audit-rules-cron.sh`
 - `COVERAGE-REPORT.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `coverage.py`
+- `detections.yaml`
+- `dispositions.csv`
+- `evidence/` (6 files)
+- `intel-assessment.csv`
+- `out/` (3 files)
 
 ## Steps
 
@@ -37,9 +39,21 @@ The options below are the ones used in the video.
 6. Rate alert usefulness from `dispositions.csv` only if there are enough alerts.
 7. Write `COVERAGE-REPORT.md`, with actions, owners, and its own limits.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+```bash
+python3 coverage.py --today 2026-11-04     # live dependency checks → status per detection, ATT&CK coverage, alert usefulness
+```
+Needs the P5-V7 store (127.0.0.1:5544), auditd, and the cron watches from `audit-rules-cron.sh` (lab only, as root). The checker only reads; it starts nothing.
+
+- `detections.yaml`: the inventory. Each detection lists its dependencies, last test evidence (paths into the earlier Stage 7 labs), and blind spots.
+- `dispositions.csv`: what each alert so far turned out to be.
+- `COVERAGE-REPORT.md`: the report built from the runs below.
+- `out/coverage-run1-as-found.txt`: after a container restart, everything is BLIND (store down, auditd stopped, 0/7 rules).
+- `out/coverage-run2-restored.txt`: after starting the store and auditd and loading the 7 watches.
+- `out/coverage-run3-on-2026-11-15.txt`: the same, dated 11 days later. exfil.example ages past 30 days.
+
+The evidence paths assume the earlier lab folders (`p7v4`…`p7v7`) sit next to this one. The kit includes copies of those evidence files under `evidence/`.
 
 ## You're done when
 

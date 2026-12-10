@@ -16,14 +16,19 @@ A disposable lab VM with the OpenTelemetry Collector. Time: about 75 minutes, in
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `agent-none.yaml`
+- `agent-v1.yaml`
+- `agent-v2.yaml`
+- `dashboard.py`
+- `gateway.yaml`
+- `health.py`
+- `outputs/` (15 files)
+- `pipeline-health.html`
+- `quality-worksheet.md`
 - `run.sh`
 - `sources.py`
-- `health.py`
-- `dashboard.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -34,10 +39,6 @@ The options below are the ones used in the video.
 3. Inject at least three faults, such as a silent source, a renamed field, and a clock skew, and show each one alerts.
 4. Propose a filter. Prove with use-case tests that it keeps the evidence your detections need, and count its savings.
 5. Make sure intentional drops never show up as loss, then build the dashboard: `python3 dashboard.py`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

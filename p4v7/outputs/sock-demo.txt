@@ -1,0 +1,2 @@
+host containers: ['/booking-before']
+new container with the host's / mounted read /etc/shadow: 71 lines, first: root:<hash hidden>

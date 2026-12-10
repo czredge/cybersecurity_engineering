@@ -1,0 +1,18 @@
+req  requirement                                                tested by                          claimed by                     verdict
+UC1  admin login that didn't come through the bastion (T1078; T SIEM                                                              covered
+UC2  backup history deleted outside the schedule (T1490)        SIEM                               EDR, XDR                       OVERLAP
+UC3  one account reads many share folders (T1039)               SIEM                               EDR, XDR                       OVERLAP
+UC4  data encoded in DNS queries (T1071.004; T1048)             SIEM                               NDR                            OVERLAP
+UC5  server connects outside its egress allow-list (T1048)      SIEM, host firewall~               EDR, XDR, NDR                  OVERLAP
+UC6  cloud audit logging stopped (T1685.002)                    SIEM                                                              covered
+UC7  account takeover then client lookups (T1110.004; T1078; T1 SIEM                               XDR                            OVERLAP
+R1   contain an account or host within 15 min and keep its tele SOAR (stand-in)                    EDR~, XDR                      OVERLAP
+R2   disable an account everywhere: Linux; cloud; portal        SOAR (stand-in)~                   XDR                            PARTIAL (tested)
+R3   block a destination for every host                         host firewall~                     NDR~                           PARTIAL (tested)
+R4   preserve evidence and track the case: timeline; who did wh SIEM, SOAR (stand-in)              EDR, XDR                       OVERLAP
+R5   stop known malware running on staff laptops                                                   EPP                            CLAIM ONLY
+
+covered 2 · OVERLAP 7 · PARTIAL (tested) 2 · CLAIM ONLY 1    (~ = partial)
+
+unique contribution (requirements no other tool covers):
+  Stage 5 pipeline + SIEM      SIEM             in place   UC1, UC6

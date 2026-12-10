@@ -1,0 +1,5 @@
+== before
+PASS admin key from 127.0.0.10 (admin workstation): accepted
+FAIL admin key from 127.0.0.78 (not approved): accepted
+FAIL no from= restriction
+exit 1

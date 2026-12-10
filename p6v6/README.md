@@ -16,18 +16,17 @@ A disposable lab VM with the P6-V2 platform. Time: about 90 minutes, including t
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `step.sh`
+- `bottleneck-worksheet.md`
 - `loadgen.py`
 - `monitor.py`
+- `ops_check.py`
+- `out/` (14 files)
 - `processor_v2.py`
 - `processor_v3.py`
 - `reconcile.py`
-- `ops_check.py`
-- `bottleneck-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `step.sh`
 
 ## Steps
 
@@ -41,9 +40,21 @@ The options below are the ones used in the video.
 6. Turn measurements into alerts with `python3 ops_check.py`, and check they stay quiet on a healthy run.
 7. Write down your capacity, and the hardware you measured it on, in `bottleneck-worksheet.md`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Uses the P6-V2 lab platform (`/home/student/labs/cybersecurity_engineering/p6v2`: OTel agent → gateway → processor → PostgreSQL on 5545 → detect.py). Fictional host and users.
+
+| File | What |
+|---|---|
+| `loadgen.py RATE SECONDS` | sshd-style lines into the platform's source log |
+| `monitor.py SECONDS OUT.csv` | per-stage rate, backlog, p95 lag, CPU (incl. Postgres) every 2 s |
+| `step.sh NAME` | stepped load + monitor (`RATES`, `SECS`, `MON` env vars) |
+| `processor_v2.py` / `processor_v3.py` | before / after: per-batch connect + executemany → persistent connection + COPY + atomic offset file |
+| `reconcile.py SINCE` | written vs stored, missing, duplicates |
+| `ops_check.py RUN.csv` | operational alert rules |
+| `out/` | run1-v2 (50–800/s), run2-v2 (2k–10k/s), run3-v3 (2k–20k/s), run4-v3 (60 s at 10k/s), profile, reconciles, alerts, capacity |
+
+Measurement caveats (real, kept): backlog spikes in run2/run3 (e.g. 154,628 KB) are reads of the processor's offset file while it was being truncated, fixed in v3; under heavy load the monitor's own sampling stretched to ~5–6 s; run4's processor CPU column tracked the wrong PID (a wrapper shell), so it reads 0.
 
 ## You're done when
 

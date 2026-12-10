@@ -1,0 +1,179 @@
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:33.003:7) : proctitle=auditctl -w /etc/cron.weekly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 10:22:33.003:7) : item=0 name=/etc/cron.weekly inode=860207 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:33.003:7) : cwd=/home/claude/p7v4/lab 
+type=SOCKADDR msg=audit(11/04/26 10:22:33.003:7) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 10:22:33.003:7) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7ffe293a62e0 a2=0x43c a3=0x0 items=1 ppid=7566 pid=7588 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 10:22:33.003:7) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:33.003:8) : proctitle=auditctl -w /etc/cron.monthly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 10:22:33.003:8) : item=0 name=/etc/cron.monthly inode=860205 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:33.003:8) : cwd=/home/claude/p7v4/lab 
+type=SOCKADDR msg=audit(11/04/26 10:22:33.003:8) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 10:22:33.003:8) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7fffb4317ca0 a2=0x43c a3=0x0 items=1 ppid=7566 pid=7590 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 10:22:33.003:8) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:33.007:9) : proctitle=auditctl -w /var/spool/cron -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 10:22:33.007:9) : item=0 name=/var/spool/cron inode=804950 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:33.007:9) : cwd=/home/claude/p7v4/lab 
+type=SOCKADDR msg=audit(11/04/26 10:22:33.007:9) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 10:22:33.007:9) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7fff3b8d1690 a2=0x438 a3=0x0 items=1 ppid=7566 pid=7592 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 10:22:33.007:9) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:34.031:12) : proctitle=crontab - 
+type=PATH msg=audit(11/04/26 10:22:34.031:12) : item=1 name=crontabs/tmp.TxP1o8 inode=805067 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:34.031:12) : item=0 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:34.031:12) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 10:22:34.031:12) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x5572cae071c0 a2=O_RDWR|O_CREAT|O_EXCL a3=0x180 items=2 ppid=7599 pid=7601 auid=unset uid=alice gid=alice euid=alice suid=alice fsuid=alice egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:34.035:13) : proctitle=crontab - 
+type=PATH msg=audit(11/04/26 10:22:34.035:13) : item=0 name=(null) inode=805067 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:34.035:13) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 10:22:34.035:13) : arch=x86_64 syscall=fchmod success=yes exit=0 a0=0x3 a1=0600 a2=0x7f622b402ee0 a3=0x5572e57bb5d0 items=1 ppid=7599 pid=7601 auid=unset uid=alice gid=alice euid=alice suid=alice fsuid=alice egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:34.035:14) : proctitle=crontab - 
+type=PATH msg=audit(11/04/26 10:22:34.035:14) : item=3 name=crontabs/alice inode=805067 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:34.035:14) : item=2 name=crontabs/tmp.TxP1o8 inode=805067 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:34.035:14) : item=1 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:34.035:14) : item=0 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:34.035:14) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 10:22:34.035:14) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x5572cae071c0 a1=0x7fffcb27a580 a2=0x0 a3=0xffffffff items=4 ppid=7599 pid=7601 auid=unset uid=alice gid=alice euid=alice suid=alice fsuid=alice egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:36.043:17) : proctitle=sh -c printf '* * * * * root /bin/true # P7-V4-LAB\n' > /etc/cron.d/lab-p7v4 
+type=PATH msg=audit(11/04/26 10:22:36.043:17) : item=1 name=/etc/cron.d/lab-p7v4 inode=5685250 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:36.043:17) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:36.043:17) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:36.043:17) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x556432bc2670 a2=O_WRONLY|O_CREAT|O_TRUNC a3=0x1b6 items=2 ppid=7566 pid=7604 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sh exe=/usr/bin/dash subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:38.079:18) : proctitle=python3 -c open('/etc/crontab','a').write('* * * * * root /bin/true # P7-V4-LAB\n') 
+type=PATH msg=audit(11/04/26 10:22:38.079:18) : item=0 name=/etc/crontab inode=860211 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:38.079:18) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:38.079:18) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7f24f7e476e0 a2=O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC a3=0x1b6 items=1 ppid=7566 pid=7607 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:40.103:19) : proctitle=python3 -c \012import os, pwd; p='/var/spool/cron/crontabs/bob'; open(p,'w').write('* * * * * /bin/true # P7-V4-LAB\n'); os.chown(p 
+type=PATH msg=audit(11/04/26 10:22:40.103:19) : item=1 name=/var/spool/cron/crontabs/bob inode=805068 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:40.103:19) : item=0 name=/var/spool/cron/crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:40.103:19) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:40.103:19) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7f8a30aad590 a2=O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC a3=0x1b6 items=2 ppid=7566 pid=7610 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:40.103:20) : proctitle=python3 -c \012import os, pwd; p='/var/spool/cron/crontabs/bob'; open(p,'w').write('* * * * * /bin/true # P7-V4-LAB\n'); os.chown(p 
+type=PATH msg=audit(11/04/26 10:22:40.103:20) : item=0 name=/var/spool/cron/crontabs/bob inode=805068 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:40.103:20) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:40.103:20) : arch=x86_64 syscall=chown success=yes exit=0 a0=0x7f8a30aad5d0 a1=bob a2=0xffffffff a3=0x3 items=1 ppid=7566 pid=7610 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:21) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:21) : item=1 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.355:21) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:21) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:21) : arch=x86_64 syscall=rename success=no exit=ENOENT(No such file or directory) a0=0x563f496994a0 a1=0x563f488b7c30 a2=0xfffffffffffffea0 a3=0x100 items=2 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:22) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:22) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:22) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:22) : arch=x86_64 syscall=rmdir success=no exit=ENOENT(No such file or directory) a0=0x563f496994f0 a1=0x563f231e736f a2=0x563f231f3ec0 a3=0x563f488a1c11 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:23) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:23) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:23) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:23) : arch=x86_64 syscall=rmdir success=no exit=ENOENT(No such file or directory) a0=0x563f496994a0 a1=0x563f231e736f a2=0x563f231f3ec0 a3=0x563f488a1c11 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:24) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:24) : item=1 name=/etc/cron.d/sysstat.dpkg-new inode=5685251 dev=fe:00 mode=file,000 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.355:24) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:24) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:24) : arch=x86_64 syscall=openat success=yes exit=11 a0=AT_FDCWD a1=0x563f496994f0 a2=O_WRONLY|O_CREAT|O_EXCL a3=0x0 items=2 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:25) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:25) : item=0 name=(null) inode=5685251 dev=fe:00 mode=file,000 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:25) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:25) : arch=x86_64 syscall=fchown success=yes exit=0 a0=0xb a1=0x0 a2=0x0 a3=0x2 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:26) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:26) : item=0 name=(null) inode=5685251 dev=fe:00 mode=file,000 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:26) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:26) : arch=x86_64 syscall=fchmod success=yes exit=0 a0=0xb a1=0644 a2=0x0 a3=0x2 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.355:27) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.355:27) : item=1 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.355:27) : item=0 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.355:27) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.355:27) : arch=x86_64 syscall=rename success=no exit=ENOENT(No such file or directory) a0=0x563f496994a0 a1=0x563f488b7c30 a2=0xfffffffffffffea0 a3=0x100 items=2 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.359:28) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.359:28) : item=0 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.359:28) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.359:28) : arch=x86_64 syscall=rmdir success=no exit=ENOENT(No such file or directory) a0=0x563f496994f0 a1=0x563f231e736f a2=0x563f231f3ec0 a3=0x563f488a1c11 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.359:29) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.359:29) : item=0 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.359:29) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.359:29) : arch=x86_64 syscall=rmdir success=no exit=ENOENT(No such file or directory) a0=0x563f496994a0 a1=0x563f231e736f a2=0x563f231f3ec0 a3=0x563f488a1c11 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.359:30) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.359:30) : item=1 name=/etc/cron.daily/sysstat.dpkg-new inode=15638531 dev=fe:00 mode=file,000 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.359:30) : item=0 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.359:30) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.359:30) : arch=x86_64 syscall=openat success=yes exit=11 a0=AT_FDCWD a1=0x563f496994f0 a2=O_WRONLY|O_CREAT|O_EXCL a3=0x0 items=2 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.359:31) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.359:31) : item=0 name=(null) inode=15638531 dev=fe:00 mode=file,000 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.359:31) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.359:31) : arch=x86_64 syscall=fchown success=yes exit=0 a0=0xb a1=0x0 a2=0x0 a3=0x2 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.359:32) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/sysstat_12.6.1-2_amd64.deb 
+type=PATH msg=audit(11/04/26 10:22:46.359:32) : item=0 name=(null) inode=15638531 dev=fe:00 mode=file,000 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.359:32) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.359:32) : arch=x86_64 syscall=fchmod success=yes exit=0 a0=0xb a1=0755 a2=0x0 a3=0x2 items=1 ppid=7616 pid=7627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.407:33) : proctitle=/usr/bin/dpkg --status-fd 27 --configure --pending 
+type=PATH msg=audit(11/04/26 10:22:46.407:33) : item=3 name=/etc/cron.d/sysstat inode=5685251 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.407:33) : item=2 name=/etc/cron.d/sysstat.dpkg-new inode=5685251 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.407:33) : item=1 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.407:33) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.407:33) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.407:33) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x559ed931f280 a1=0x559ed9322a50 a2=0x559ed931f a3=0x559ed931f340 items=4 ppid=7616 pid=7641 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:46.407:34) : proctitle=/usr/bin/dpkg --status-fd 27 --configure --pending 
+type=PATH msg=audit(11/04/26 10:22:46.407:34) : item=3 name=/etc/cron.daily/sysstat inode=15638531 dev=fe:00 mode=file,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.407:34) : item=2 name=/etc/cron.daily/sysstat.dpkg-new inode=15638531 dev=fe:00 mode=file,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.407:34) : item=1 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:46.407:34) : item=0 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:46.407:34) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:46.407:34) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x559ed97803d0 a1=0x559ed931f340 a2=0x559ed9780 a3=0x559ed97804a0 items=4 ppid=7616 pid=7641 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:49.191:35) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 10:22:49.191:35) : item=1 name=/etc/cron.d/sedlWGxTh inode=5685252 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:49.191:35) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:49.191:35) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:49.191:35) : arch=x86_64 syscall=openat success=yes exit=4 a0=AT_FDCWD a1=0x5598134e0f00 a2=O_RDWR|O_CREAT|O_EXCL a3=0x180 items=2 ppid=7566 pid=7759 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:49.191:36) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 10:22:49.191:36) : item=0 name=(null) inode=5685252 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:49.191:36) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:49.191:36) : arch=x86_64 syscall=fchown success=yes exit=0 a0=0x4 a1=0x0 a2=0x0 a3=0x1 items=1 ppid=7566 pid=7759 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:49.191:37) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 10:22:49.191:37) : item=0 name=(null) inode=5685252 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:49.191:37) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:49.191:37) : arch=x86_64 syscall=fsetxattr success=yes exit=0 a0=0x4 a1=0x7f8f6185f000 a2=0x5598134e0d80 a3=0x1c items=1 ppid=7566 pid=7759 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:49.191:38) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 10:22:49.191:38) : item=4 name=/etc/cron.d/vet-backup inode=5685252 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:49.191:38) : item=3 name=/etc/cron.d/vet-backup inode=286436 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:49.191:38) : item=2 name=/etc/cron.d/sedlWGxTh inode=5685252 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:49.191:38) : item=1 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:49.191:38) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:49.191:38) : cwd=/home/claude/p7v4/lab 
+type=SYSCALL msg=audit(11/04/26 10:22:49.191:38) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x5598134e0f00 a1=0x7ffdfbcdaf36 a2=0x559d4acf25c1 a3=0x5598134e1100 items=5 ppid=7566 pid=7759 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:53.319:39) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --purge --pending 
+type=PATH msg=audit(11/04/26 10:22:53.319:39) : item=1 name=/etc/cron.d/sysstat inode=5685251 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:53.319:39) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:53.319:39) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:53.319:39) : arch=x86_64 syscall=unlink success=yes exit=0 a0=0x56279b6faad0 a1=0x56279b6f0700 a2=0x56279b6f0 a3=0x56279b6f0710 items=2 ppid=7762 pid=7788 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 10:22:53.319:40) : proctitle=/usr/bin/dpkg --status-fd 27 --no-triggers --purge --pending 
+type=PATH msg=audit(11/04/26 10:22:53.319:40) : item=1 name=/etc/cron.daily/sysstat inode=15638531 dev=fe:00 mode=file,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 10:22:53.319:40) : item=0 name=/etc/cron.daily/ inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 10:22:53.319:40) : cwd=/ 
+type=SYSCALL msg=audit(11/04/26 10:22:53.319:40) : arch=x86_64 syscall=unlink success=yes exit=0 a0=0x56279b6faad0 a1=0x56279b6fab00 a2=0x56279b6fa a3=0x56279b6fab10 items=2 ppid=7762 pid=7788 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts0 ses=unset comm=dpkg exe=/usr/bin/dpkg subj=kernel key=cron_file 

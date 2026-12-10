@@ -1,0 +1,5 @@
+scenario                        labour  coverage    year 1   year 2+  REQ-06 met  response
+A business hours                22,306         0    38,961    26,446        31%   mean wait 827 min, worst 62 h
+B supplier 24/7 on-call         22,306    14,400    53,361    40,846       100%   SLA 30 min
+C managed detection (MDR)        9,956     9,600    38,111    23,696       100%   provider SLA (assumed 15 min)
+

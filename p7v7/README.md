@@ -16,11 +16,13 @@ Your Stage 5 store, and the P7-V4 alerts. Time: about 75 minutes, including the 
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `attack_map.py`
 - `HUNT-001-record.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `hunt-template.md`
+- `hunt.py`
+- `out/` (1 file)
 
 ## Steps
 
@@ -32,9 +34,19 @@ The options below are the ones used in the video.
 4. Explain anything unusual, and confirm the explanation with an independent fact.
 5. Write the record, using `HUNT-001-record.md` as the model: supported or not, what was explained and how, data gaps with owners, and detection ideas.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Run the hunt HUNT-001 against the P5-V7 Postgres store (127.0.0.1:5544, read-only queries) and record the findings.
+
+```bash
+python3 hunt.py > out/hunt-run.txt     # S0 scope, B1 baseline, H1 first-seen, P1-P5 pivots
+```
+
+- `HUNT-001-record.md`: the completed record (hypothesis, baseline, steps, findings, gaps, follow-ups).
+- `hunt-template.md`: blank record for your own hunt.
+- `attack_map.py` (Stage 4) was used to check the ATT&CK IDs against v20. The data file isn't bundled.
+
+The background in the store is generated (4 users, 20 workstations). INC-0042 (09:56) and the Stage 5 verification events (10:31–10:34) are real lab events. The verification script the hunt traced the 10:31 cluster to is `p5v3/verify.py` from the Stage 5 kit. Fictional data only.
 
 ## You're done when
 

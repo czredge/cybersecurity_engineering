@@ -1,0 +1,1 @@
+snapshotted 363 partitions · 3.9 MB in object storage · 57 s

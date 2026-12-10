@@ -1,0 +1,1 @@
+accidental re-run of the old script at 20:50Z: clinicadmin shell set to bash again and ~/.ssh created; account still expired+locked, sshd refused it; both reverted

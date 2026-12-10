@@ -24,7 +24,7 @@ This lab needs no files: you work with your own system and the commands below.
 
 1. Install VirtualBox, and download the Ubuntu Server 24.04 LTS installer (ISO).
 2. Create a VM called `lab-vm`: Linux, Ubuntu (64-bit), **2 CPUs**, **4096 MB** memory, a **25 GB** dynamically allocated disk, network **NAT**.
-3. Attach the ISO and install Ubuntu Server with the default options.
+3. Attach the ISO and install Ubuntu Server with the default options. When the installer asks, name the server `lab-vm` and create a user named `student`. The lab files expect `/home/student`, and some safety checks refuse to run on any host but `lab-vm`.
 4. Log in, then update and install nginx:
 
 ```

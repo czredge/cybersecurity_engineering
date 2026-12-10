@@ -1,0 +1,9 @@
+Server listening on 127.0.0.1 port 2222.
+Connection from 127.0.0.66 port 49073 on 127.0.0.1 port 2222 rdomain ""
+Account clinicadmin has expired
+User clinicadmin not allowed because account is locked
+Connection closed by invalid user clinicadmin 127.0.0.66 port 49073 [preauth]
+Connection from 127.0.0.66 port 41959 on 127.0.0.1 port 2222 rdomain ""
+Account clinicadmin has expired
+User clinicadmin not allowed because account is locked
+Connection closed by invalid user clinicadmin 127.0.0.66 port 41959 [preauth]

@@ -1,0 +1,7 @@
+== before the fix (start.sh unchanged)
+FAIL C1 missing after restart
+FAIL 0 C1 rules
+FAIL 0 rules after second start
+PASS sshd reachable from the admin side (127.0.0.1)
+FAIL 127.0.0.77 not dropped
+exit 1

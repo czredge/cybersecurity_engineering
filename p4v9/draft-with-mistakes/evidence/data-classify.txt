@@ -1,0 +1,9 @@
+folder      policy        files  found by content
+records     Confidential     41  Confidential 41
+treatment   Confidential     20  Confidential 20
+invoices    Internal         15  Internal 15
+marketing   Public            3  Public 3
+exports     Confidential      2  Confidential (encrypted) 2
+
+
+0 finding(s)

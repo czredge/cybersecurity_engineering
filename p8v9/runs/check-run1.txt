@@ -1,0 +1,23 @@
+PASS  S1  all required items present
+PASS  S2  README: lab exercise, simulation plan ID matching the record
+PASS  E1  evidence: every register entry's file exists and matches its sha256 and size (7)
+PASS  E2  evidence: source, method, who and when, for every entry
+PASS  T1  timeline.md contains every record timeline entry
+PASS  T2  record timeline: UTC, in order, every entry cites registered evidence
+PASS  C1  case: valid status, severity with rationale, findings with confidence and evidence, unknowns stated
+PASS  C2  case: every action has owner, due and status; not closed while actions are open
+PASS  K1  containment: options table with threat, impact, tested result and decision; at least one option rejected with a reason
+PASS  K2  containment: test output kept (PASS/FAIL per requirement)
+PASS  R1  recovery: verification re-runs attacker steps and business checks (14 PASS, 0 FAIL)
+PASS  R2  recovery: every FAIL explained; persistence sweep before and after
+FAIL  M1  metrics: TTD, TTA, TTC, TTR defined and recompute from the record
+          TTA should be 1m00s (detected_utc→acknowledged_utc); TTR should be 29m53s (detected_utc→recovered_utc)
+FAIL  U1  latest technical update (tech-update-3.md) matches the record's current action statuses
+          listed open but done in the record: ['A7']; open in the record but not listed: []
+PASS  U2  management update: business impact, a decision with owner and deadline, no overclaims, no jargon
+PASS  B1  backlog: every finding has a task (12/12); every task has owner, due and acceptance
+PASS  B2  backlog: task-check output kept, 0 problems, 8 done tasks matching tasks.yaml
+PASS  B3  lessons learned: what went well, and findings traced to tasks
+PASS  H1  hygiene: no private keys or real secrets; only private/documentation addresses and reserved domains
+
+17/19 checks passed

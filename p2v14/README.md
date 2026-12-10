@@ -16,12 +16,10 @@ Your lab VM. An API key is optional; everything except the real run works withou
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `classify_logs_api.py`
 - `sample_logs.txt`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -42,7 +40,17 @@ python3 classify_logs_api.py sample_logs.txt --dry-run
 
 ## Script options
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+```
+python3 classify_logs_api.py LOGFILE [--dry-run] [--mock] [--mock-error {429,529}]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--dry-run` | Print the request (model, system prompt, numbered lines, JSON schema) and send nothing |
+| `--mock` | Send it to a local fake API that labels lines with simple rules. No key, no cost |
+| `--mock-error 429` or `529` | Make the fake API return that error, to practice error handling. Exits 1 |
+
+Environment variables: `ANTHROPIC_API_KEY` (needed only for a real run), `CLAUDE_MODEL` (default `claude-haiku-5-5`), and `PRICE_IN_PER_MTOK` / `PRICE_OUT_PER_MTOK` for the cost estimate. Set the prices from the provider's current pricing page. The script refuses more than 50 lines per run, as a cost guard.
 
 ## You're done when
 

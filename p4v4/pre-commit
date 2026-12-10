@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# pre-commit: block commits that contain secrets (gitleaks, default + ExampleVet rules)
+exec gitleaks protect --staged --no-banner --redact -c "$(git rev-parse --show-toplevel)/../gitleaks-examplevet.toml"

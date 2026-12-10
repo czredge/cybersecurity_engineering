@@ -1,0 +1,47 @@
+# ExampleVet detection architecture (LAB): risk → behaviour → telemetry → detection → response → test.
+# Telemetry requirement: source, what must be in each record, how fast it must arrive, how long it's kept.
+# Response: who is paged, which playbook, and how fast (REQ-06: on-call notified ≤ 15 min after the first malicious event).
+plan: SIM-2026-014 (sim-plan.yaml)
+responses:
+  R-ACCOUNT: {owner: Security on-call, playbook: "P8-V4 contain.sh: disable key/account, block source; then P8-V3 case", page_within_min: 15}
+  R-CLOUD:   {owner: Security on-call + Cloud owner, playbook: "P8-V4: deactivate key, re-enable trail; P8-V3 case", page_within_min: 15}
+  R-BACKUP:  {owner: Security on-call + IT supplier, playbook: "verify locked copy (C03); restore test", page_within_min: 15}
+  R-DATA:    {owner: Security on-call + Privacy lead, playbook: "P8-V3 case; Privacy lead assessment (REQ-07)", page_within_min: 15}
+  R-PLATFORM: {owner: Security on-call + IT supplier, playbook: "restore the source; treat the gap as unmonitored time in any open case", page_within_min: 15}
+behaviours:
+  - {id: B0, risk: all, technique: "-", what: "a telemetry source stops (added after run 1: everything was down and nothing paged)",
+     telemetry: {source: "the pipeline's own checks of each source", needs: [source, up/down], latency_s: 60, retention_d: 90},
+     detection: DET-000, response: R-PLATFORM, test: "stop dnsmasq, then start it again"}
+  - {id: B1, risk: K3, technique: T1078, what: "admin SSH login from an unapproved source",
+     telemetry: {source: sshd log (VERBOSE), needs: [user, source address, key fingerprint], latency_s: 60, retention_d: 90},
+     detection: DET-008, response: R-ACCOUNT, test: "ssh -i <supplier key> -b 127.0.0.66 extit-adm@127.0.0.1 -p 2222 true"}
+  - {id: B2, risk: K3, technique: T1098.004, what: "SSH key added to an admin's authorized_keys",
+     telemetry: {source: auditd watch on admins' authorized_keys, needs: [path, auid, process], latency_s: 60, retention_d: 90},
+     detection: DET-010, response: R-ACCOUNT, test: "append a test key to extit-adm's authorized_keys, then restore it"}
+  - {id: B3, risk: K3, technique: T1098.001, what: "cloud access key created",
+     telemetry: {source: cloud API recording, needs: [action, caller key, target user], latency_s: 60, retention_d: 365},
+     detection: DET-011, response: R-CLOUD, test: "CreateAccessKey for backup-job with a test key"}
+  - {id: B4, risk: K3, technique: T1530, what: "client export read by a key that isn't the backup job",
+     telemetry: {source: cloud API recording, needs: [action, bucket, key, caller key], latency_s: 60, retention_d: 365},
+     detection: DET-012, response: R-DATA, test: "GetObject exports/ with a test key"}
+  - {id: B5, risk: K3, technique: T1071.004, what: "data encoded in DNS labels",
+     telemetry: {source: dnsmasq query log, needs: [name, client], latency_s: 60, retention_d: 30},
+     detection: DET-009, response: R-DATA, test: "3 hex-encoded queries to exfil.example"}
+  - {id: B6, risk: K11, technique: T1685.002, what: "cloud audit trail stopped",
+     telemetry: {source: cloud API recording, needs: [action, caller key], latency_s: 60, retention_d: 365},
+     detection: DET-007, response: R-CLOUD, test: "StopLogging with a test key"}
+  - {id: B7, risk: K11, technique: T1490, what: "attempt to delete a backup version",
+     telemetry: {source: cloud API recording, needs: [action, bucket, version, caller key, result], latency_s: 60, retention_d: 365},
+     detection: DET-013, response: R-BACKUP, test: "DeleteObject on a backup version with a test key"}
+  - {id: B8, risk: K6, technique: T1213, what: "assistant identity reaches beyond its function (cross-client attempt)",
+     telemetry: {source: Postgres server log, needs: [user, database, error, statement], latency_s: 60, retention_d: 90},
+     detection: DET-014, response: R-DATA, test: "as assistant: SELECT from appointments (denied by C07)"}
+  - {id: B9, risk: K12, technique: T1565, what: "forged payment webhook",
+     telemetry: {source: web app webhook log, needs: [event id, reason rejected, source address], latency_s: 60, retention_d: 365},
+     detection: DET-015, response: R-DATA, test: none, status: "planned: the C10 prototype rejects but doesn't log"}
+  - {id: B10, risk: K1, technique: T1486, what: "clinic server down or encrypting",
+     telemetry: {source: heartbeat + file-change rate on the share, needs: [host, time, change rate], latency_s: 60, retention_d: 30},
+     detection: DET-016, response: R-BACKUP, test: none, status: "planned: no heartbeat or change-rate telemetry exists"}
+  - {id: B11, risk: K8, technique: T1565.001, what: "past drug register entry changed",
+     telemetry: {source: drug register audit trail, needs: [entry, old, new, user], latency_s: 86400, retention_d: 2555},
+     detection: DET-017, response: R-DATA, test: none, status: "planned: the 2027 register system isn't chosen yet (C18)"}

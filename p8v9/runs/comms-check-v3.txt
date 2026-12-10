@@ -1,0 +1,12 @@
+== update 3
+PASS  [tech] every hh:mm:ss in the update is in the record (9)
+PASS  [tech] evidence IDs cited, all in E01–E07
+FAIL  [tech] action statuses match the record; every open action listed
+      A7 listed open but record says 'done 2026-11-05T20:31:56Z unde'
+--
+19/20 checks passed
+== update 4
+PASS  [tech] every hh:mm:ss in the update is in the record (5)
+PASS  [tech] evidence IDs cited, all in E01–E07
+--
+20/20 checks passed

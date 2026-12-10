@@ -1,0 +1,13 @@
+14:28:01 store DOWN
+14:28:21 store UP (20 s down)
+port-61236: stored 14:28:22 · alert 14:28:23 · case 1
+port-61749: stored 14:28:22 · alert 14:28:23 · case 1
+port-64085: stored 14:28:22 · alert 14:28:23 · case 1
+processor v2 log:
+  14:28:16 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+  14:28:17 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+  14:28:18 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+  14:28:19 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+  14:28:20 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+  14:28:21 store failed: connection failed: connection to server at "127.0.0.1", port 5545 failed: Connec
+gateway output lines (collection kept running): 13

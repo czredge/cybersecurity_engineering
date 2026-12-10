@@ -1,0 +1,6 @@
+lab_ip,stands_for,role_in_scenario
+127.0.0.10,10.40.10.21,front-desk PC
+127.0.0.50,198.51.100.23,external attacker (P5-V1)
+127.0.0.77,10.40.10.35,a device that isn't the bastion (P5-V2/V3)
+127.0.0.9,10.40.99.10,admin bastion
+127.0.0.1,127.0.0.1,local: the reverse proxy or the host itself

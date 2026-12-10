@@ -16,13 +16,11 @@ Your P3-V2 inventory. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `risks.csv`
-- `risk_register.py`
 - `risk-assessment-template.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `risk_register.py`
+- `risks.csv`
 
 ## Steps
 
@@ -33,10 +31,6 @@ The options below are the ones used in the video.
 3. Produce the register and heat maps: `python3 risk_register.py risks.csv`. It shows current risk and residual risk after planned treatment.
 4. For the top three risks, choose a treatment (reduce, avoid, transfer, or accept) and an owner.
 5. Write one page for the clinic manager with the kit's `risk-assessment-template.md`: the top risks, what you recommend, and what they're being asked to accept.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

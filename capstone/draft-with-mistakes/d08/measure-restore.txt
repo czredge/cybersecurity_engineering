@@ -1,0 +1,8 @@
+== restore drill: latest lab snapshot to a scratch dir (restic, lab repo)
+restoring <Snapshot fefc3455 of [/srv/examplevet/lab45/share/records /srv/examplevet/lab45/share/treatment /srv/examplevet/lab45/share/invoices /srv/examplevet/lab45/share/marketing /srv/examplevet/lab45/share/exports] at 2026-11-02 15:55:16.494315384 -0500 EST by root@vm> to /tmp/claude-0/-home-claude/4e95d889-e9b3-593a-9c20-44213d0befd6/scratchpad/restore-p9v5
+Summary: Restored 90 files/dirs (6.767 KiB) in 0:00
+elapsed 2.01 s
+372K
+                                                       /srv/examplevet/lab45/share/treatment
+--------------------------------------------------------------------------------------------
+2 snapshots

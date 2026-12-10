@@ -1,0 +1,17 @@
+function,control,owner,status,evidence
+Govern,Risk register reviewed and risks accepted by name,Practice manager,tested,P3-V3 register signed 2026-11-02
+Govern,Incident roles: who leads; who decides; who talks to clients,,missing,
+Govern,IT contractor contract: response times and duties,Practice manager,untested,contract says 'best effort'
+Identify,Asset inventory with owners,IT contractor,tested,P3-V2 inventory_check.py run
+Identify,Data-flow diagram and threat model,IT contractor,tested,P3-V2 dataflow.mmd; P3-V6 threat-model.md
+Protect,Email attachment filtering,Email provider,untested,
+Protect,MFA on email and remote access,IT contractor,missing,planned (P3-V3 R1 treatment)
+Protect,Least privilege on the file share,IT contractor,tested,P3-V4 priv_audit.py: 0 findings
+Protect,Phishing awareness for front desk,Practice manager,untested,
+Detect,Alert on mass file changes in the share,IT contractor,tested,detect_mass_change.sh: ALERT on 36 encrypted files
+Detect,Logs copied off the server,IT contractor,missing,
+Respond,Isolate an infected PC,IT contractor,untested,procedure written; never practiced
+Respond,Decide on notifying clients or regulator,Practice manager,untested,needs legal advice contact
+Recover,Restore from backup and verify,IT contractor,tested,restore_and_verify.sh: 36 files OK
+Recover,Backups the server can't delete (separate credentials; object lock),IT contractor,missing,
+Recover,Lessons-learned review after an incident,Practice manager,untested,

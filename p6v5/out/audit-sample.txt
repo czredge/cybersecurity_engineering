@@ -1,0 +1,13 @@
+    ts    |     key_id      |      request       |            decision             | rows_returned 
+----------+-----------------+--------------------+---------------------------------+---------------
+ 15:26:00 | k-manager-north | /summary           | allow as manager_north          |             2
+ 15:25:59 | k-manager-north | /events?user=alice | deny: manager_north not allowed |              
+ 15:25:59 | k-analyst-south | /cases             | allow as analyst_south          |             1
+ 15:25:59 | k-analyst-north | /events?user=dana  | allow as analyst_north          |             0
+ 15:25:59 | k-analyst-north | /cases             | allow as analyst_north          |             2
+ 15:25:59 | k-old-analyst   | /cases             | deny: expired/revoked           |              
+ 15:25:59 |                 | /cases             | deny: no valid key              |              
+ 15:25:59 | k-manager-north | /summary           | allow as manager_north          |             2
+ 15:25:59 | k-manager-north | /events?user=alice | deny: manager_north not allowed |              
+(9 rows)
+

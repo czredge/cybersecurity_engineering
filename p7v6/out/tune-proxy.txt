@@ -1,0 +1,12 @@
+DET-004 tuning · DATA CHANGE: proxy from 2026-10-20 · background 120 days (generated) + 4 labelled tests
+
+ver  logic                                                       noise  /day   T1 T2 T3 T4
+v3   v1 + same source                                               93  0.78   ✓   ✓   ✓   ✓ 
+v4   v3 + ≥3 failures                                                0  0.00   ✓   ✓   ·   ✓ 
+v5   same source; ≥3 failures, or ≥1 if source outside clinic        0  0.00   ✓   ✓   ·   ✓ 
+v6   v5 on client.ip (X-Forwarded-For) instead of source.ip          0  0.00   ✓   ✓   ✓   · 
+
+T1 INC-0042 (real)
+T2 internal workstation takeover
+T3 slow external guess
+T4 fail from A, succeed from B

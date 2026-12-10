@@ -18,7 +18,7 @@ Your GitHub repository from P2-V3, with the files from P2-V1, P2-V2, and P2-V4. 
 
 In this folder:
 
-- `nginx/default.conf`
+- `nginx/` (1 file)
 - `validate.yml`
 
 ## Steps

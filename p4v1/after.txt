@@ -1,0 +1,13 @@
+PASS T1   everyday account extit has no sudo                   expect denied got denied 
+PASS T2   shared account clinicadmin can't log in              expect denied got denied clinicadmin@127.0.0.1: Permission denied (publickey).
+PASS T3   leaver dana can't log in                             expect denied got denied dana@127.0.0.1: Permission denied (publickey).
+PASS T4   SSH config: no root login, no passwords              expect ok     got ok     
+PASS T5   admin with key only (no MFA) is refused              expect denied got denied extit-adm@127.0.0.1: Permission denied (keyboard-interactive).
+PASS T6   admin with key + wrong code is refused               expect denied got denied extit-adm@127.0.0.1: Permission denied (keyboard-interactive).
+PASS T7   admin with key + correct code gets sudo              expect ok     got ok     
+PASS T8   web operator may restart nginx                       expect ok     got ok     /usr/bin/systemctl restart nginx
+PASS T9   web operator may not get a root shell                expect denied got denied 
+PASS T10  service account can't get a shell                    expect denied got denied 
+PASS T11  service account still runs its one job               expect ok     got ok     
+
+11 passed, 0 failed

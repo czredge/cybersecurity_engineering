@@ -16,11 +16,19 @@ Your P8-V4 containment and the INC-0043 record. Time: about 75 minutes, includin
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `change_records.csv`
+- `eradicate.sh`
+- `INC-0043.md`
+- `INC-0043.yaml`
+- `known-changes.json`
+- `out/` (9 files)
+- `parse_audit.py`
+- `quarantine/` (3 files)
+- `r1.py`
+- `RECOVERY.md`
 - `sweep.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -34,9 +42,19 @@ The options below are the ones used in the video.
 6. Restore logging, and note what can't be verified.
 7. Verify with the attacker's own steps and the business checks, run the sweep again, and re-verify the evidence register.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+```bash
+python3 sweep.py 2026-11-04T20:59:50Z   # persistence sweep: changes since the incident start + indicator search
+sudo bash eradicate.sh                  # LAB ONLY: CHG-0108; checks containment, removes persistence, rotates the cloud key, restores logging, verifies (14 checks)
+```
+- `RECOVERY.md`: what was found, done and verified. `INC-0043.yaml`/`.md`: the record, now recovered (P8-V3 checker: 14/14; the first run scored 13/14).
+- `known-changes.json`: the sweep's list of explained changes (from the INC-0043 timeline and the containment log).
+- `quarantine/`: what was removed, with SHA256SUMS. The credentials file is a fake lab key.
+- `out/`: sweeps before/after, recovery log, verification, DET-001 run over our own change (with and without CHG-0108).
+- Needs `p5v2` (services), `p8v3` (evidence register, case checker), `p8v4/keys/admin-new` (the rotated admin key, not in this kit), and `r1.py`/`parse_audit.py` (P7-V5).
+
+Lab only. The cloud is an emulator, so old-key deactivation and the bucket object's integrity can't be verified here. All names and keys are fictional.
 
 ## You're done when
 

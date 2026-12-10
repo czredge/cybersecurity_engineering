@@ -1,0 +1,33 @@
+PASS  all deliverables present
+PASS  risks: likelihood and impact 1–5, before and after
+PASS  risks: residual not higher than inherent
+PASS  controls: every high risk (score ≥ 15) has an implemented preventive control
+PASS  controls: benchmark reference (or 'none: why'), operational impact, owner and status
+PASS  controls: every risk they cite is in risks.csv
+PASS  controls: every implemented control has a validation
+FAIL  controls: every implemented control has a negative test (something refused or caught)
+      only positive tests: ['C2']
+PASS  validation: expected, observed, pass/fail, kind and date on every test
+FAIL  validation: every evidence file exists
+      missing evidence: ['V6:evidence/firewall-screenshot.png']
+FAIL  validation: every failed test links to a remediation record
+      failed without a record: ['V23']
+FAIL  exceptions: compensating control, owner, approver and expiry on each
+      incomplete: ['X1']
+FAIL  exceptions: expiry in the future and within 12 months
+      expired or open-ended: ['X1']
+PASS  exceptions: every excepted control has an exception record
+FAIL  remediation: status, priority, and verification evidence for closed records
+      VULN-2026-014: closed, but verification cites no evidence file
+FAIL  recovery: RTO, RPO, numbered steps, measured result, tested in the last 12 months
+      missing: measured restore time, 'Last tested: YYYY-MM-DD' within 12 months
+PASS  residual: every risk discussed
+PASS  residual: each technique has a status and a monitoring need
+FAIL  ATT&CK: technique IDs valid in Enterprise ATT&CK v20.0
+      T1562.001 revoked → T1685
+PASS  decisions: at least five, each with alternatives and what would change your mind
+PASS  hygiene: only reserved example domains and private/documentation IPs
+FAIL  hygiene: no secrets (keys, credential assignments, password hashes)
+      evidence/redis-config.txt: password in a config line
+
+13/22 checks passed. Structure and evidence links checked; quality is for the reviewer.

@@ -1,0 +1,10 @@
+user,role,status,admin_groups,sudo
+ubuntu,lab VM default admin (lab only),active,"sudo,adm",ALL
+alice,Practice manager,active,,limited
+bob,Front desk,active,,none
+carol,Vet,active,,none
+extit,IT contractor (remote),active,,limited
+dana,Front desk (left 2026-10-15),departed,,none
+labapp,service account for the booking app,service,,none
+postgres,PostgreSQL system account (package default shell),system,,none
+claude,production tooling account (this lab only),active,,ALL

@@ -1,0 +1,6 @@
+start 09:53:55
+09:53:56 P1 alice: crontab -
+09:53:57 P2 root: file in /etc/cron.d
+09:53:58 P3 root: python appends /etc/crontab
+09:53:59 P4 root: python writes bob's spool file
+09:54:00 cleanup done; leftovers: 0

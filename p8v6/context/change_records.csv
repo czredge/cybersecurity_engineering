@@ -1,0 +1,3 @@
+id,host,path,start,end,approved_by,description
+CHG-0107,vetsrv01,/etc/cron.d/vet-backup,2026-11-04T10:00:00-05:00,2026-11-04T12:00:00-05:00,Practice manager,adjust nightly backup schedule
+CHG-0108,vm,/var/spool/cron/crontabs/vetadmin,2026-11-04T20:09:40-05:00,2026-11-04T21:09:40-05:00,Incident lead (INC-0043),remove beacon line (eradication)

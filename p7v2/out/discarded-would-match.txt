@@ -1,0 +1,3 @@
+if used: 10.40.10.21 (front-desk PC) would match 7137 events
+if used: updates.example (patch server) would match 18251 DNS events
+if used: 203.0.113.77 (stale) would match 0 events

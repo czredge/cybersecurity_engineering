@@ -16,16 +16,18 @@ Your lab VM with nginx and Python. Time: about 75 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `scenario.sh`
 - `investigate.py`
-- `telemetry-worksheet.md`
-- `portal_v2.py`
-- `nginx-v2.conf`
 - `investigate_v2.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `nginx-v2.conf`
+- `nginx.conf`
+- `outputs/` (13 files)
+- `portal.py`
+- `portal_v2.py`
+- `scenario.sh`
+- `scrape.py`
+- `telemetry-worksheet.md`
 
 ## Steps
 
@@ -36,10 +38,6 @@ The options below are the ones used in the video.
 3. Write evidence requirements that close the gaps, with a reason for each, such as "the app log records the real client address".
 4. Run version 2 (`portal_v2.py` with `nginx-v2.conf`), replay the scenario, and check every answer with `python3 investigate_v2.py`.
 5. Pick one more question the ticket could raise, and name the source that would answer it.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

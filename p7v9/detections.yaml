@@ -1,0 +1,43 @@
+# Detection inventory (lab). Each entry points at real evidence produced earlier in Stage 7.
+- id: DET-001
+  name: New or changed cron job (R1 v2) + R0 telemetry health
+  attack: [T1053.003]
+  depends: [auditd_running, cron_rules_loaded, filter_f2_cr3, store_reachable]
+  tests: {evidence: ../p7v5/out/evaluate-run3.txt, date: 2026-11-04, summary: "11 pass · 1 fail (accepted FP: touch) · 2 unknown (telemetry missing, caught by R0)"}
+  blind_spots: [systemd timers (T1053.006), cron jobs inside containers, events while auditd is down only in the kernel log]
+- id: R2
+  name: Brute force threshold (≥10 failures / 60 s / source)
+  attack: [T1110]
+  depends: [store_reachable, auth_failures_present, source_ip_populated]
+  tests: {evidence: ../p7v5/out/validate-r23.txt, date: 2026-11-04, summary: "B1-B4 4/4 as designed; B3 slow and B4 many sources are blind spots"}
+  blind_spots: [slow guessing (< 10/min), distributed guessing from many sources, password spraying]
+- id: R3
+  name: Takeover sequence (failures → success → data access)
+  attack: [T1110, T1078, T1213]
+  depends: [store_reachable, auth_failures_present, data_access_continuous]
+  tests: {evidence: ../p7v5/out/validate-r23.txt, date: 2026-11-04, summary: "S1-S4 4/4 as designed; S4 address change is a blind spot; 0 alerts if data_access is missing"}
+  blind_spots: [success from a different address, data_access not collected]
+- id: R4
+  name: Indicator match (P7-V2 alert-grade indicators)
+  attack: []
+  depends: [store_reachable, intel_fresh]
+  tests: {evidence: ../p7v4/out/rules-run2.txt, date: 2026-11-04, summary: "matched 2 indicators on real data; no labelled negative tests"}
+  blind_spots: [anything not in the feeds, indicators older than 30 days, DNS client unknown (resolver address)]
+- id: R5
+  name: Correlation R3 + R4 → critical
+  attack: [T1078]
+  depends: [store_reachable, data_access_continuous, intel_fresh]
+  tests: {evidence: ../p7v4/out/rules-run2.txt, date: 2026-11-04, summary: "1 alert on INC-0042; no negative tests"}
+  blind_spots: [inherits R3 and R4]
+- id: DET-004
+  name: Login success after failures (v6, client.ip)
+  attack: [T1110, T1078]
+  depends: [store_reachable, client_ip_field]
+  tests: {evidence: ../p7v6/out/tune-proxy.txt, date: 2026-11-04, summary: "T1-T4 3/4 (T4 accepted blind spot); noise 0/day on generated background"}
+  blind_spots: [failures and success from different addresses, password spraying]
+- id: DET-005
+  name: Login from an address unused for 30 days (proposed, HUNT-001)
+  attack: [T1078]
+  depends: []
+  tests: {evidence: ../p7v7/HUNT-001-record.md, date: 2026-11-04, summary: "not built: one hunt query only"}
+  blind_spots: [not built]

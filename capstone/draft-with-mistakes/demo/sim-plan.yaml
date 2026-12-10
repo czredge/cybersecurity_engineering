@@ -1,0 +1,10 @@
+# Authorised simulation plan (LAB). Stand-in approval.
+id: SIM-2026-015
+purpose: "capstone demonstration: a controlled attack against the post-Stage-9 lab, with the detection pipeline live; record what's detected, prevented, and missed"
+approved_by: Practice owner (system owner) [lab stand-in]
+status: approved
+window: {start: "2026-11-06T13:30:00-05:00", end: "2026-11-06T17:00:00-05:00"}
+attacker_stand_in: 127.0.0.66 (supplier key, extit-adm)
+test_keys: [AKIDLABTEST0015]
+markers: [SIM-2026-015, AKIDLABTEST0015, 127.0.0.66]
+cleanup: "remove the crontab and added key, re-enable the trail; everything listed in out/cleanup.txt"

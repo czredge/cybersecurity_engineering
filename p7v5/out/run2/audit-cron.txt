@@ -1,0 +1,236 @@
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.934:73) : proctitle=auditctl -w /etc/crontab -p wa -k cron_file 
+type=SYSCALL msg=audit(11/04/26 13:52:01.934:73) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7fff6aaebea0 a2=0x438 a3=0x0 items=0 ppid=500 pid=523 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.934:73) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.934:74) : proctitle=auditctl -w /etc/cron.d -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:01.934:74) : item=0 name=/etc/cron.d inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:01.934:74) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:01.934:74) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:01.934:74) : arch=x86_64 syscall=sendto success=yes exit=1076 a0=0x4 a1=0x7ffc268585d0 a2=0x434 a3=0x0 items=1 ppid=500 pid=525 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.934:74) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.938:75) : proctitle=auditctl -w /etc/cron.hourly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:01.938:75) : item=0 name=/etc/cron.hourly inode=860202 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:01.938:75) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:01.938:75) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:01.938:75) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7ffe9f581840 a2=0x43c a3=0x0 items=1 ppid=500 pid=527 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.938:75) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.942:76) : proctitle=auditctl -w /etc/cron.daily -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:01.942:76) : item=0 name=/etc/cron.daily inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:01.942:76) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:01.942:76) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:01.942:76) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7ffda5e01b60 a2=0x438 a3=0x0 items=1 ppid=500 pid=529 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.942:76) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.942:77) : proctitle=auditctl -w /etc/cron.weekly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:01.942:77) : item=0 name=/etc/cron.weekly inode=860207 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:01.942:77) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:01.942:77) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:01.942:77) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7fff1fa1f130 a2=0x43c a3=0x0 items=1 ppid=500 pid=531 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.942:77) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.946:78) : proctitle=auditctl -w /etc/cron.monthly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:01.946:78) : item=0 name=/etc/cron.monthly inode=860205 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:01.946:78) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:01.946:78) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:01.946:78) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7ffee5b2e6f0 a2=0x43c a3=0x0 items=1 ppid=500 pid=533 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.946:78) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:01.946:79) : proctitle=auditctl -w /var/spool/cron -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:01.946:79) : item=0 name=/var/spool/cron inode=804950 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:01.946:79) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:01.946:79) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:01.946:79) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7fff8e0cd4e0 a2=0x438 a3=0x0 items=1 ppid=500 pid=535 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:01.946:79) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:02.958:82) : proctitle=crontab - 
+type=PATH msg=audit(11/04/26 13:52:02.958:82) : item=1 name=crontabs/tmp.nNv4vn inode=805069 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:02.958:82) : item=0 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:02.958:82) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 13:52:02.958:82) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x55e39968d1c0 a2=O_RDWR|O_CREAT|O_EXCL a3=0x180 items=2 ppid=540 pid=542 auid=unset uid=alice gid=alice euid=alice suid=alice fsuid=alice egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:02.958:83) : proctitle=crontab - 
+type=PATH msg=audit(11/04/26 13:52:02.958:83) : item=0 name=(null) inode=805069 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:02.958:83) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 13:52:02.958:83) : arch=x86_64 syscall=fchmod success=yes exit=0 a0=0x3 a1=0600 a2=0x7f621cc02ee0 a3=0x55e3c523b5d0 items=1 ppid=540 pid=542 auid=unset uid=alice gid=alice euid=alice suid=alice fsuid=alice egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:02.958:84) : proctitle=crontab - 
+type=PATH msg=audit(11/04/26 13:52:02.958:84) : item=3 name=crontabs/alice inode=805069 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:02.958:84) : item=2 name=crontabs/tmp.nNv4vn inode=805069 dev=fe:00 mode=file,600 ouid=alice ogid=crontab rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:02.958:84) : item=1 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:02.958:84) : item=0 name=crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:02.958:84) : cwd=/var/spool/cron 
+type=SYSCALL msg=audit(11/04/26 13:52:02.958:84) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x55e39968d1c0 a1=0x7ffc573e3350 a2=0x0 a3=0xffffffff items=4 ppid=540 pid=542 auid=unset uid=alice gid=alice euid=alice suid=alice fsuid=alice egid=crontab sgid=crontab fsgid=crontab tty=(none) ses=unset comm=crontab exe=/usr/bin/crontab subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:04.970:87) : proctitle=sh -c printf '* * * * * root /bin/true # P7-V5-LAB\n' > /etc/cron.d/lab-p7v5 
+type=PATH msg=audit(11/04/26 13:52:04.970:87) : item=1 name=/etc/cron.d/lab-p7v5 inode=286436 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:04.970:87) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:04.970:87) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:04.970:87) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x5565515fe670 a2=O_WRONLY|O_CREAT|O_TRUNC a3=0x1b6 items=2 ppid=500 pid=555 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sh exe=/usr/bin/dash subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:06.998:88) : proctitle=python3 -c open('/etc/crontab','a').write('* * * * * root /bin/true # P7-V5-LAB\n') 
+type=PATH msg=audit(11/04/26 13:52:06.998:88) : item=0 name=/etc/crontab inode=466948 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:06.998:88) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:06.998:88) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7f4a81647770 a2=O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC a3=0x1b6 items=1 ppid=500 pid=568 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:09.026:89) : proctitle=python3 -c \012import os, pwd; p='/var/spool/cron/crontabs/bob'; open(p,'w').write('* * * * * /bin/true # P7-V5-LAB\n'); os.chown(p 
+type=PATH msg=audit(11/04/26 13:52:09.026:89) : item=1 name=/var/spool/cron/crontabs/bob inode=805070 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:09.026:89) : item=0 name=/var/spool/cron/crontabs/ inode=804951 dev=fe:00 mode=dir,sticky,730 ouid=root ogid=crontab rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:09.026:89) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:09.026:89) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7fb698aac190 a2=O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC a3=0x1b6 items=2 ppid=500 pid=581 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:09.026:90) : proctitle=python3 -c \012import os, pwd; p='/var/spool/cron/crontabs/bob'; open(p,'w').write('* * * * * /bin/true # P7-V5-LAB\n'); os.chown(p 
+type=PATH msg=audit(11/04/26 13:52:09.026:90) : item=0 name=/var/spool/cron/crontabs/bob inode=805070 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:09.026:90) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:09.026:90) : arch=x86_64 syscall=chown success=yes exit=0 a0=0x7fb698aae150 a1=bob a2=0xffffffff a3=0x3 items=1 ppid=500 pid=581 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=python3 exe=/usr/local/bin/python3.13 subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:11.046:91) : proctitle=mv /tmp/lab-p7v5-mv /etc/cron.d/lab-p7v5-mv 
+type=PATH msg=audit(11/04/26 13:52:11.046:91) : item=3 name=/etc/cron.d/lab-p7v5-mv inode=1204754 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:11.046:91) : item=2 name=/tmp/lab-p7v5-mv inode=1204754 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:11.046:91) : item=1 name=/tmp/ inode=20 dev=fe:00 mode=dir,sticky,777 ouid=nobody ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:11.046:91) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:11.046:91) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:11.046:91) : arch=x86_64 syscall=renameat2 success=yes exit=0 a0=AT_FDCWD a1=0x7ffea3f78e5d a2=AT_FDCWD a3=0x7ffea3f78e6e items=4 ppid=500 pid=594 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=mv exe=/usr/bin/mv subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:13.062:92) : proctitle=install -m 755 /tmp/lab-p7v5-hourly /etc/cron.hourly/lab-p7v5 
+type=PATH msg=audit(11/04/26 13:52:13.062:92) : item=1 name=/etc/cron.hourly/lab-p7v5 inode=862000 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:13.062:92) : item=0 name=/etc/cron.hourly/ inode=860202 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:13.062:92) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:13.062:92) : arch=x86_64 syscall=openat success=yes exit=4 a0=AT_FDCWD a1=0x7ffd0b462e62 a2=O_WRONLY|O_CREAT|O_EXCL a3=0x180 items=2 ppid=500 pid=608 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=install exe=/usr/bin/install subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:13.062:93) : proctitle=install -m 755 /tmp/lab-p7v5-hourly /etc/cron.hourly/lab-p7v5 
+type=PATH msg=audit(11/04/26 13:52:13.062:93) : item=0 name=(null) inode=862000 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:13.062:93) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:13.062:93) : arch=x86_64 syscall=fsetxattr success=yes exit=0 a0=0x4 a1=0x7fa4c079c000 a2=0x560fa87f0a60 a3=0x1c items=1 ppid=500 pid=608 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=install exe=/usr/bin/install subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:13.062:94) : proctitle=install -m 755 /tmp/lab-p7v5-hourly /etc/cron.hourly/lab-p7v5 
+type=PATH msg=audit(11/04/26 13:52:13.062:94) : item=0 name=/etc/cron.hourly/lab-p7v5 inode=862000 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:13.062:94) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:13.062:94) : arch=x86_64 syscall=fchmodat success=yes exit=0 a0=AT_FDCWD a1=0x7ffd0b462e62 a2=0755 a3=0x560fa87f1330 items=1 ppid=500 pid=608 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=install exe=/usr/bin/install subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:15.074:95) : proctitle=ln /tmp/lab-p7v5-ln /etc/cron.d/lab-p7v5-ln 
+type=PATH msg=audit(11/04/26 13:52:15.074:95) : item=2 name=/etc/cron.d/lab-p7v5-ln inode=1204759 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:15.074:95) : item=1 name=/tmp/lab-p7v5-ln inode=1204759 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:15.074:95) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:15.074:95) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:15.074:95) : arch=x86_64 syscall=linkat success=yes exit=0 a0=AT_FDCWD a1=0x7ffca7013e5d a2=AT_FDCWD a3=0x7ffca7013e6e items=3 ppid=500 pid=622 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=ln exe=/usr/bin/ln subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:17.086:96) : proctitle=ln -s /tmp/lab-p7v5-sym /etc/cron.d/lab-p7v5-sym 
+type=PATH msg=audit(11/04/26 13:52:17.086:96) : item=2 name=/etc/cron.d/lab-p7v5-sym inode=285332 dev=fe:00 mode=link,777 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:17.086:96) : item=1 name=/tmp/lab-p7v5-sym nametype=UNKNOWN cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:17.086:96) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:17.086:96) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:17.086:96) : arch=x86_64 syscall=symlinkat success=yes exit=0 a0=0x7ffe90437e5b a1=0xffffff9c a2=0x7ffe90437e6d a3=0x559d108c2303 items=3 ppid=500 pid=635 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=ln exe=/usr/bin/ln subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:19.098:97) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 13:52:19.098:97) : item=1 name=/etc/cron.d/sed6ZnxSD inode=5685254 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:19.098:97) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:19.098:97) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:19.098:97) : arch=x86_64 syscall=openat success=yes exit=4 a0=AT_FDCWD a1=0x55f3e6b43f00 a2=O_RDWR|O_CREAT|O_EXCL a3=0x180 items=2 ppid=500 pid=648 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:19.098:98) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 13:52:19.098:98) : item=0 name=(null) inode=5685254 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:19.098:98) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:19.098:98) : arch=x86_64 syscall=fchown success=yes exit=0 a0=0x4 a1=0x0 a2=0x0 a3=0x1 items=1 ppid=500 pid=648 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:19.098:99) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 13:52:19.098:99) : item=0 name=(null) inode=5685254 dev=fe:00 mode=file,600 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:19.098:99) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:19.098:99) : arch=x86_64 syscall=fsetxattr success=yes exit=0 a0=0x4 a1=0x7f8ac5d76000 a2=0x55f3e6b43d80 a3=0x1c items=1 ppid=500 pid=648 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:19.098:100) : proctitle=sed -i s/^\(.*\)$/\1/ /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 13:52:19.098:100) : item=4 name=/etc/cron.d/vet-backup inode=5685254 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:19.098:100) : item=3 name=/etc/cron.d/vet-backup inode=5685251 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:19.098:100) : item=2 name=/etc/cron.d/sed6ZnxSD inode=5685254 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:19.098:100) : item=1 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(11/04/26 13:52:19.098:100) : item=0 name=/etc/cron.d/ inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:19.098:100) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:19.098:100) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x55f3e6b43f00 a1=0x7ffca2003e6d a2=0x55f6b98a2a64 a3=0x55f3e6b44100 items=5 ppid=500 pid=648 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=sed exe=/usr/bin/sed subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:23.126:105) : proctitle=touch /etc/cron.d/vet-backup 
+type=PATH msg=audit(11/04/26 13:52:23.126:105) : item=0 name=/etc/cron.d/vet-backup inode=5685254 dev=fe:00 mode=file,644 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:23.126:105) : cwd=/home/claude/p7v5/lab 
+type=SYSCALL msg=audit(11/04/26 13:52:23.126:105) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7fff81e2ee69 a2=O_WRONLY|O_CREAT|O_NOCTTY|O_NONBLOCK a3=0x1b6 items=1 ppid=500 pid=676 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=touch exe=/usr/bin/touch subj=kernel key=cron_file 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.150:106) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.150:106) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.150:106) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x3 a1=0x7ffc7e30c760 a2=0x438 a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.150:106) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.166:107) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.166:107) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.166:107) : arch=x86_64 syscall=sendto success=yes exit=1076 a0=0x3 a1=0x7ffc7e30c760 a2=0x434 a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.166:107) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.178:108) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.178:108) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.178:108) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x3 a1=0x7ffc7e30c760 a2=0x43c a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.178:108) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.194:109) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.194:109) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.194:109) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x3 a1=0x7ffc7e30c760 a2=0x438 a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.194:109) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.234:110) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.234:110) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.234:110) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x3 a1=0x7ffc7e30c760 a2=0x43c a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.234:110) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.250:111) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.250:111) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.250:111) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x3 a1=0x7ffc7e30c760 a2=0x43c a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.250:111) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:27.274:112) : proctitle=auditctl -D 
+type=SOCKADDR msg=audit(11/04/26 13:52:27.274:112) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:27.274:112) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x3 a1=0x7ffc7e30c760 a2=0x438 a3=0x0 items=0 ppid=500 pid=702 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:27.274:112) : auid=unset ses=unset subj=kernel op=remove_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.298:113) : proctitle=auditctl -w /etc/crontab -p wa -k cron_file 
+type=SYSCALL msg=audit(11/04/26 13:52:29.298:113) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7ffff6e74480 a2=0x438 a3=0x0 items=0 ppid=500 pid=721 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.298:113) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.298:114) : proctitle=auditctl -w /etc/cron.d -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:29.298:114) : item=0 name=/etc/cron.d inode=285331 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:29.298:114) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:29.298:114) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:29.298:114) : arch=x86_64 syscall=sendto success=yes exit=1076 a0=0x4 a1=0x7ffff4c560d0 a2=0x434 a3=0x0 items=1 ppid=500 pid=723 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.298:114) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.298:115) : proctitle=auditctl -w /etc/cron.hourly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:29.298:115) : item=0 name=/etc/cron.hourly inode=860202 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:29.298:115) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:29.298:115) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:29.298:115) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7ffcc80ee470 a2=0x43c a3=0x0 items=1 ppid=500 pid=725 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.298:115) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.302:116) : proctitle=auditctl -w /etc/cron.daily -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:29.302:116) : item=0 name=/etc/cron.daily inode=321357 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:29.302:116) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:29.302:116) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:29.302:116) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7ffc22e74a10 a2=0x438 a3=0x0 items=1 ppid=500 pid=727 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.302:116) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.302:117) : proctitle=auditctl -w /etc/cron.weekly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:29.302:117) : item=0 name=/etc/cron.weekly inode=860207 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:29.302:117) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:29.302:117) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:29.302:117) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7ffdfdf17090 a2=0x43c a3=0x0 items=1 ppid=500 pid=729 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.302:117) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.306:118) : proctitle=auditctl -w /etc/cron.monthly -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:29.306:118) : item=0 name=/etc/cron.monthly inode=860205 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:29.306:118) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:29.306:118) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:29.306:118) : arch=x86_64 syscall=sendto success=yes exit=1084 a0=0x4 a1=0x7ffe6a8a6220 a2=0x43c a3=0x0 items=1 ppid=500 pid=731 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.306:118) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 
+----
+type=PROCTITLE msg=audit(11/04/26 13:52:29.306:119) : proctitle=auditctl -w /var/spool/cron -p wa -k cron_file 
+type=PATH msg=audit(11/04/26 13:52:29.306:119) : item=0 name=/var/spool/cron inode=804950 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/04/26 13:52:29.306:119) : cwd=/home/claude/p7v5/lab 
+type=SOCKADDR msg=audit(11/04/26 13:52:29.306:119) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/04/26 13:52:29.306:119) : arch=x86_64 syscall=sendto success=yes exit=1080 a0=0x4 a1=0x7ffc62edbdb0 a2=0x438 a3=0x0 items=1 ppid=500 pid=733 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/04/26 13:52:29.306:119) : auid=unset ses=unset subj=kernel op=add_rule key=cron_file list=exit res=yes 

@@ -1,0 +1,12 @@
+id,risk,assets,L,I,treatment,accepted_by,source
+K1,clinic server loss (ransomware or failure) stops clinical work for more than 2 h,A1 A2 A6,3,5,treat,,N5 BIA P2; P4 R1
+K2,treatment notes lost in a restore (24 h backup gap),A1,3,4,treat,,N8 BIA P2
+K3,client data taken through an admin or supplier account,A3 A7,3,5,treat,,N1 N9; INC-0043; SIM-2026-013
+K4,booking outage longer than a day after launch,A4,2,3,treat,,N3 N14 BIA P1
+K5,card data exposed through online deposits,A4,2,5,treat,,N6 N14
+K6,assistant shows one client another client's details,A8 A3,3,4,treat,,N11
+K7,assistant gives dosage advice that harms an animal,A8,2,4,treat,,N11
+K8,controlled drug register altered or wrong without anyone noticing,A2,2,4,treat,,N13
+K9,reminder SMS outage,A9,2,1,accept,Practice manager,BIA P4
+K10,Eastgate opens with weaker controls than the other clinics,A1 A3 A4 A7,3,4,treat,,N14
+K11,backups deleted or encrypted together with the server,A6,3,5,treat,,P4 residual (repo on the same host); N10

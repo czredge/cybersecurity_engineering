@@ -1,0 +1,8 @@
+# gateway.yaml: the destination. Receives OTLP and writes each record to out.json.
+receivers:
+  otlp: {protocols: {grpc: {endpoint: 127.0.0.1:4417}}}
+exporters:
+  file: {path: /home/student/labs/cybersecurity_engineering/p5v6/run/out.json, append: true}   # default append: false truncates on restart
+service:
+  pipelines: {logs: {receivers: [otlp], exporters: [file]}}
+  telemetry: {logs: {level: warn}, metrics: {level: none}}

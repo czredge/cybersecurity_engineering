@@ -1,0 +1,18 @@
+budget $18,000/yr
+
+scenario                        labour  coverage    year 1   year 2+  REQ-06 met  response
+A business hours                12,426         0    29,081    16,566        31%   mean wait 827 min, worst 62 h
+B supplier 24/7 on-call         12,426    14,400    43,481    30,966       100%   SLA 30 min
+C managed detection (MDR)        9,956     9,600    36,211    23,696       100%   provider SLA (assumed 15 min)
+
+labour detail (scenario B):
+  triage             $  2,470
+  incidents          $  3,040
+  restore tests      $  1,140
+  clinic drills      $  1,140
+  tuning             $  2,280
+  change validation  $  1,710
+  access reviews     $    152
+  verify review      $    494
+
+over budget:  A: year 1 +11,081, year 2 -1,434  B: year 1 +25,481, year 2 +12,966  C: year 1 +18,211, year 2 +5,696

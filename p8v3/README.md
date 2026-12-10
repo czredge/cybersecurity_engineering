@@ -16,13 +16,19 @@ Your P8-V2 timeline and evidence. Time: about 75 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `evidence.py`
-- `INC-0043.yaml`
 - `case_check.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `change_records.csv`
+- `evidence/` (7 files)
+- `evidence-register.csv`
+- `evidence.py`
+- `INC-0043.md`
+- `INC-0043.yaml`
+- `out/` (10 files)
+- `parse_audit.py`
+- `r1.py`
+- `render_case.py`
 
 ## Steps
 
@@ -34,11 +40,29 @@ The options below are the ones used in the video.
 4. Name an incident lead and owners, and give every action an owner, a due time in UTC, and a status.
 5. Escalate every trigger the record states, with a time and a decision.
 6. Write the handover: the state in one line, the next three actions, open questions, and current risks.
-7. Check the record: `python3 case_check.py`.
+7. Check the record: `python3 case_check.py INC-0043.yaml`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Turn the P8-V2 investigation into a complete incident record, INC-0043.
+
+```bash
+python3 evidence.py register     # hash + read-only copies of the P8-V2 collected/ files → evidence-register.csv, evidence/
+python3 evidence.py verify       # re-hash against the register
+python3 evidence.py reexport     # export cred_read audit records again and compare (2 new records: our own investigation)
+python3 case_check.py INC-0043.yaml
+python3 render_case.py INC-0043.yaml > INC-0043.md
+```
+
+- `INC-0043.yaml`: the record (source of truth). `INC-0043.md`: the readable version. `case-template.yaml`: blank.
+- `out/INC-0043-draft1.yaml` + `out/case-check-run1.txt`: the first draft scored 11/13.
+  - Two times were unquoted, so YAML turned them into datetime objects, not the stated UTC strings.
+  - There was no escalation for "audit logging disabled" or "credentials stolen", although the record itself names both.
+  - Run 2 scored 13/13.
+- `r1.py` + `parse_audit.py` (from P7-V5): DET-001 run over the collected cron audit export gives the alert that opens the case (vetadmin crontab, 21:00:03Z). The lab runs rules over exports, not live, so "raised" is when that run happened.
+- `case_check.py` needs `ausearch` and the lab audit log for the investigator-activity check.
+
+LAB: a simulated compromise (SIM-2026-012). Roles marked "(lab stand-in)" are not real people. All keys, names and data are fictional.
 
 ## You're done when
 

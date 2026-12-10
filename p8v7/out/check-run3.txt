@@ -1,0 +1,22 @@
+PASS  [tech] states it is a lab exercise
+PASS  [tech] status matches the record (recovered)
+PASS  [tech] no claims beyond the evidence (record has unknowns, F4 medium, a cloud blind period)
+PASS  [tech] open risks from the record are stated
+PASS  [tech] unknowns stated
+PASS  [mgmt] states it is a lab exercise
+PASS  [mgmt] status matches the record (recovered)
+PASS  [mgmt] no claims beyond the evidence (record has unknowns, F4 medium, a cloud blind period)
+PASS  [mgmt] open risks from the record are stated
+PASS  [mgmt] unknowns stated
+PASS  [record] handover next_actions name only open actions
+PASS  [tech] every hh:mm:ss in the update is in the record (6)
+PASS  [tech] evidence IDs cited, all in E01–E07
+PASS  [tech] action statuses match the record; every open action listed
+PASS  [tech] findings with confidence; indicators listed
+PASS  [mgmt] no security jargon, file names, addresses or IDs
+PASS  [mgmt] readable: average sentence ≤ 20 words (11.5), none over 30
+PASS  [mgmt] says what it needs from the reader: decision, owner, deadline
+PASS  [mgmt] business impact section, next update time and contact
+PASS  [mgmt] local times and durations match the record
+
+20/20 checks passed

@@ -1,0 +1,6 @@
+11:38:07 start: 1200 events at 20/s
+11:38:22 gateway DOWN
+11:38:32 agent stopped (as in a reboot)
+11:38:37 agent started again
+11:38:52 gateway UP
+11:39:25 done

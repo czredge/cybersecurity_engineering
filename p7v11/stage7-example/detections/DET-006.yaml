@@ -1,0 +1,39 @@
+id: DET-006
+name: Login or DNS match on assessed threat-intel indicators
+type: indicator
+version: 1
+status: ACTIVE (lab); each indicator expires 30 days after it was last seen
+purpose: Alert on known-bad addresses and domains that the P7-V2 assessment rated alert-grade.
+scenario: An address or domain reported by trusted feeds (clinicsec-isac, vendorx, community-blocklist) appears in our logs.
+protected_assets: [vetapp01, vetsrv01, clinic DNS]
+attack:
+  - {id: T1110, rationale: "198.51.100.23 was reported for credential guessing against clinics"}
+  - {id: T1071.004, rationale: "exfil.example was reported as a DNS exfiltration zone"}
+telemetry:
+  sources: [logs_auth (source.ip), logs_dns (dns.question.name), intel-assessment.csv (P7-V2)]
+  fields: [source.ip, dns.question.name, "@timestamp"]
+  freshness: logs within 60 s; intel re-assessed daily; indicator in force only if last seen ≤ 30 days
+  health_check: coverage.py intel_fresh (indicator ages)
+logic: Exact IP match; domain match on the name or any subdomain; only indicators with decision=alert and age ≤ 30 days.
+assumptions: [feeds are timely and accurate; the DNS log shows the client (it shows the resolver)]
+tests:
+  positive:
+    - {id: C1, case: INC-0042 real (198.51.100.23), result: pass, evidence: tests/compare-2026-11-04.txt}
+    - {id: C3, case: feed address logs in first try, result: pass, evidence: tests/compare-2026-11-04.txt}
+    - {id: C2, case: same attack from an address in no feed, result: blind spot (indicator-only), evidence: tests/compare-2026-11-04.txt}
+  negative:
+    - {id: C4, case: staff typo from a clinic PC, result: pass, evidence: tests/compare-2026-11-04.txt}
+false_positives: [our own Stage 5 test used exfil.example (HUNT-001) → reserved test domain needed]
+exclusions: []
+blind_spots: [anything not in the feeds (C2), indicators older than 30 days (all four expire by 2026-12-05, compare-2026-12-05), DNS client unknown]
+severity: medium
+severity_rationale: Reputation alone isn't proof; raised to critical when a behaviour detection fires on the same source (correlation).
+investigation: [which feed and confidence, what the source did (pivot), other clinics reporting it, share back]
+owner: Security (ExampleVet)
+review_date: 2027-05-01
+maintenance_triggers: [feed added or removed, assessment rule change, a false match on our own systems]
+cost:
+  - "intel handling: daily re-assessment ≈ 15 min [assumed]"
+  - "run: exact matches, negligible [estimated]"
+usefulness:
+  - "2 matches on 2026-11-03: 1 true positive (198.51.100.23), 1 lab-test artefact (exfil.example) [measured, P7-V9]"

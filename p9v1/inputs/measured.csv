@@ -1,0 +1,9 @@
+capability,value,unit,label,source
+clinical_restore_time,45,min,estimated,N10 IT supplier (production share ~40 GB); lab full restore of 81 files took 1.0 s [measured] (P4 recovery.md)
+clinical_rpo,1440,min,measured,nightly backup at 01:30 (P2 backup-policy.md; P4 recovery.md)
+invoice_rpo,1440,min,measured,same nightly backup
+booking_restore_time,5,min,estimated,redeploy by digest (P4 recovery.md); not yet drilled
+detect_unapproved_access,220,min,measured,INC-0043 TTD 3h40m01s (lab: detection ran over exports; P8 metrics.md)
+backup_delete_protection,0,bool,measured,P4 residual: backup repo on the same host; no append-only copy yet
+admin_mfa_all_accounts,0,bool,measured,TOTP on the bastion (P4); lab sshd on vetsrv01 has UsePAM no, so no second factor there (p5v2/sshd_config)
+privacy_informed,5,min,measured,INC-0043: Privacy lead escalated at 00:45Z, 5 min after the alert (P8 case record)

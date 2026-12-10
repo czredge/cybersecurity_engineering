@@ -1,0 +1,9 @@
+-- Q6 v2  Scope. v1 counted 10 alice events after the burst: all were the lab's generated background history
+
+                        check_                         | result 
+-------------------------------------------------------+--------
+ accounts tried from 198.51.100.23                     | alice
+ alice events after 09:56:46                           | 0
+ searches with a user-agent other than python-requests | 0
+(3 rows)
+

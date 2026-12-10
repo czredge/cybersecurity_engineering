@@ -1,0 +1,9 @@
+step,procedure,technique,tactic,evidence
+1,email with invoice.zip attachment sent to the front desk,T1566.001,Initial Access,observed
+2,receptionist double-clicks invoice.js inside the zip,T1204.002,Execution,observed
+3,invoice.js runs under Windows Script Host,T1059.007,Execution,assumed
+4,encryptor downloaded over HTTPS,T1105,Command and Control,assumed
+5,share drive \\clinic-fs\share enumerated,T1135,Discovery,assumed
+6,files on the share encrypted to *.age; READ_ME.txt left,T1486,Impact,observed
+7,attempt to delete or encrypt backups,T1490,Impact,unknown
+8,client files uploaded to cloud storage before encryption,T1567.002,Exfiltration,unknown

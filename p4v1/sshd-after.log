@@ -1,0 +1,51 @@
+Connection from 127.0.0.1 port 35328 on 127.0.0.1 port 2222 rdomain ""
+User clinicadmin from 127.0.0.1 not allowed because none of user's groups are listed in AllowGroups
+Connection closed by invalid user clinicadmin 127.0.0.1 port 35328 [preauth]
+Connection from 127.0.0.1 port 35340 on 127.0.0.1 port 2222 rdomain ""
+User dana from 127.0.0.1 not allowed because none of user's groups are listed in AllowGroups
+Connection closed by invalid user dana 127.0.0.1 port 35340 [preauth]
+Connection from 127.0.0.1 port 35356 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg found at /home/extit-adm/.ssh/authorized_keys:1
+Postponed publickey for extit-adm from 127.0.0.1 port 35356 ssh2 [preauth]
+Accepted key ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg found at /home/extit-adm/.ssh/authorized_keys:1
+Partial publickey for extit-adm from 127.0.0.1 port 35356 ssh2: ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg
+Connection closed by authenticating user extit-adm 127.0.0.1 port 35356 [preauth]
+Connection from 127.0.0.1 port 35366 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg found at /home/extit-adm/.ssh/authorized_keys:1
+Postponed publickey for extit-adm from 127.0.0.1 port 35366 ssh2 [preauth]
+Accepted key ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg found at /home/extit-adm/.ssh/authorized_keys:1
+Partial publickey for extit-adm from 127.0.0.1 port 35366 ssh2: ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg
+Postponed keyboard-interactive for extit-adm from 127.0.0.1 port 35366 ssh2 [preauth]
+PAM: Authentication failure for extit-adm from 127.0.0.1
+Failed keyboard-interactive/pam for extit-adm from 127.0.0.1 port 35366 ssh2
+Connection closed by authenticating user extit-adm 127.0.0.1 port 35366 [preauth]
+Connection from 127.0.0.1 port 35368 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg found at /home/extit-adm/.ssh/authorized_keys:1
+Postponed publickey for extit-adm from 127.0.0.1 port 35368 ssh2 [preauth]
+Accepted key ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg found at /home/extit-adm/.ssh/authorized_keys:1
+Partial publickey for extit-adm from 127.0.0.1 port 35368 ssh2: ED25519 SHA256:gggoER2IiZXY9v6QTiMRnaPBTR0e/w/oeZeu84CCMLg
+Postponed keyboard-interactive for extit-adm from 127.0.0.1 port 35368 ssh2 [preauth]
+Postponed keyboard-interactive/pam for extit-adm from 127.0.0.1 port 35368 ssh2 [preauth]
+Accepted keyboard-interactive/pam for extit-adm from 127.0.0.1 port 35368 ssh2
+User child is on pid 2760
+Starting session: command for extit-adm from 127.0.0.1 port 35368 id 0
+Received disconnect from 127.0.0.1 port 35368:11: disconnected by user
+Disconnected from user extit-adm 127.0.0.1 port 35368
+Connection from 127.0.0.1 port 35372 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:aMX8G/fyXaMQU2REi8JWJ4vGSu0X3qmSz2VrKxLIREA found at /home/backupsvc/.ssh/authorized_keys:1
+Postponed publickey for backupsvc from 127.0.0.1 port 35372 ssh2 [preauth]
+Accepted key ED25519 SHA256:aMX8G/fyXaMQU2REi8JWJ4vGSu0X3qmSz2VrKxLIREA found at /home/backupsvc/.ssh/authorized_keys:1
+Accepted publickey for backupsvc from 127.0.0.1 port 35372 ssh2: ED25519 SHA256:aMX8G/fyXaMQU2REi8JWJ4vGSu0X3qmSz2VrKxLIREA
+User child is on pid 2794
+Starting session: forced-command (key-option) '/usr/local/bin/lab-backup-export' for backupsvc from 127.0.0.1 port 35372 id 0
+Received disconnect from 127.0.0.1 port 35372:11: disconnected by user
+Disconnected from user backupsvc 127.0.0.1 port 35372
+Connection from 127.0.0.1 port 35388 on 127.0.0.1 port 2222 rdomain ""
+Accepted key ED25519 SHA256:aMX8G/fyXaMQU2REi8JWJ4vGSu0X3qmSz2VrKxLIREA found at /home/backupsvc/.ssh/authorized_keys:1
+Postponed publickey for backupsvc from 127.0.0.1 port 35388 ssh2 [preauth]
+Accepted key ED25519 SHA256:aMX8G/fyXaMQU2REi8JWJ4vGSu0X3qmSz2VrKxLIREA found at /home/backupsvc/.ssh/authorized_keys:1
+Accepted publickey for backupsvc from 127.0.0.1 port 35388 ssh2: ED25519 SHA256:aMX8G/fyXaMQU2REi8JWJ4vGSu0X3qmSz2VrKxLIREA
+User child is on pid 2815
+Starting session: forced-command (key-option) '/usr/local/bin/lab-backup-export' for backupsvc from 127.0.0.1 port 35388 id 0
+Received disconnect from 127.0.0.1 port 35388:11: disconnected by user
+Disconnected from user backupsvc 127.0.0.1 port 35388

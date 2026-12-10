@@ -16,13 +16,20 @@ A disposable lab VM with Docker and cosign. Time: about 90 minutes, including th
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `base/` (1 file)
+- `booking/` (9 files)
 - `check_container.sh`
-- `sock_demo.py`
+- `ci/` (1 file)
+- `container-worksheet.md`
 - `deploy.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `Dockerfile`
+- `Dockerfile.before`
+- `gitleaks-examplevet.toml`
+- `outputs/` (6 files)
+- `registry.yml`
+- `sock_demo.py`
 
 ## Steps
 
@@ -40,10 +47,6 @@ bash check_container.sh booking-mini:before
 4. Write your own Dockerfile and run options until all twelve checks pass: copy only what's needed, pin the base by digest, run as a non-root user, use a read-only root file system, drop all capabilities, and set limits.
 5. Push it to the registry, sign it with cosign, and deploy it by digest with `deploy.sh`. Then try to deploy an unsigned image; it must be refused.
 6. Read the workflow file, and write down who can push, who can sign, and who can deploy.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

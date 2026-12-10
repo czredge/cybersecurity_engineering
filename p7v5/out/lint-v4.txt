@@ -1,0 +1,16 @@
+PASS  record: every field of the required detection record is filled
+PASS  ATT&CK: techniques valid in v20.0, each with a rationale
+PASS  assets: every protected asset is in the asset inventory
+PASS  telemetry: auditd.file is a collected source in the Stage 5 plan
+PASS  telemetry: auditd.file provides every required field (mapping or parser output)
+PASS  telemetry: the schema mapping documents every required field
+PASS  telemetry: the audit rules actually watch every required path
+OPEN  filters: no adopted filter drops evidence this detection or its investigation needs
+      agent-filter-v2.yaml drops USER_START/USER_END records for cron (Stage 5 filter F2): the job's execution evidence
+      -> CR-3 (Security, due 2026-11-25): re-test Stage 5 filter F2 against DET-001; F2 drops cron PAM sessions (the job's execution
+PASS  expected benign behaviour measured, with evidence
+PASS  tests: ≥ 3 positive procedures and ≥ 2 negative cases planned
+PASS  maintenance: review date in the next 12 months; triggers listed
+
+10/11 pass · 1 open (change request) · 0 fail · DET-001 v4
+verdict: not ready: blocked by open change requests

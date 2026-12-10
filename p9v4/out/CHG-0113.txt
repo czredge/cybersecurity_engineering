@@ -1,0 +1,4 @@
+ALTER SYSTEM
+t
+%m [%p] 
+%m [%p] user=%u db=%d 

@@ -1,0 +1,4 @@
+DRIFT  sshd.passwordauthentication: no  →  yes
+DRIFT  sshd.drop-ins: 50-lab-harden.conf  →  10-debug.conf 50-lab-harden.conf
+
+17 settings checked, 2 drifted

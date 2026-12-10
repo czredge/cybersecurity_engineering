@@ -1,0 +1,2 @@
+     47 Exporting failed. Rejecting data.	
+     24 Exporting failed. Will retry the request after interval.	

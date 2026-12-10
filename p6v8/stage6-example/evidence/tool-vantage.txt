@@ -1,0 +1,10 @@
+test action                           endpoint (auditd)                           network (packet capture)                      logs / API                              firewall (nftables)       
+UC1 admin login not via bastion       —                                           TCP 127.0.0.77 → :2222, encrypted: no user    sshd: vetadmin from 127.0.0.77 + key    —                         
+UC2 backup history deleted            exec: restic forget --keep-last 1 --prune   —                                             —                                       —                         
+UC3 one account reads every folder    open: 5 folders · uid=alice                 —                                             —                                       —                         
+UC4 data encoded in DNS queries       —                                           4 queries *.exfil.example · src 127.0.0.1     dnsmasq: 4 queries logged               —                         
+UC5 service account egress (vetsvc)   connect: vetsvc curl → 198.51.100.10:443    nothing: dropped before the wire              —                                       DROP logged ×2 (blocked)  
+UC5b person's account egress (alice)  connect: alice curl → 198.51.100.11:443     TLS → 198.51.100.11, 517 B out · no user      —                                       not covered: allowed out  
+UC6 cloud audit logging stopped       —                                           —                                             cloud API: StartLogging, StopLogging    —                         
+
+seen by: endpoint 4/7 · network 3/7 · logs/API 3/7 · firewall 1/7 · any vantage 7/7

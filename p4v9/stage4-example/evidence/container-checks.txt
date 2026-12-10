@@ -1,0 +1,14 @@
+PASS  I1 no secrets in image files             none found
+PASS  I2 no secrets in image config (ENV)      none
+PASS  I3 no .git directory in the image        absent
+PASS  I4 OS: no pending security updates       0 package(s) with security updates
+PASS  I5 Python dependencies audited           No known vulnerabilities found
+PASS  I6 signature verifies (cosign)           The cosign claims were validated
+PASS  R1 runs as non-root                      uid 10001
+PASS  R2 not privileged                        Privileged=false
+PASS  R3 no Docker socket mounted              mounts: /etc/booking-mini/container.env 
+PASS  R4 caps dropped, no-new-privs, read-only CapDrop=[ALL] SecurityOpt=[no-new-privileges] ReadonlyRootfs=true
+PASS  R5 published on loopback only            127.0.0.1:5002 
+PASS  R6 no secrets in docker inspect          none
+
+12 passed, 0 failed

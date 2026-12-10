@@ -1,0 +1,19 @@
+== before
+PASS admin key from 127.0.0.10 (admin workstation): accepted
+FAIL admin key from 127.0.0.78 (not approved): accepted
+FAIL no from= restriction
+exit 1
+== before the fix (start.sh unchanged)
+FAIL C1 missing after restart
+FAIL 0 C1 rules
+FAIL 0 rules after second start
+PASS sshd reachable from the admin side (127.0.0.1)
+FAIL 127.0.0.77 not dropped
+exit 1
+== after CHG-0109
+PASS C1 present after restart
+PASS exactly one C1 rule
+PASS still one rule after a second start
+PASS sshd reachable from the admin side (127.0.0.1)
+PASS connection from 127.0.0.77 dropped
+exit 0

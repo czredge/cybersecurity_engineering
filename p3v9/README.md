@@ -16,12 +16,11 @@ Your lab VM, and the ATT&CK data file (the kit's README shows how to download it
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `attack_map.py`
+- `mapping-draft.csv`
 - `mapping.csv`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -34,9 +33,55 @@ The options below are the ones used in the video.
 5. Check it: `python3 attack_map.py mapping.csv`. Fix what it flags, such as revoked IDs or a technique under the wrong tactic.
 6. Record the ATT&CK version, and write one sentence: which step would you most want to detect, and why?
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+### Get the data (once, about 55 MB)
+
+```bash
+mkdir -p data
+curl -L -o data/enterprise-attack.json \
+  https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+```
+
+The video used **Enterprise ATT&CK v20.0 (2026-10-13)**. `attack_map.py` prints the version it loaded; write it in your mapping. To pin a version, download the versioned file from the same repository (for example `enterprise-attack/enterprise-attack-20.0.json`) instead.
+
+### Check a mapping
+
+```bash
+python3 attack_map.py mapping-draft.csv   # 3 problems, exit code 1
+python3 attack_map.py mapping.csv         # 8 mapped, 0 problems
+```
+
+It flags IDs that don't exist (UNKNOWN), IDs that were replaced (REVOKED, with the replacement), and a tactic the technique isn't under (TACTIC). It doesn't judge whether the technique fits your procedure. That's your job.
+
+### CSV columns
+
+| column | meaning |
+|---|---|
+| step | order in the scenario |
+| procedure | what happened, in plain words, specific to this attack |
+| technique | ATT&CK ID, e.g. T1566.001 |
+| tactic | the tactic name it serves in this step, e.g. Initial Access |
+| evidence | `observed` (we have logs or artifacts), `assumed` (likely, not seen), `unknown` (we couldn't tell) |
+
+### Your task
+
+1. Pick a scenario (below) or use the ransomware one in `mapping.csv`.
+2. Write 5–8 steps as procedures first, before looking up any IDs.
+3. Find a technique and tactic for each step on attack.mitre.org.
+4. Mark the evidence honestly.
+5. Run `attack_map.py`, fix what it flags, and record the version.
+6. One sentence: which step would you most want to detect, and why?
+
+### Scenarios
+
+- **Ransomware Monday (P3-V7):** the one in the video.
+- **Stolen contractor password:** the IT contractor's password is reused from a breached site; someone logs in over the clinic VPN at 03:00, adds a new admin account, copies the client database and leaves.
+- **Booking app flaw (P3-V6):** someone finds the booking app's predictable appointment IDs, scripts requests to read other clients' appointments, and posts some of them online.
+
+### Remember
+
+A mapping documents a relationship. It doesn't prove a detection works, and a technique "mapped" isn't a technique covered. Use fictional or lab data only.
 
 ## You're done when
 

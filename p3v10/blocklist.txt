@@ -1,0 +1,2 @@
+# known-bad hashes (ExampleVet threat feed, fictional)
+46a18a566891e100c3e3cbe0b625a75b4204aa046f0c9168c7c134210f450869

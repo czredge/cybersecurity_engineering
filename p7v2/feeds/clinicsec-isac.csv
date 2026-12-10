@@ -1,0 +1,9 @@
+# ClinicSec ISAC (FICTIONAL sharing community for this course) · export 2026-11-04 · TLP:AMBER+STRICT
+indicator,type,first_seen,last_seen,confidence,tlp,description
+198.51.100.23,ipv4,2026-11-03,2026-11-03,85,amber+strict,credential stuffing against veterinary booking portals; python-requests client; 3 member clinics
+198.51.100.24,ipv4,2026-11-02,2026-11-03,80,amber+strict,same infrastructure as 198.51.100.23 (shared hosting provider AS64500)
+203.0.113.77,ipv4,2026-05-10,2026-05-11,70,amber,SSH brute force; not seen since May
+portal-login.examplevet-support.example,domain,2026-10-28,2026-11-02,75,amber+strict,phishing page imitating clinic booking logins
+pay-examplevet.example,domain,2026-10-30,2026-11-01,60,amber,lookalike payment page reported by one member
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,sha256,2026-09-01,2026-09-01,40,green,attachment hash from a phishing email (see note)
+203.0.113.300,ipv4,2026-10-01,2026-10-02,50,amber,scanner seen by two members

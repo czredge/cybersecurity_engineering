@@ -1,0 +1,8 @@
+PASS  UC1 admin login not via bastion    sshd log               user=vetadmin src=127.0.0.77 key=ED25519 SHA256:fHlRgNTQwamzB…
+FAIL  UC2 backup deleted off-schedule    auditd (exec)          no exec record
+FAIL  UC3 one account reads all folders  auditd (file read)     no file-read records
+FAIL  UC4 data encoded in DNS            resolver query log     no query records
+FAIL  UC5 egress outside allow-list      firewall log           no firewall record
+FAIL  UC6 cloud audit logging stopped    cloud API audit*       no API record
+
+1 of 6 use cases have evidence   (* lab stand-in for CloudTrail: moto's request recorder)

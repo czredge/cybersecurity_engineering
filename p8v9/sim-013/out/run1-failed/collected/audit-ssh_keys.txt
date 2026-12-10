@@ -1,0 +1,7 @@
+----
+type=PROCTITLE msg=audit(11/05/26 15:43:49.990:52) : proctitle=auditctl -w /home/clinicadmin/.ssh/authorized_keys -p wa -k ssh_keys 
+type=PATH msg=audit(11/05/26 15:43:49.990:52) : item=0 name=/home/clinicadmin/.ssh/ inode=1573866 dev=fe:00 mode=dir,700 ouid=clinicadmin ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:43:49.990:52) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:43:49.990:52) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:43:49.990:52) : arch=x86_64 syscall=sendto success=yes exit=1104 a0=0x4 a1=0x7ffced5cb580 a2=0x450 a3=0x0 items=1 ppid=1628 pid=1705 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:43:49.990:52) : auid=unset ses=unset subj=kernel op=add_rule key=ssh_keys list=exit res=yes 

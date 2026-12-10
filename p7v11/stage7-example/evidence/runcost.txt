@@ -1,0 +1,6 @@
+no index       v1:     3.55 ms per run · 1 alert(s) in the 09:50-10:05 window ·   1.02 s/day at 288 runs [measured]
+no index       v5:     0.31 ms per run · 1 alert(s) in the 09:50-10:05 window ·   0.09 s/day at 288 runs [measured]
+with index     v1:     3.38 ms per run · 1 alert(s) in the 09:50-10:05 window ·   0.97 s/day at 288 runs [measured]
+with index     v5:     0.34 ms per run · 1 alert(s) in the 09:50-10:05 window ·   0.10 s/day at 288 runs [measured]
+index size: 1.99 MB for 121 days [measured]
+index dropped: store left as found

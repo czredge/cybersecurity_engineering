@@ -1,0 +1,4 @@
+11:36:46 start: 1200 events at 20/s
+11:37:01 gateway DOWN
+11:37:31 gateway UP
+11:38:03 done

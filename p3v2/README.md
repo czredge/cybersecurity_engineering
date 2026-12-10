@@ -16,12 +16,14 @@ Your lab VM. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `asset-inventory.csv`
+- `dataflow.mmd`
+- `dataflow.png`
+- `dataflow.svg`
 - `inventory_check.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `services.csv`
 
 ## Steps
 
@@ -37,10 +39,6 @@ sudo python3 inventory_check.py
    It needs `sudo` to see other users' services. Reconcile every difference: add the asset, or remove the service.
 3. Draw the data-flow diagram in Mermaid, starting from the kit's `dataflow.mmd`. Number the flows and mark the trust boundaries. Render it in the Mermaid Live Editor, or with `npx @mermaid-js/mermaid-cli -i dataflow.mmd -o dataflow.svg`.
 4. Pick three flows that cross a boundary, and answer the four questions from the video for each.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

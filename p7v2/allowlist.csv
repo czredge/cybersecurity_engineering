@@ -1,0 +1,3 @@
+value,type,reason
+updates.example,domain,ExampleVet's patch server (egress allow-list, P5-V2)
+booking.examplevet.example,domain,ExampleVet's own booking portal

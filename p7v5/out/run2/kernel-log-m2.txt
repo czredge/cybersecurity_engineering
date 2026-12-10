@@ -1,0 +1,2 @@
+[  129.267809] audit: type=1302 audit(1793818309.066:51): item=1 name="/etc/cron.d/lab-p7v5-m2" inode=5685253 dev=fe:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 ob
+[  170.510783] audit: type=1302 audit(1793818350.314:121): item=1 name="/etc/cron.d/lab-p7v5-m2" inode=5685257 dev=fe:00 mode=0100644 ouid=0 ogid=0 rdev=00:00 o

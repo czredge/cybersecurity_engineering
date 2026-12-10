@@ -1,0 +1,24 @@
+Server listening on 127.0.0.1 port 2223.
+PAM: Authentication failure for extit-adm from 127.0.0.66
+Connection closed by authenticating user extit-adm 127.0.0.66 port 45223 [preauth]
+PAM: Authentication failure for extit-adm from 127.0.0.66
+Connection closed by authenticating user extit-adm 127.0.0.66 port 46637 [preauth]
+Accepted keyboard-interactive/pam for extit-adm from 127.0.0.66 port 59527 ssh2
+Received disconnect from 127.0.0.66 port 59527:11: disconnected by user
+Disconnected from user extit-adm 127.0.0.66 port 59527
+Accepted publickey for vetadmin from 127.0.0.10 port 45281 ssh2: ED25519 SHA256:8HB8EHS0a7Q4NIIad9SbEd8Y3QQYcJV4Ct1gobQrWDI
+Received disconnect from 127.0.0.10 port 45281:11: disconnected by user
+Disconnected from user vetadmin 127.0.0.10 port 45281
+PAM: Authentication failure for extit-adm from 127.0.0.66
+Connection closed by authenticating user extit-adm 127.0.0.66 port 52221 [preauth]
+PAM: Authentication failure for extit-adm from 127.0.0.66
+Connection closed by authenticating user extit-adm 127.0.0.66 port 48225 [preauth]
+Accepted keyboard-interactive/pam for extit-adm from 127.0.0.66 port 46903 ssh2
+Received disconnect from 127.0.0.66 port 46903:11: disconnected by user
+Disconnected from user extit-adm 127.0.0.66 port 46903
+PAM: Authentication failure for vetadmin from 127.0.0.10
+Connection closed by authenticating user vetadmin 127.0.0.10 port 41561 [preauth]
+Accepted keyboard-interactive/pam for vetadmin from 127.0.0.10 port 50749 ssh2
+Received disconnect from 127.0.0.10 port 50749:11: disconnected by user
+Disconnected from user vetadmin 127.0.0.10 port 50749
+Received signal 15; terminating.

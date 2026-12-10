@@ -16,12 +16,15 @@ Your INC-0043 record. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `comms_check.py`
-- `mgmt-update-3-v1.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `comms_check_v1.py`
+- `INC-0043.yaml`
+- `out/` (5 files)
+- `templates/` (2 files)
+- `updates/` (3 files)
+- `WORKSHEET.md`
 
 ## Steps
 
@@ -34,9 +37,33 @@ The options below are the ones used in the video.
 5. Run `python3 comms_check.py`, fix every overclaim, and keep both versions.
 6. Read every claim against the record yourself.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Everything here is simulated and fictional (ExampleVet, `.example` domains, lab keys). No secrets.
+
+| File | What it is |
+|---|---|
+| `INC-0043.yaml` | the incident record, the single source for every update (handover fixed in this video) |
+| `updates/tech-update-3.md` | technical update for Security, IT admin and the cloud owner (UTC, evidence IDs, owners) |
+| `updates/mgmt-update-3-v1.md` | first management draft, kept with its mistakes |
+| `updates/mgmt-update-3.md` | corrected management update |
+| `comms_check.py` | checks both updates against the record (v2: also checks the record's handover) |
+| `comms_check_v1.py` | v1, whose overclaim report printed empty regex groups |
+| `out/check-run1…4.txt` | real runs: 16/19 → 16/20 → 20/20 → 20/20 |
+| `out/INC-0043-before.yaml` | the record with the stale handover |
+| `templates/` | blank technical and management templates |
+| `WORKSHEET.md` | the practical |
+
+Run: `python3 comms_check.py INC-0043.yaml updates/tech-update-3.md updates/mgmt-update-3.md`
+
+The checker tests facts it can see: times, statuses, risks, unknowns, jargon, sentence length.
+It cannot tell whether a description of the data is accurate. Run 3 passed with "names and contact details"
+when the record says only "client names, personal data". A human caught that. Read the update against the record yourself.
+
+Timing metrics used (from the record, UTC): TTD (time to detect: first malicious event 20:59:59Z → alert 00:40:00Z = 3h40m01s),
+TTA (time to acknowledge: alert → analyst on it, 1m), TTC (time to contain: alert → containment 00:53:08Z = 13m08s),
+TTR (time to recover: containment → verified recovery 01:09:53Z = 16m45s; alert → recovery = 29m53s, as used in P8-V5).
+State which start point you use whenever you quote one.
 
 ## You're done when
 

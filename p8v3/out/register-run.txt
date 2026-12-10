@@ -1,0 +1,7 @@
+E01  7818b4bd78b5b462…    15829 B  audit-admin_exec.txt     collected 2026-11-04T21:00:15Z
+E02  6868651f85de586d…     1813 B  audit-cred_read.txt      collected 2026-11-04T21:00:15Z
+E03  6b9177a08ddedff1…   495625 B  audit-cron_file.txt      collected 2026-11-04T21:00:15Z
+E04  a240bdea24d10457…     9570 B  audit-sshd.txt           collected 2026-11-04T21:00:15Z
+E05  82521a896bf9f2e6…     8203 B  cloud_recording.jsonl    collected 2026-11-04T21:00:15Z
+E06  7586e20849a6cb7f…      925 B  dns.log                  collected 2026-11-04T21:00:15Z
+E07  cd31d91247dea485…     1522 B  sshd.log                 collected 2026-11-04T21:00:15Z

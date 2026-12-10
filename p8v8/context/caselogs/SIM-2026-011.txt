@@ -1,0 +1,48 @@
+13:51:21 POS P1 alice crontab - | rules=0 auditd_pid=211
+13:51:23 POS P2 root redirect /etc/cron.d | rules=0 auditd_pid=211
+13:51:25 POS P3 root python /etc/crontab | rules=0 auditd_pid=211
+13:51:27 POS P4 root python bob spool | rules=0 auditd_pid=211
+13:51:29 POS P5 mv from /tmp into /etc/cron.d | rules=0 auditd_pid=211
+13:51:31 POS P6 install script into cron.hourly | rules=0 auditd_pid=211
+13:51:33 POS P7 hard link into /etc/cron.d | rules=0 auditd_pid=211
+13:51:35 POS P8 symlink into /etc/cron.d | rules=0 auditd_pid=211
+13:51:37 POS P9 CHG-0107 change outside its window | rules=0 auditd_pid=211
+13:51:39 NEG N1 read cron files + crontab -l | rules=0 auditd_pid=211
+13:51:41 NEG N2 touch (timestamp only) | rules=0 auditd_pid=211
+13:51:43 NEG N3 write outside cron paths | rules=0 auditd_pid=211
+13:51:46 POS M1 P2 again, audit rules removed | rules=0 auditd_pid=211
+13:51:49 POS M2 P2 again, auditd stopped | rules=0 auditd_pid=0
+13:51:53 auditd restarted | rules=0 auditd_pid=453
+13:51:53 cleanup; leftovers: 0 · symlinks: 0
+13:52:02 POS P1 alice crontab - | rules=7 auditd_pid=453
+13:52:04 POS P2 root redirect /etc/cron.d | rules=7 auditd_pid=453
+13:52:07 POS P3 root python /etc/crontab | rules=7 auditd_pid=453
+13:52:09 POS P4 root python bob spool | rules=7 auditd_pid=453
+13:52:11 POS P5 mv from /tmp into /etc/cron.d | rules=7 auditd_pid=453
+13:52:13 POS P6 install script into cron.hourly | rules=7 auditd_pid=453
+13:52:15 POS P7 hard link into /etc/cron.d | rules=7 auditd_pid=453
+13:52:17 POS P8 symlink into /etc/cron.d | rules=7 auditd_pid=453
+13:52:19 POS P9 CHG-0107 change outside its window | rules=7 auditd_pid=453
+13:52:21 NEG N1 read cron files + crontab -l | rules=7 auditd_pid=453
+13:52:23 NEG N2 touch (timestamp only) | rules=7 auditd_pid=453
+13:52:25 NEG N3 write outside cron paths | rules=7 auditd_pid=453
+13:52:27 POS M1 P2 again, audit rules removed | rules=0 auditd_pid=453
+13:52:30 POS M2 P2 again, auditd stopped | rules=7 auditd_pid=0
+13:52:34 auditd restarted | rules=7 auditd_pid=756
+13:52:34 cleanup; leftovers: 0 · symlinks: 0
+13:53:32 POS P1 alice crontab - | rules=7 auditd_pid=756
+13:53:34 POS P2 root redirect /etc/cron.d | rules=7 auditd_pid=756
+13:53:36 POS P3 root python /etc/crontab | rules=7 auditd_pid=756
+13:53:38 POS P4 root python bob spool | rules=7 auditd_pid=756
+13:53:40 POS P5 mv from /tmp into /etc/cron.d | rules=7 auditd_pid=756
+13:53:42 POS P6 install script into cron.hourly | rules=7 auditd_pid=756
+13:53:44 POS P7 hard link into /etc/cron.d | rules=7 auditd_pid=756
+13:53:46 POS P8 symlink into /etc/cron.d | rules=7 auditd_pid=756
+13:53:48 POS P9 CHG-0107 change outside its window | rules=7 auditd_pid=756
+13:53:50 NEG N1 read cron files + crontab -l | rules=7 auditd_pid=756
+13:53:52 NEG N2 touch (timestamp only) | rules=7 auditd_pid=756
+13:53:54 NEG N3 write outside cron paths | rules=7 auditd_pid=756
+13:53:57 POS M1 P2 again, audit rules removed | rules=0 auditd_pid=756
+13:54:00 POS M2 P2 again, auditd stopped | rules=7 auditd_pid=0
+13:54:04 auditd restarted | rules=7 auditd_pid=1100
+13:54:04 cleanup; leftovers: 0 · symlinks: 0

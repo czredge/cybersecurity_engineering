@@ -1,0 +1,9 @@
+# booking-mini image, as first written (LAB): works, but see P4-V7
+FROM 127.0.0.1:5000/lab/ubuntu-python:latest
+WORKDIR /app
+COPY . .
+RUN pip install --break-system-packages --no-index --find-links wheels -r requirements.txt
+ENV BOOKING_PAYMENT_API_KEY=pay_lab_Prod4Hq2Kx9Lm4Pz8Rt1Vw6Yb3Nc5D \
+    BOOKING_BIND=0.0.0.0 BOOKING_HTTPS=0
+EXPOSE 5002
+CMD ["python3", "app.py"]

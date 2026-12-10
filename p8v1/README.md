@@ -16,13 +16,16 @@ Your Stage 7 alerts and the Stage 5 store. Time: about 60 minutes, including the
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `context/` (4 files)
+- `evidence/` (4 files)
+- `out/` (2 files)
 - `queue.csv`
+- `TRIAGE-Q3.md`
+- `triage-worksheet.md`
 - `triage.py`
 - `triage_v1.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -35,9 +38,22 @@ The options below are the ones used in the video.
 5. Run `python3 triage.py`, and compare it with `triage_v1.py` to see why empty validation must be inconclusive.
 6. For each alert, record the disposition, severity, confidence, priority, what would change your mind, and the next step. Group related open alerts into one case.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Triage a queue of six real lab alerts (`queue.csv`) from Stage 7: INC-0042 (2026-11-03), the Stage 5 collection check, and the P7-V5 authorised simulation (2026-11-04).
+
+```bash
+python3 triage.py > out/triage-run.txt     # validate → context → disposition → severity → priority, with references
+```
+Needs the P5-V7 store (127.0.0.1:5544) and auditd's log for Q6. Read-only.
+
+- `context/`: assets, intel assessment (P7-V2), change records (P7-V4), test register.
+- `evidence/`: audit records and case log of SIM-2026-011 (P7-V5), R0 output, the simulation plan.
+- `TRIAGE-Q3.md`: one full disposition, written out.
+- `triage_v1.py` + `out/triage-run-v1.txt`: v1 passed ausearch a 4-digit year. ausearch rejected it, Q6's validation came back **empty**, and v1 still wrote a disposition. v2 marks an alert inconclusive when validation finds nothing.
+- `triage-worksheet.md`: template.
+
+The test register was written for this lab from the P5-V3 and P7-V5 records (follow-up 2 of HUNT-001). The host "vm" is the lab container standing in for vetsrv01. All data is fictional.
 
 ## You're done when
 

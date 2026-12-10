@@ -16,12 +16,17 @@ Your Stage 3 project, and the labs from P4-V1 to P4-V8. Time: about 15 to 20 hou
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `stage4-project-brief.md`
+- `attack_map.py`
+- `check-draft-run1.txt`
+- `check-draft.txt`
+- `check-run1.txt`
+- `check-run2.txt`
 - `check_package.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `draft-with-mistakes/` (33 files)
+- `stage4-example/` (32 files)
+- `stage4-project-brief.md`
 
 ## Steps
 
@@ -44,6 +49,26 @@ The lab uses these files. Some come with this folder; others you create as you w
 4. Hand in the folder, the checker output, and the decision log.
 
 **Rubric:** the same six questions as every stage, each scored 0, 1, or 2.
+
+## About this kit
+
+- `../stage4-project-brief.md`: the brief and hand-in checklist (also delivered separately).
+- `stage4-example/`: the ExampleVet worked example (fictional), assembled from the real outputs of P4-V1 to P4-V8. Passes all checks.
+- `draft-with-mistakes/`: the same package with eight typical mistakes. Fix it until the checker passes, and explain each fix.
+- `check_package.py`: checks structure, cross-references and evidence links (not quality).
+- `attack_map.py`: from P3-V9; used by the checker to validate ATT&CK IDs.
+- `check-run1.txt`, `check-run2.txt`, `check-draft-run1.txt`, `check-draft.txt`: the reference runs.
+
+ATT&CK data (about 55 MB, not bundled):
+
+```bash
+mkdir -p data
+curl -L -o data/enterprise-attack.json \
+  https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+python3 check_package.py stage4-example --attack data/enterprise-attack.json --today 2026-11-03
+```
+
+Without the data the ATT&CK check is skipped with a WARN. Reference runs used Enterprise ATT&CK v20.0. Use `--today` to reproduce the reference runs; leave it out to check against today's date (exception expiry and the recovery test date depend on it).
 
 ## You're done when
 

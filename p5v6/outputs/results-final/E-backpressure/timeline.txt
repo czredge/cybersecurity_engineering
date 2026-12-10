@@ -1,0 +1,5 @@
+11:58:44 start: 1200 events at 20/s
+11:58:59 gateway DOWN
+11:59:29 gateway UP
+12:01:30 gave up waiting: 338 delivered after 120 s
+12:01:32 done

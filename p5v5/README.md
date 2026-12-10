@@ -16,13 +16,21 @@ Your P5-V4 normalized events. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `assets.csv`
+- `check_enrich.py`
 - `enrich.py`
 - `enrich_v2.py`
-- `check_enrich.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `enrichment-worksheet.md`
+- `identities-2026-11-01.csv`
+- `identities-2026-11-03.csv`
+- `lab_addresses.csv`
+- `normalized.jsonl`
+- `outputs/` (5 files)
+- `threat-intel.csv`
+- `ua_heldout.csv`
+- `ua_labels.csv`
 
 ## Steps
 
@@ -33,10 +41,6 @@ The options below are the ones used in the video.
 3. Report coverage for each lookup with `python3 check_enrich.py`, and list every value that didn't match.
 4. Show one triage card before and after enrichment.
 5. Show one field that differs between ingest time and query time.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

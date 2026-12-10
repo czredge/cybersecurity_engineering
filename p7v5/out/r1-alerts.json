@@ -1,0 +1,82 @@
+[
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:32-05:00",
+  "user": "alice",
+  "process": "/usr/bin/crontab",
+  "paths": "/var/spool/cron/crontabs/alice",
+  "events": 2
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:34-05:00",
+  "user": "root",
+  "process": "/usr/bin/dash",
+  "paths": "/etc/cron.d/lab-p7v5",
+  "events": 1
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:36-05:00",
+  "user": "root",
+  "process": "/usr/local/bin/python3.13",
+  "paths": "/etc/crontab",
+  "events": 1
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:38-05:00",
+  "user": "root",
+  "process": "/usr/local/bin/python3.13",
+  "paths": "/var/spool/cron/crontabs/bob",
+  "events": 2
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:40-05:00",
+  "user": "root",
+  "process": "/usr/bin/mv",
+  "paths": "/etc/cron.d/lab-p7v5-mv",
+  "events": 1
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:42-05:00",
+  "user": "root",
+  "process": "/usr/bin/install",
+  "paths": "/etc/cron.hourly/lab-p7v5",
+  "events": 2
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:44-05:00",
+  "user": "root",
+  "process": "/usr/bin/ln",
+  "paths": "/etc/cron.d/lab-p7v5-ln",
+  "events": 1
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:46-05:00",
+  "user": "root",
+  "process": "/usr/bin/ln",
+  "paths": "/etc/cron.d/lab-p7v5-sym",
+  "events": 1
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:48-05:00",
+  "user": "root",
+  "process": "/usr/bin/sed",
+  "paths": "/etc/cron.d/vet-backup",
+  "events": 2
+ },
+ {
+  "rule": "R1 cron change",
+  "time": "2026-11-04T13:53:52-05:00",
+  "user": "root",
+  "process": "/usr/bin/touch",
+  "paths": "/etc/cron.d/vet-backup",
+  "events": 1
+ }
+]

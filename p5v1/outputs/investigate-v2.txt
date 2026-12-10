@@ -1,0 +1,6 @@
+Q1 guessing?      yes  29 login_failure for ['alice'] from ['127.0.0.50'], 14:56:29–14:56:38 UTC
+Q2 account?       yes  login_success alice from 127.0.0.50 at 14:56:38 UTC
+Q3 from where?    yes  127.0.0.50 · access.log for request 8b070f15…: user agent 'python-requests/2.32.3'
+Q4 what was read? yes  40 data_access by alice from 127.0.0.50: 40 client rows, 14:56:39–14:56:45 UTC; includes Tom Patel: True
+Q5 same actor?    yes  user + src_ip on the login and every search; 40/40 searches join to access.log AND a trace by request_id
+   (not the attacker: 4 searches by ['bob'] from ['127.0.0.10'])

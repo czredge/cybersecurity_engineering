@@ -1,0 +1,8 @@
+# gateway.yaml: processing entry point. Receives OTLP, writes each batch as a JSON line for processor.py.
+receivers:
+  otlp: {protocols: {grpc: {endpoint: 127.0.0.1:4517}}}
+exporters:
+  file: {path: /home/student/labs/cybersecurity_engineering/p6v2/run/gateway.jsonl, append: true, flush_interval: 100ms}
+service:
+  pipelines: {logs: {receivers: [otlp], exporters: [file]}}
+  telemetry: {logs: {level: warn}, metrics: {level: none}}

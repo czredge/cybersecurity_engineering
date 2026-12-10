@@ -1,0 +1,10 @@
+technique,evidence_type,source,key_fields,retention,available_today,volume_estimate,notes
+T1566.001,email,email provider message trace,sender; recipient; attachment name and hash; verdict,30 days (provider default; assumed),partial,low,trace exists but nobody reviews it
+T1204.002,process,front-desk PCs: process creation with command line (Windows 4688 or Sysmon 1),process; parent; command line; user; host,90 days,no,high (6 PCs),parent=explorer.exe child=wscript.exe is the useful pair
+T1059.007,process,front-desk PCs: process creation (same source as T1204.002),process; command line; user,90 days,no,high,covered by the same source; C2 should make it rare
+T1105,network,site firewall logs,source; destination; port; bytes; time,7 days on the router,partial,medium,7 days is too short to investigate a Monday discovery of a Friday intrusion
+T1135,network,file server SMB/NFS access logs,client; share; operation,—,no,—,not monitored by choice: clients list shares constantly; low value alone
+T1039,file,auditd read watch on the share (-p r),path; user; process; time,90 days,no,very high (every read),not monitored by choice for now; revisit after D2 is running
+T1560.001,process,auditd execve on the file server,command line; uid; auid; time,90 days,no,medium (P3-V12: 245 records per busy hour),useful context for D2 alerts
+T1048.003,network,flow records or capture at the file server egress,destination; bytes; connections; time,90 days,no,low,D2 in detection-value.md
+T1486,file,auditd write watch on the share (-p wa) + canary,path; user; process; syscall; time,90 days,no,low (P3-V12: 120 records per busy hour),D1 in detection-value.md

@@ -1,0 +1,9 @@
+source                          host             method      arrived   body (first 70 chars)
+server · SSH login              vetsrv01         agent         2.8 s   Accepted publickey for vetadmin from 127.0.0.77 port 39889 ssh2: ED255
+server · web request            vetsrv01         agent         2.5 s   127.0.0.1 - - [03/Nov/2026:10:31:03 -0500] "GET /marker-19863 HTTP/1.1
+endpoint · bob runs a program   —                —           MISSING   not in the central store after 45 s
+network · DNS query             ?                syslog        1.5 s   <158>1 2026-11-03T10:31:03.963997-05:00 router01 dnsmasq - - - Nov  3 
+cloud · StopLogging             aws-account-lab  api-pull      3.5 s   StopLogging by AKIDLABEXAMPLE0001
+custom · backups pruned         —                —           MISSING   not in the central store after 45 s
+
+4 of 6 sources arrived

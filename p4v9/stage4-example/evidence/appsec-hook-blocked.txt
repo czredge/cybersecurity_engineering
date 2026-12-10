@@ -1,0 +1,4 @@
+3:46PM INF 1 commits scanned.
+3:46PM INF scan completed in 6.48ms
+3:46PM WRN leaks found: 1
+exit=1

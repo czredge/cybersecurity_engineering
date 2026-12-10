@@ -1,0 +1,6 @@
+user,full_name,department,roles,privileged,status,manager
+alice,Alice Moreno,Front desk,staff,no,suspended (INC-0042 account takeover),Practice manager
+bob,Bob Okafor,Front desk,staff,no,active,Practice manager
+carol,Carol Lindqvist,Finance,finance,no,active,Practice manager
+vetadmin,IT contractor (admin account),IT,admin,yes,active,Practice manager
+dana,Dana Whitfield,Front desk,staff,no,leaver (2026-09-30),Practice manager

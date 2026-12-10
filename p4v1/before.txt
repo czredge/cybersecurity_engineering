@@ -1,0 +1,13 @@
+FAIL T1   everyday account extit has no sudo                   expect denied got ok     /usr/bin/bash
+FAIL T2   shared account clinicadmin can't log in              expect denied got ok     
+FAIL T3   leaver dana can't log in                             expect denied got ok     
+FAIL T4   SSH config: no root login, no passwords              expect ok     got denied 
+FAIL T5   admin with key only (no MFA) is refused              expect denied got ok     
+FAIL T6   admin with key + wrong code is refused               expect denied got ok     
+FAIL T7   admin with key + correct code gets sudo              expect ok     got denied sudo: a password is required
+FAIL T8   web operator may restart nginx                       expect ok     got denied 
+PASS T9   web operator may not get a root shell                expect denied got denied 
+FAIL T10  service account can't get a shell                    expect denied got ok     
+FAIL T11  service account still runs its one job               expect ok     got denied bash: line 1: anything: command not found
+
+1 passed, 10 failed

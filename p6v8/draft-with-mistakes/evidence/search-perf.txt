@@ -1,0 +1,3 @@
+no time range                      partitions scanned  34   median   7.096 ms   rows 140
+last 120 days                      partitions scanned  34   median   7.309 ms   rows 140
+incident day (2026-11-03)          partitions scanned   2   median   0.288 ms   rows 140

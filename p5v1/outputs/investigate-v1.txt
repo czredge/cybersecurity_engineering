@@ -1,0 +1,23 @@
+Q1 guessing?  metrics    yes      login failures 0 → 29 between 09:54:38 and 09:54:43 (5 s scrapes); not who
+Q1 guessing?  events     yes      29 login_failure for ['alice'], 14:54:34–14:54:43 UTC
+Q1 guessing?  access.log partial  29 × 401 on /login from ['127.0.0.50']; the user name is in the form body, not logged
+Q1 guessing?  app.log    partial  29 × 401 on /login, all from ['127.0.0.1'] (the proxy)
+Q1 guessing?  spans      partial  29 failed POST /login spans; user agent yes, user no
+Q2 account?  events     yes      login_success after failures: bob 14:54:24, alice 14:54:44
+Q2 account?  access.log no       no user name recorded
+Q2 account?  app.log    no       no user name recorded
+Q2 account?  spans      no       no user name recorded
+Q2 account?  metrics    no       no user name recorded
+Q3 from where?  access.log yes      127.0.0.50 python-requests/2.32.3
+Q3 from where?  spans      partial  user agent ['python-requests/2.32.3']; net.peer.ip ['127.0.0.1'] is the proxy
+Q3 from where?  events     WRONG    src_ip ['127.0.0.1']: the proxy's address, not the client's
+Q3 from where?  app.log    WRONG    127.0.0.1 on every line
+Q4 what was read?  access.log partial  40 searches from 127.0.0.50; 40 returned more than an empty list (inferred from response size)
+Q4 what was read?  spans      yes      40 searches by that user agent; db.rows_returned total 40 (child spans, same trace)
+Q4 what was read?  app.log    partial  44 searches with names, but every one from 127.0.0.1: can't tell staff from attacker
+Q4 what was read?  events     no       no data-access events
+Q5 same actor?  access.log assumed  same IP and user agent for the logins and the searches; no user or session on the searches
+Q5 same actor?  events     no       events stop at login
+Q5 same actor?  spans      no       no user or session id; no id shared with access.log
+
+Tom Patel looked up: 127.0.0.50 09:54:48 python-requests/2.32.3; 127.0.0.10 09:54:54 Mozilla/5.0 (clinic-pc)

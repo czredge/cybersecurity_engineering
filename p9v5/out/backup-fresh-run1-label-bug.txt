@@ -1,0 +1,2 @@
+FAIL restic repo lab45-backup (Stage 4): newest 2026-11-02 15:55Z, 93 h old (max 26 h)
+FAIL nightly tar job /etc/cron.d/vet-backup (Stage 2): no backup has ever been written

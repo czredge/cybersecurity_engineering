@@ -1,0 +1,10 @@
+-- Q4 v1  Pivot: did 198.51.100.23 touch anything else?  (first version)
+
+   stream    | count 
+-------------+-------
+ auth        |    70
+ web         |   140
+ web /search |    80
+ dns         |     0
+(4 rows)
+

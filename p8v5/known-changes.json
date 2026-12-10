@@ -1,0 +1,3 @@
+{"/var/spool/cron/crontabs/vetadmin": "INCIDENT: beacon line added 21:00:03Z (INC-0043 F5): remove",
+ "/home/vetadmin/.ssh/authorized_keys": "CONTAINMENT: key replaced 00:53:02Z (P8-V4 C2)",
+ "/home/vetadmin/.aws/credentials": "INCIDENT CONTEXT: cloud key stored here (created 20:59:54Z, read by the intruder 21:00:01Z): move out of home (A4)"}

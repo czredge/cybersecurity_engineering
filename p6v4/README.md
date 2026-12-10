@@ -16,14 +16,14 @@ Your P5-V7 store, and a browser. Time: about 60 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `metrics.py`
 - `build_views.py`
 - `check_views.py`
 - `dashboard-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `metrics.py`
+- `out/` (10 files)
+- `shoot.js`
 
 ## Steps
 
@@ -35,9 +35,18 @@ The options below are the ones used in the video.
 4. Look at every chart as its reader would, and write down what it could wrongly suggest: stale data, partial periods, missing zeros, retention shown as a trend.
 5. Fix them, and keep both versions in `dashboard-worksheet.md`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Data: the P5-V7 PostgreSQL store on port 5544 (generated background history + real incident-day events). Fictional ExampleVet data.
+
+| Step | Command | Output |
+|---|---|---|
+| build both views | `python3 build_views.py v1` / `v2` | `out/analyst-*.html`, `out/management-*.html` |
+| screenshots | `node shoot.js out/*.html` (Playwright) | `out/*.png` |
+| check every number | `python3 check_views.py v1` / `v2` | `out/check-*.txt` |
+
+v1 is the first build, kept with its mistakes: negative freshness (events stamped in the future by the generated history), a partial current week drawn as a drop, empty hours joined across, and the web/DNS retention policy drawn as a traffic trend. `check_views.py` passes 8/8 on both versions: the numbers were right; the pictures misled.
+Colours follow a validated categorical/status palette; status always has a symbol and a word.
 
 ## You're done when
 

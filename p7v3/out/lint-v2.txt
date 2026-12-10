@@ -1,0 +1,20 @@
+PASS  record: every field of the required detection record is filled
+PASS  ATT&CK: techniques valid in v20.0, each with a rationale
+PASS  assets: every protected asset is in the asset inventory
+PASS  telemetry: auditd.file is a collected source in the Stage 5 plan
+PASS  telemetry: auditd.file provides every required field (mapping or parser output)
+OPEN  telemetry: the schema mapping documents every required field
+      undocumented: ['@timestamp', 'process.executable']
+      -> CR-2 (Security, due 2026-11-11): add @timestamp and process.executable rows for auditd.file to schema-mapping.csv (the pars
+OPEN  telemetry: the audit rules actually watch every required path
+      no audit rule for: ['/etc/crontab', '/etc/cron.d', '/etc/cron.hourly', '/etc/cron.daily', '/etc/cron.weekly', '/etc/cron.monthly', '/var/spool/cron']
+      -> CR-1 (Security, due 2026-11-18): add auditd watches (-p wa) for every required path, incl. cron.hourly/daily/weekly/monthly
+OPEN  filters: no adopted filter drops evidence this detection or its investigation needs
+      agent-filter-v2.yaml drops USER_START/USER_END records for cron (Stage 5 filter F2): the job's execution evidence
+      -> CR-3 (Security, due 2026-11-25): re-test Stage 5 filter F2 against DET-001; F2 drops cron PAM sessions (the job's execution
+PASS  expected benign behaviour measured, with evidence
+PASS  tests: ≥ 3 positive procedures and ≥ 2 negative cases planned
+PASS  maintenance: review date in the next 12 months; triggers listed
+
+8/11 pass · 3 open (change request) · 0 fail · DET-001 v2
+verdict: not ready: blocked by open change requests

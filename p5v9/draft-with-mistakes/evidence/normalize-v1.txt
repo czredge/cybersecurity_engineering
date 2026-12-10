@@ -1,0 +1,31 @@
+1. golden samples
+  PASS  #12  syslog.dnsmasq      
+  PASS  #14  nginx.access        
+  PASS  #15  sshd.auth           
+  PASS  #17  sshd.auth           
+  PASS  #18  auditd.exec         
+  FAIL  #31  auditd.exec           process.executable: want '/usr/bin/printf' got '<missing>'; process.command_line: want '/usr/bin/printf marker-19965' got '<missing>'
+  PASS  #21  cloud.audit         
+  PASS  #54  restic.inventory    
+  PASS  #74  p5v1.nginx.access   
+  FAIL  #153 p5v1.werkzeug         http.request.method: want 'POST' got '\x1b[31m\x1b[1mPOST'
+  PASS  #234 p5v1.portal.events  
+  9 of 11 golden samples match
+
+2. field types against ECS 9.5.0
+  0 type/value problems · non-ECS field sets: {'restic': 15, 'auditd': 20, 'portal': 44}
+
+3. parse rate per source
+  auditd.exec             10 events    0 parse failures    0 timestamps from observed time
+  cloud.audit             12 events    4 parse failures    0 timestamps from observed time
+  nginx.access             4 events    0 parse failures    0 timestamps from observed time
+  p5v1.nginx.access       75 events    0 parse failures    0 timestamps from observed time
+  p5v1.portal.events      75 events    0 parse failures    0 timestamps from observed time
+  p5v1.werkzeug           88 events    0 parse failures    0 timestamps from observed time
+  restic.inventory        15 events    0 parse failures    0 timestamps from observed time
+  sshd.auth               14 events    6 parse failures   14 timestamps from observed time
+  syslog.dnsmasq          15 events    0 parse failures    0 timestamps from observed time
+     e.g. sshd.auth: 'Server listening on 127.0.0.1 port 2222.'  
+     e.g. sshd.auth: 'Server listening on 127.0.0.1 port 2223.'  
+     e.g. sshd.auth: 'Received disconnect from 127.0.0.77 port 39889:11: disconnected by user'  
+     e.g. cloud.audit: 'PUT /examplevet-trail by AKIDLABEXAMPLE0001'  

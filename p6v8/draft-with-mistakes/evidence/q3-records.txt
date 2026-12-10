@@ -1,0 +1,7 @@
+-- Q3  Which client records were read?  (fields from the stored original event)
+
+ searches | distinct_names | rows_returned |  first   |   last   
+----------+----------------+---------------+----------+----------
+       40 |             40 |            40 | 09:56:39 | 09:56:45
+(1 row)
+

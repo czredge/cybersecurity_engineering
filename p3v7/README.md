@@ -16,17 +16,15 @@ Your lab VM. Take a snapshot first; the lab encrypts test files. Time: about 75 
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `setup_lab7.sh`
-- `detect_mass_change.sh`
-- `simulate_ransomware.sh`
-- `restore_and_verify.sh`
-- `incident-scenario.md`
 - `controls.csv`
+- `detect_mass_change.sh`
+- `incident-scenario.md`
 - `lifecycle_map.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `restore_and_verify.sh`
+- `setup_lab7.sh`
+- `simulate_ransomware.sh`
 
 ## Steps
 
@@ -39,10 +37,6 @@ The options below are the ones used in the video.
 5. Run `python3 lifecycle_map.py controls.csv`. A control only counts with an owner and tested evidence.
 6. Pick the three gaps you'd fix first, and say why.
 7. Optional, and worth it: run a 30-minute tabletop exercise with a friend, using your timeline.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

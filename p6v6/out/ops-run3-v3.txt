@@ -1,0 +1,18 @@
+t=  22.0  BACKLOG  0 → 154628 KB
+t=  66.0  BACKLOG  1291 → 8614 KB
+t=  68.2  BACKLOG  2768 → 14919 KB
+t=  68.2  BEHIND   stored 12279/s of 20690/s
+t=  70.7  BACKLOG  8614 → 287290 KB
+t=  75.5  LAG      p95 6.29 s
+t=  78.2  LAG      p95 7.31 s
+t=  78.2  BACKLOG  29881 → 41707 KB
+t=  80.8  LAG      p95 8.51 s
+t=  80.8  BACKLOG  36702 → 345500 KB
+t=  83.5  LAG      p95 9.85 s
+t=  86.3  LAG      p95 10.79 s
+t=  88.7  LAG      p95 11.5 s
+t=  91.3  LAG      p95 11.49 s
+t=  93.6  LAG      p95 11.38 s
+t=     -  DISK     22.6 GB free ÷ (20385/s × 753 B) = 0.4 h of headroom
+
+21 alert samples · out/run3-v3.csv

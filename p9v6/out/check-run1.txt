@@ -1,0 +1,12 @@
+PASS  D1  every decision: 2+ options with consequences, a recommendation, a decider, a review point
+PASS  D2  deciders hold the authority (business owner; ≥ $5,000 → Practice owner)
+PASS  D3  decision evidence: every cited text is in its file (14 citations)
+FAIL  E1  exception approvers hold the authority for the risk level
+          EX-002: K6 is High (12); only the Practice owner can grant it, not IT supplier
+          EX-003: K2 is High (12); only the Practice owner can grant it, not Practice manager
+PASS  E2  every granted exception expires within 6 months and names known compensating controls
+PASS  Q1  challenges: answered with evidence that checks out, or open with an owner (8)
+FAIL  M1  report: every figure has a source on its line, and every source checks out
+          unsourced figures ['$200', '$17,995']: 2. **Approve the controls and $200 for printed emergency sheets**: $17…
+
+5/7 checks passed

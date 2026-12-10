@@ -1,0 +1,2 @@
+# per-host allow-list: the FILE SERVER only sends data to the offsite backup (ExampleVet, fictional)
+198.51.100.20  offsite backup service

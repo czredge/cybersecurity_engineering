@@ -16,14 +16,15 @@ Your P2-V15 lab. An API key is optional. Time: about 75 minutes, including the v
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
 - `ai_guard.py`
-- `sample_ticket.txt`
-- `runbook-vpn.md`
+- `docs/` (7 files)
 - `injection_test.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `questions.txt`
+- `rag_lab.py`
+- `sample_ticket.txt`
+- `variant/` (1 file)
 
 ## Steps
 
@@ -41,10 +42,6 @@ python3 injection_test.py --standin careful    # an unfooled answer: the checks 
 4. With an API key and approval only: run it against a real model at least five times, and record each result.
 5. Write your own variant that gets past the scanner (see `variant/`), and find which layer still catches it.
 6. Remove the poisoned file, and rebuild the index.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

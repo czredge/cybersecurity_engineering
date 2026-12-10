@@ -1,0 +1,20 @@
+# INC-0043 lessons learned (LAB EXERCISE: simulated compromise SIM-2026-012). Blameless: findings are about controls and process, not people.
+# Each finding cites where it was observed. type: prevent | detect | respond | process
+findings:
+  - {id: L1, type: prevent, finding: "a cloud key able to read client exports and stop the audit trail was stored in an admin's home directory", source: "INC-0043 F2, E02; P8-V5 A4"}
+  - {id: L2, type: detect, finding: "nothing alerted when the cloud audit trail was stopped; it was found during investigation", source: "INC-0043 F6, E05"}
+  - {id: L3, type: detect, finding: "nothing alerted on an admin SSH login from an address never used by admins", source: "INC-0043 F1, E07"}
+  - {id: L4, type: detect, finding: "nothing alerted on the file name encoded in DNS labels", source: "INC-0043 F4, E06"}
+  - {id: L5, type: prevent, finding: "the admin key worked from any address; C1 alone let it in from another address", source: "P8-V4 containment test T1/T2"}
+  - {id: L6, type: respond, finding: "the C1 address block was lost at every restart (01:07:55Z and again before 2026-11-05's session)", source: "INC-0043 A7; P8-V5 recovery log"}
+  - {id: L7, type: respond, finding: "how the SSH key was obtained is unknown; other hosts may still trust it", source: "INC-0043 unknowns"}
+  - {id: L8, type: respond, finding: "the old cloud key's deactivation can't be verified in the lab emulator", source: "INC-0043 A1"}
+  - {id: L9, type: process, finding: "tests registered without case logs or with broad markers can't be confirmed; 26 alerts became cases", source: "P8-V6 SIM-0003"}
+  - {id: L10, type: process, finding: "investigation tooling read the live credentials file, adding audit records to the evidence", source: "INC-0043 investigator_activity 21:01:07Z, 21:01:33Z"}
+  - {id: L11, type: process, finding: "the handover listed actions that were already done", source: "P8-V7 comms_check v2 run 2"}
+  - {id: L12, type: detect, finding: "detection ran over exports, not live: TTD 3h40m01s in the lab (production target ≤ 5 min)", source: "INC-0043 metrics, detection.raised_utc note"}
+went_well:
+  - "containment options were tested before being trusted: C1 alone was shown not to be enough (P8-V4)"
+  - "evidence was registered and hashed before eradication changed anything (P8-V3, P8-V5)"
+  - "triage didn't accept a test window alone as an explanation; that would have hidden the incident (P8-V1, P8-V6)"
+  - "TTC 13m08s from alert; recovery verified with the attacker's own steps, 14/14 (P8-V5)"

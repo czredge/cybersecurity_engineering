@@ -1,0 +1,16 @@
+  # aws_cloudtrail.audit will be created
+  # aws_iam_access_key.backup will be destroyed
+  # aws_iam_instance_profile.vetapp01 will be created
+  # aws_iam_role.vetapp01 will be created
+  # aws_iam_role_policy.backup_write_only will be created
+  # aws_iam_user.backup will be destroyed
+  # aws_iam_user_policy.backup will be destroyed
+  # aws_s3_bucket.audit will be created
+  # aws_s3_bucket_policy.audit will be created
+  # aws_s3_bucket_policy.backups_share will be destroyed
+  # aws_s3_bucket_public_access_block.audit will be created
+  # aws_s3_bucket_public_access_block.backups will be created
+  # aws_s3_bucket_server_side_encryption_configuration.backups will be created
+  # aws_s3_bucket_versioning.backups will be created
+  # aws_security_group.vetapp01 must be replaced
+Plan: 11 to add, 0 to change, 5 to destroy.

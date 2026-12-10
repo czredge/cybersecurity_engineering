@@ -1,0 +1,1 @@
+ERROR: backup path /srv/examplevet/lab45/share/treatments does not exist: refusing to run a partial backup

@@ -1,0 +1,5 @@
+process                                         1h    2h    4h    8h   24h   72h   MTD    max RTO  max RPO  driver
+P1 booking and appointments                     1     1     1     2     3     4   24h    23h      n/a      financial
+P2 clinical consultations and treatment rec     2     3     4     4     5     5   2h     1h       0.25h    patient_safety
+P3 payments and invoicing                       1     1     1     1     2     3   >72h   >71h     24h      -
+P4 client reminders                             1     1     1     1     1     2   >72h   >71h     24h      -

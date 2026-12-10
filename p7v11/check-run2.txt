@@ -1,0 +1,22 @@
+PASS  all deliverables present
+PASS  3 to 5 detection records, all valid YAML
+PASS  at least one indicator-based and one behaviour-based detection
+PASS  required detection record: every field present and filled
+PASS  ATT&CK: every technique valid in v20, not revoked, with a rationale
+PASS  tests: every detection has positive and negative tests, each with a result and evidence
+FAIL  evidence: every cited file exists and mentions the test it supports
+      DET-002 INC-0042: not mentioned in evidence/rules-run2.txt; DET-003 INC-0042: not mentioned in evidence/rules-run2.txt; DET-004 v5-background: not mentioned in evidence/tune-original.txt
+PASS  results: every non-pass result is explained (accepted, blind spot or unknown, with a reason)
+PASS  telemetry: sources, fields, freshness with a value, and a health check named
+PASS  maintenance: owner, version, review date in the next 12 months, triggers
+PASS  cost and usefulness: every number labelled [measured], [estimated] or [assumed]
+PASS  severity rationale, ≥ 2 investigation steps and ≥ 1 blind spot per detection
+PASS  comparison: indicator and behaviour sections, each with strengths and limitations
+PASS  comparison: grounded in a run: each type's limitations cite a case it missed, found in a cited test output
+PASS  coverage: every detection has a status, every mapped technique is in the coverage table
+PASS  value: measured numbers, and observed usefulness stated
+PASS  AI use: each AI-assisted component lists validation and what it got wrong
+PASS  hygiene: only reserved example domains and private/documentation IPs
+PASS  hygiene: no secrets
+
+18/19 checks passed. Structure and evidence checked; quality is for the reviewer.

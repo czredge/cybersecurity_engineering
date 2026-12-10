@@ -16,12 +16,16 @@ A disposable lab VM; the lab runs as root. Time: about 60 minutes, including the
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `evidence-summary.txt`
+- `evidence-worksheet.md`
 - `evidence_lab.sh`
+- `payload/` (1 file)
+- `sample-evidence/` (4 files)
+- `setup_lab7.sh`
 - `show_evidence.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `simulate_ransomware.sh`
 
 ## Steps
 
@@ -36,10 +40,6 @@ The options below are the ones used in the video.
 | Authentication | sshd log | | | | | |
 
 4. Go back to your P3-V9 mapping. For each step, name the evidence that would turn **assumed** or **unknown** into **observed**.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

@@ -16,14 +16,18 @@ A disposable lab VM with PostgreSQL 16. Time: about 75 minutes, including the vi
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `setup.sh`
-- `make_keys.py`
-- `test_access.py`
+- `access-worksheet.md`
+- `api.py`
 - `fix-view.sql`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `make_keys.py`
+- `out/` (9 files)
+- `setup-data.sql`
+- `setup.sh`
+- `setup.sql`
+- `test_access.py`
+- `tls/` (3 files)
 
 ## Steps
 
@@ -36,9 +40,20 @@ The options below are the ones used in the video.
 5. Check that the audit log recorded the refusals.
 6. Fix what fails (`fix-view.sql` is the video's fix for the leaking view), then run all the tests twice more.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+A protected copy of the platform's store: PostgreSQL 16 with TLS required (lab CA), SCRAM passwords, least-privilege roles, two tenants with row-level security, an HTTPS search API with hashed expiring API keys, and an audit log. Fictional ExampleVet data: North = real lab events from P5 (copied from the P5-V7 store), South = generated, labelled.
+
+| Step | Command |
+|---|---|
+| build (CA, certs, cluster, roles, policies) | `bash setup.sh` |
+| load events | north: copy from the P5-V7 store (`out/north-events.tsv`); south: `out/south-events.tsv` (generated); cases: see `setup-data.sql` |
+| issue API keys | `python3 make_keys.py` |
+| start the API | `python3 api.py` (HTTPS :8443) |
+| test every boundary | `python3 test_access.py` |
+
+Real runs (2026-11-03): `out/access-run1.txt` 15/24 (summary view leaked South to the North manager: views run with the owner's rights and owners bypass RLS; every API test failed certificate verification: lab CA lacked key usage), `access-run2.txt` 21/24 (certificates reissued), `access-run3.txt` 23/24 (FORCE RLS; D1 failed because the test's own inserts accumulated), `access-run4/5.txt` 24/24. `out/audit-sample.txt`, `out/server-log-sample.txt`.
+Not in the kit: private keys, passwords, API keys (`setup.sh` and `make_keys.py` generate them). `tls/v1/` holds the first, rejected certificates (public parts only).
 
 ## You're done when
 

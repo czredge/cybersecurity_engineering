@@ -1,0 +1,9 @@
+t=  24.8  BACKLOG  166 → 1172 KB
+t=  27.5  BACKLOG  304 → 1896 KB
+t=  40.0  BACKLOG  628 → 1871 KB
+t=  43.1  BACKLOG  854 → 3708 KB
+t=  46.7  BACKLOG  1871 → 3947 KB
+t=  56.6  BACKLOG  102 → 815 KB
+t=     -  DISK     22.6 GB free ÷ (10066/s × 753 B) = 0.8 h of headroom
+
+7 alert samples · out/run4-v3.csv

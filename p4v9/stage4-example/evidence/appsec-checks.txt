@@ -1,0 +1,8 @@
+PASS  leaked key rotated: old cookie rejected        old→403
+PASS  app still works with the rotated key           new→200
+PASS  SQL injection returns no rows (was 3)          rows=0
+PASS  no secrets in the working tree                 findings=0
+PASS  server env file is not world-readable          mode=600
+PASS  dependencies have no known vulnerabilities     advisories=0
+
+6 passed, 0 failed

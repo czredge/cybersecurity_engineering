@@ -1,0 +1,12 @@
+== run
+access.log      8607 bytes   75 lines
+app.log         7814 bytes  103 lines
+events.jsonl    3377 bytes   31 lines
+metrics.txt     1602 bytes   23 lines
+spans.jsonl    66234 bytes  142 lines
+== run2
+access.log     11382 bytes   75 lines
+app.log         7222 bytes   93 lines
+events.jsonl   13789 bytes   75 lines
+metrics.txt      902 bytes   13 lines
+spans.jsonl    69367 bytes  132 lines

@@ -1,0 +1,1 @@
+console change: tcp/6379 opened to 0.0.0.0/0 on sg-4989fbffc21a3389e (vendor support session)

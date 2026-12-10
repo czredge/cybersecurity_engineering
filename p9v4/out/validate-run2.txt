@@ -1,0 +1,14 @@
+VALIDATED     B0  DET-000  paged 26 s after the test
+SILENT        B1  DET-008  test ran, telemetry healthy, no page
+BLIND         B2  DET-010  telemetry requirement unmet: audit watch -k ssh_keys on admins' authorized_keys
+VALIDATED     B3  DET-011  paged 5 s after the test
+VALIDATED     B4  DET-012  paged 29 s after the test
+VALIDATED     B5  DET-009  paged 29 s after the test
+VALIDATED     B6  DET-007  paged 29 s after the test
+VALIDATED     B7  DET-013  paged 29 s after the test
+BLIND         B8  DET-014  telemetry requirement unmet: Postgres log lines carry %u (user)
+NOT TESTABLE  B9  DET-015  planned: the C10 prototype rejects but doesn't log
+NOT TESTABLE  B10 DET-016  planned: no heartbeat or change-rate telemetry exists
+NOT TESTABLE  B11 DET-017  planned: the 2027 register system isn't chosen yet (C18)
+
+VALIDATED 6 · SILENT 1 · BLIND 2 · NOT TESTABLE 3

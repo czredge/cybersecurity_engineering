@@ -1,0 +1,18 @@
+2026-11-03T10:29:35.286-0500	warn	builders/builders.go:40	"otlp" alias is deprecated; use "otlp_grpc" instead	{"resource": {"service.instance.id": "09beeaca-a88a-4918-b065-4f9afe9dd6cb", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "otlp", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
+2026-11-03T10:29:35.287-0500	warn	builders/builders.go:40	"filelog" alias is deprecated; use "file_log" instead	{"resource": {"service.instance.id": "09beeaca-a88a-4918-b065-4f9afe9dd6cb", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "filelog/sshd", "otelcol.component.kind": "receiver", "otelcol.signal": "logs"}
+2026-11-03T10:29:35.287-0500	warn	builders/builders.go:40	"filelog" alias is deprecated; use "file_log" instead	{"resource": {"service.instance.id": "09beeaca-a88a-4918-b065-4f9afe9dd6cb", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "filelog/nginx", "otelcol.component.kind": "receiver", "otelcol.signal": "logs"}
+2026-11-03T10:29:35.495-0500	error	fileconsumer/file.go:276	Failed to open file - unreadable	{"resource": {"service.instance.id": "09beeaca-a88a-4918-b065-4f9afe9dd6cb", "service.name": "otelcol-contrib", "service.version": "0.164.0"}, "otelcol.component.id": "filelog/sshd", "otelcol.component.kind": "receiver", "otelcol.signal": "logs", "component": "fileconsumer", "error": "open /home/claude/p5v3/lab/srv/sshd.log: permission denied", "original_path": "/home/claude/p5v3/lab/srv/sshd.log", "normalized_path": "/home/claude/p5v3/lab/srv/sshd.log"}
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/fileconsumer.(*Manager).makeFingerprint
+	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza@v0.164.1/fileconsumer/file.go:276
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/fileconsumer.(*Manager).makeReaders
+	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza@v0.164.1/fileconsumer/file.go:223
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/fileconsumer.(*Manager).consume
+	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza@v0.164.1/fileconsumer/file.go:181
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/fileconsumer.(*Manager).poll
+	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza@v0.164.1/fileconsumer/file.go:163
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/fileconsumer.(*Manager).Start.(*Manager).startPoller.func1
+	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza@v0.164.1/fileconsumer/file.go:133
+sync.(*WaitGroup).Go.func1
+	sync/waitgroup.go:258
+
+Session terminated, killing shell...

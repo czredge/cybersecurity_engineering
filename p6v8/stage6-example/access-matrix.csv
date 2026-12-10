@@ -1,0 +1,17 @@
+test,account,door,action,expect,result_file
+D1,analyst_north,database,read events,north rows only,evidence/access-run5.txt
+D2,analyst_south,database,read events,south rows only,evidence/access-run5.txt
+D3,analyst_north,database,read a south case,refuse (0 rows),evidence/access-run5.txt
+D5,manager_north,database,read case summary,north only,evidence/access-run5.txt
+D6,analyst_north,database,change an event,refuse,evidence/access-run5.txt
+D7,analyst_north,database,delete events,refuse,evidence/access-run5.txt
+D9,ingest_north,database,insert into south,refuse,evidence/access-run5.txt
+D12,analyst_north,database,delete the audit log,refuse,evidence/access-run5.txt
+D14,analyst_north,database,connect without TLS,refuse,evidence/access-run5.txt
+D15,analyst_north,database,wrong password,refuse,evidence/access-run5.txt
+A1,no key,API,GET /cases,refuse (401),evidence/access-run5.txt
+A2,expired key,API,GET /cases,refuse (401),evidence/access-run5.txt
+A4,k-analyst-north,API,search a south user,refuse (0 rows),evidence/access-run5.txt
+A6,k-manager-north,API,read raw events,refuse (403),evidence/access-run5.txt
+A8,k-analyst-north,API,plain HTTP,refuse,evidence/access-run5.txt
+L1,auditor,database,audit log records refusals,allow,evidence/audit-sample.txt

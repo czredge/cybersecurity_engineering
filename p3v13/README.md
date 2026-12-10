@@ -16,14 +16,18 @@ A disposable lab VM; the validation runs as root. Time: about 75 minutes, includ
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `allowlist-fileserver.txt`
+- `allowlist.txt`
+- `coverage-output.txt`
 - `coverage.csv`
 - `coverage_gaps.py`
-- `validation-plan.md`
+- `flow_alert.py`
+- `sink_server.py`
 - `validate_exfil.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `validation/` (6 files)
+- `validation-plan.md`
 
 ## Steps
 
@@ -34,10 +38,6 @@ The options below are the ones used in the video.
 3. Pick one blind spot near the top, and write a validation plan from `validation-plan.md`: hypothesis, cases with expected results, scope, safety, success criteria, and owner.
 4. If you can, run it. The video's example: `sudo bash validate_exfil.sh`.
 5. Record what matched, what didn't, and what you'll change, then update `coverage.csv`.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

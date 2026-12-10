@@ -1,0 +1,14 @@
+2026-11-05T01:09:52Z V1 attacker: old key from 127.0.0.77: BLOCKED (required BLOCKED) PASS
+2026-11-05T01:09:52Z V2 attacker: old key from 127.0.0.78: BLOCKED (required BLOCKED) PASS
+2026-11-05T01:09:52Z V3 business: admin with the new key: ALLOWED (required ALLOWED) PASS
+2026-11-05T01:09:52Z V4 attacker step S3: ~vetadmin/.aws/credentials: absent (required absent) PASS
+2026-11-05T01:09:52Z V5 attacker step S4: beacon lines in vetadmin's crontab: 0 (required 0) PASS
+2026-11-05T01:09:52Z V6 attacker step S5: m1.exfil.example: 0.0.0.0 (required 0.0.0.0) PASS
+2026-11-05T01:09:52Z V7 business: booking.examplevet.example: 10.40.20.5 (required 10.40.20.5) PASS
+2026-11-05T01:09:53Z V8 cloud audit trail logging: True (required True) PASS
+2026-11-05T01:09:53Z V9 new cloud key stored root-only (mode): 600 (required 600) PASS
+2026-11-05T01:09:53Z V10 C1 address block in the ruleset: absent (required present) FAIL
+2026-11-05T01:09:53Z V11 indicator hits in persistence files: 0 (required 0) PASS
+2026-11-05T01:09:53Z V12 unexplained persistence changes: 0 (required 0) PASS
+2026-11-05T01:09:53Z V13 DET-001 on our own crontab -r, with CHG-0108: 0 alerts (required 0 alerts) PASS
+2026-11-05T01:09:53Z V14 DET-001 still sees the change without a change record: 1 alerts (required 1 alerts) PASS

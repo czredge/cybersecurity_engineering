@@ -1,0 +1,4 @@
+PASS extit-adm key only (no code): refused
+PASS extit-adm key + wrong code: refused
+PASS extit-adm key + valid TOTP: accepted
+FAIL vetadmin key only (no code): refused (got 'vetadmin', want 'refused')

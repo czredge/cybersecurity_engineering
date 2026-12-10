@@ -16,15 +16,23 @@ A disposable lab VM with HAProxy and the OpenTelemetry Collector. Time: about 75
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `agent-1.yaml`
+- `agent-2.yaml`
 - `ctl.sh`
-- `monitor.py`
 - `failover.sh`
-- `reconcile.py`
+- `gateway-a.yaml`
+- `gateway-b.yaml`
+- `gateway2-a.yaml`
+- `gateway2-b.yaml`
+- `haproxy-v1.cfg`
+- `haproxy.cfg`
+- `loadgen.py`
+- `monitor.py`
 - `node-failure.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `out/` (58 files)
+- `reconcile.py`
 
 ## Steps
 
@@ -36,9 +44,18 @@ The options below are the ones used in the video.
 4. Bring the node back, and check that traffic returns to it. Try the video's fixes: a maximum connection age, then retries with redispatch.
 5. Keep every run's raw evidence, including runs you can't explain, and write up the results in `node-failure.md`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+Two collector agents (sites) → HAProxy (TCP) → two collector gateways. Fictional events with unique IDs. Needs OpenTelemetry Collector contrib (path in `ctl.sh`), HAProxy, Python 3.
+
+| Step | Command |
+|---|---|
+| start / stop everything | `bash ctl.sh start` / `stop` (PID files; never `pkill -f`) |
+| failover test (A stopped at 20 s, started at 50 s) | `bash failover.sh NAME` (default gateways) · `GWCONF=gateway2 bash failover.sh NAME` (max connection age) |
+| reconcile | `python3 reconcile.py` |
+
+`haproxy-v1.cfg` is the first load balancer config (no retries/redispatch); `haproxy.cfg` is v2. Results: `out/e1-run1*` (the unexplained loss), `out/e1-default*`, `out/e1-rep3*`, `out/e1-rep4*`, `out/e2-maxage*`, `out/e3-redispatch*`, each with a `-run/` folder of raw agent and gateway logs (from e1-default on; the site logs, about 10 MB each, are left out and regenerate with `loadgen.py`). Summary: `node-failure.md`.
+Note: e1-rep3/rep4 and e1-default ran with `haproxy-v1.cfg`; e2 too; e3 with `haproxy.cfg`.
 
 ## You're done when
 

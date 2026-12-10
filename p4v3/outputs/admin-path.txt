@@ -1,0 +1,7 @@
+$ ssh -o ProxyJump=none srv "ip -4 -o addr show eth0"
+ssh: connect to host 10.40.20.5 port 22: Connection timed out
+exit=255
+$ ssh srv "ip -4 -o addr show eth0"      # ProxyJump bastion
+eth0 10.40.20.5/24
+eth0 10.40.20.53/24
+exit=0

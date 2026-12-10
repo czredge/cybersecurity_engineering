@@ -1,0 +1,28 @@
+PASS  all deliverables present
+FAIL  3 to 5 detection records, all valid YAML
+      5 records; invalid: ['DET-002.yaml', 'DET-003.yaml', 'DET-004.yaml']
+PASS  at least one indicator-based and one behaviour-based detection
+FAIL  required detection record: every field present and filled
+      DET-002.yaml: ['purpose', 'scenario', 'protected_assets', 'attack', 'telemetry', 'logic', 'assumptions', 'tests', 'false_positives', 'exclusions', 'blind_spots', 'severity', 'severity_rationale', 'investigation', 'owner', 'version', 'review_date', 'maintenance_triggers', 'cost', 'usefulness']; DET-003.yaml: ['purpose', 'scenario', 'protected_assets', 'attack', 'telemetry', 'logic', 'assumptions', 'tests', 'false_positives', 'exclusions', 'blind_spots', 'severity', 'severity_rationale', 'investigation', 'owner', 'version', 'review_date', 'maintenance_triggers', 'cost', 'usefulness']; DET-004.yaml: ['purpose', 'scenario', 'protected_assets', 'attack', 'telemetry', 'logic', 'assumptions', 'tests', 'false_positives', 'exclusions', 'blind_spots', 'severity', 'severity_rationale', 'investigation', 'owner', 'version', 'review_date', 'maintenance_triggers', 'cost', 'usefulness']
+PASS  ATT&CK: every technique valid in v20, not revoked, with a rationale
+FAIL  tests: every detection has positive and negative tests, each with a result and evidence
+      DET-002.yaml: no positive test; DET-002.yaml: no negative test; DET-003.yaml: no positive test; DET-003.yaml: no negative test; DET-004.yaml: no positive test; DET-004.yaml: no negative test
+PASS  evidence: every cited file exists and mentions the test it supports
+PASS  results: every non-pass result is explained (accepted, blind spot or unknown, with a reason)
+FAIL  telemetry: sources, fields, freshness with a value, and a health check named
+      DET-002.yaml: freshness has no value; DET-002.yaml: no health_check; DET-002.yaml: no fields; DET-003.yaml: freshness has no value; DET-003.yaml: no health_check; DET-003.yaml: no fields; DET-004.yaml: freshness has no value; DET-004.yaml: no health_check; DET-004.yaml: no fields
+FAIL  maintenance: owner, version, review date in the next 12 months, triggers
+      DET-002.yaml: review_date missing or invalid; DET-002.yaml: owner or version missing; DET-003.yaml: review_date missing or invalid; DET-003.yaml: owner or version missing; DET-004.yaml: review_date missing or invalid; DET-004.yaml: owner or version missing
+PASS  cost and usefulness: every number labelled [measured], [estimated] or [assumed]
+FAIL  severity rationale, ≥ 2 investigation steps and ≥ 1 blind spot per detection
+      incomplete: ['DET-002.yaml', 'DET-003.yaml', 'DET-004.yaml']
+PASS  comparison: indicator and behaviour sections, each with strengths and limitations
+PASS  comparison: grounded in a run: each type's limitations cite a case it missed, found in a cited test output
+FAIL  coverage: every detection has a status, every mapped technique is in the coverage table
+      no status: ['DET-002.yaml', 'DET-003.yaml', 'DET-004.yaml']; techniques missing: []
+PASS  value: measured numbers, and observed usefulness stated
+PASS  AI use: each AI-assisted component lists validation and what it got wrong
+PASS  hygiene: only reserved example domains and private/documentation IPs
+PASS  hygiene: no secrets
+
+12/19 checks passed. Structure and evidence checked; quality is for the reviewer.

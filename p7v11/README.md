@@ -16,11 +16,20 @@ Your Stage 7 labs. Time: about 20 to 25 hours.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `ai-use.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `attack-ids-v20.tsv`
+- `check-draft-run1.txt`
+- `check-draft-run2.txt`
+- `check-run1.txt`
+- `check-run2.txt`
+- `check-run3.txt`
+- `check-run4.txt`
+- `check_package.py`
+- `check_package_v1.py`
+- `detection-template.yaml`
+- `draft-with-mistakes/` (27 files)
+- `stage7-example/` (27 files)
 
 ## Steps
 
@@ -41,6 +50,19 @@ The lab uses these files. Some come with this folder; others you create as you w
 4. Hand in the package, the checker output, and your ATT&CK version. No secrets; reserved domains and addresses only.
 
 **Rubric:** the same six questions as every stage, each scored 0, 1, or 2.
+
+## About this kit
+
+- `../stage7-project-brief.md`: the brief and hand-in checklist.
+- `detection-template.yaml`: the required detection record.
+- `check_package.py`: checks a package (`python3 check_package.py PACKAGE --today YYYY-MM-DD`). Needs PyYAML.
+  - `check_package_v1.py` is the first version. It passed a comparison with no indicator limitations.
+- `attack-ids-v20.tsv`: ATT&CK Enterprise v20 technique IDs, names and revocations, extracted from MITRE's attack-stix-data (ATT&CK terms of use apply).
+- `stage7-example/`: worked example. Five detections (four behaviour, one indicator), tests, the indicator-vs-behaviour experiment (`tests/compare.py`, needs the P5-V7 store), coverage, value and AI use.
+- `draft-with-mistakes/`: the example with 11 planted mistakes.
+- `check-*.txt`: real checker runs (see the brief).
+
+Fictional data only. Background events are generated; INC-0042 and the Stage 5 check are real lab events.
 
 ## You're done when
 

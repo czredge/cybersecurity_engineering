@@ -1,0 +1,22 @@
+platform started
+trace port-58279  vetadmin from 127.0.0.77
+written    14:23:35.321  +      0 ms   total   0.00 s
+collected  14:23:35.515  +    194 ms   total   0.19 s
+processed  14:23:35.822  +    308 ms   total   0.50 s
+stored     14:23:35.831  +      8 ms   total   0.51 s
+alert      —
+case       —
+
+trace port-56853  vetadmin from 127.0.0.77
+written    14:24:35.557  +      0 ms   total   0.00 s
+collected  14:24:35.714  +    158 ms   total   0.16 s
+processed  14:24:35.936  +    221 ms   total   0.38 s
+stored     14:24:35.943  +      7 ms   total   0.39 s
+alert      —
+case       —
+
+trace port-54557  vetadmin from 127.0.0.77
+
+[killed]
+events stored=3
+alerts=0

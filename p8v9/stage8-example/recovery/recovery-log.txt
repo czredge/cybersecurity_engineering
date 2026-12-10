@@ -1,0 +1,11 @@
+2026-11-05T01:09:40Z CHG-0108 opened for eradication: vetadmin crontab, 2026-11-05T01:09:40Z → 2026-11-05T02:09:40Z
+2026-11-05T01:09:40Z evidence: all evidence matches the register
+2026-11-05T01:09:47Z lab services started (sshd, dnsmasq, nft egress table, auditd + cron watches, cloud emulator)
+2026-11-05T01:09:47Z C1 address block: MISSING (nft rules don't survive a container restart) → re-applied
+2026-11-05T01:09:47Z C3 sinkhole: present (config file persists)
+2026-11-05T01:09:47Z C2 key replacement: present
+2026-11-05T01:09:47Z beacon removed: vetadmin crontab saved to quarantine/ (sha256 recorded), then crontab -r
+2026-11-05T01:09:48Z cloud key: old file quarantined; new key for IAM user backup-svc stored root-only (/etc/examplevet, 0600). Old key AKIDLABEXAMPLE0001: deactivation NOT TESTABLE in the emulator
+2026-11-05T01:09:48Z cloud audit trail restored and logging (emulator state rebuilt after restart)
+2026-11-05T01:09:53Z evidence: all evidence matches the register
+2026-11-05T01:09:53Z verification: 14 PASS · 0 FAIL

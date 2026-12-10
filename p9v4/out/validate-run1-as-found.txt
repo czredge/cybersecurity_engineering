@@ -1,0 +1,14 @@
+TEST FAILED   B1  DET-008  exit 255; telemetry requirement unmet: sshd on 2222 with LogLevel VERBOSE
+BLIND         B2  DET-010  telemetry requirement unmet: audit watch -k ssh_keys on admins' authorized_keys
+TEST FAILED   B3  DET-011  Could not connect to the endpoint URL: "http://127.0.0.1:4566/"; telemetry requirement unmet: cloud API recorder on
+TEST FAILED   B4  DET-012  Could not connect to the endpoint URL: "http://127.0.0.1:4566/examplevet-backups; telemetry requirement unmet: cloud API recorder on
+TEST FAILED   B5  DET-009  ;; communications error to 127.0.0.2#53: connection refused
+;; no servers could ; telemetry requirement unmet: dnsmasq with --log-queries
+TEST FAILED   B6  DET-007  Could not connect to the endpoint URL: "http://127.0.0.1:4566/examplevet-backups; telemetry requirement unmet: cloud API recorder on
+TEST FAILED   B7  DET-013  Could not connect to the endpoint URL: "http://127.0.0.1:4566/examplevet-backups; telemetry requirement unmet: cloud API recorder on
+BLIND         B8  DET-014  telemetry requirement unmet: Postgres log lines carry %u (user)
+NOT TESTABLE  B9  DET-015  planned: the C10 prototype rejects but doesn't log
+NOT TESTABLE  B10 DET-016  planned: no heartbeat or change-rate telemetry exists
+NOT TESTABLE  B11 DET-017  planned: the 2027 register system isn't chosen yet (C18)
+
+BLIND 2 · TEST FAILED 6 · NOT TESTABLE 3

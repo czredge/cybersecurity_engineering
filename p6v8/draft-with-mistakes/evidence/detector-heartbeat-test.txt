@@ -1,0 +1,15 @@
+# detector heartbeat fault test, run 4 (2026-11-04, P6-V2 lab platform)
+# run 1: detector alive but no heartbeat after the database's crash recovery; runs 2-3: the PID I killed was a wrapper shell, not the detector
+## healthy: detector PIDs 445 
+2026-11-04 09:28:27  OK detector: heartbeat 2.4 s ago
+2026-11-04 09:28:33  OK detector: heartbeat 3.3 s ago
+## fault: kill 445
+[1]+  Terminated              nohup python3 -u detect.py > run/detect-5.log 2>&1
+detectors left: 
+2026-11-04 09:28:40  OK detector: heartbeat 10.3 s ago
+2026-11-04 09:28:46  STALE detector: last heartbeat 16 s ago (limit 15 s)
+2026-11-04 09:28:52  STALE detector: last heartbeat 22 s ago (limit 15 s)
+2026-11-04 09:28:58  STALE detector: last heartbeat 28 s ago (limit 15 s)
+## recovery
+2026-11-04 09:29:06  OK detector: heartbeat 2.5 s ago
+detector PID 481

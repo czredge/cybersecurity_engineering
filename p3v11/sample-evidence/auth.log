@@ -1,0 +1,19 @@
+2026-11-02T11:46:12.648 Server listening on 127.0.0.1 port 2222.
+2026-11-02T11:46:15.171 Connection from 127.0.0.1 port 45712 on 127.0.0.1 port 2222 rdomain ""
+2026-11-02T11:46:15.294 Invalid user admin from 127.0.0.1 port 45712
+2026-11-02T11:46:15.295 Connection closed by invalid user admin 127.0.0.1 port 45712 [preauth]
+2026-11-02T11:46:15.616 Connection from 127.0.0.1 port 45718 on 127.0.0.1 port 2222 rdomain ""
+2026-11-02T11:46:15.745 Invalid user administrator from 127.0.0.1 port 45718
+2026-11-02T11:46:15.747 Connection closed by invalid user administrator 127.0.0.1 port 45718 [preauth]
+2026-11-02T11:46:16.060 Connection from 127.0.0.1 port 45728 on 127.0.0.1 port 2222 rdomain ""
+2026-11-02T11:46:16.184 Connection closed by authenticating user backup 127.0.0.1 port 45728 [preauth]
+2026-11-02T11:46:16.495 Connection from 127.0.0.1 port 45744 on 127.0.0.1 port 2222 rdomain ""
+2026-11-02T11:46:16.623 Accepted key ED25519 SHA256:RkXFi2K4FKlXkPs422JBoob1WI3F5/OUi5eCjiA6ZdU found at /home/extit/.ssh/authorized_keys:1
+2026-11-02T11:46:16.631 Postponed publickey for extit from 127.0.0.1 port 45744 ssh2 [preauth]
+2026-11-02T11:46:16.631 Accepted key ED25519 SHA256:RkXFi2K4FKlXkPs422JBoob1WI3F5/OUi5eCjiA6ZdU found at /home/extit/.ssh/authorized_keys:1
+2026-11-02T11:46:16.640 Accepted publickey for extit from 127.0.0.1 port 45744 ssh2: ED25519 SHA256:RkXFi2K4FKlXkPs422JBoob1WI3F5/OUi5eCjiA6ZdU
+2026-11-02T11:46:16.653 User child is on pid 2838
+2026-11-02T11:46:16.697 Starting session: command for extit from 127.0.0.1 port 45744 id 0
+2026-11-02T11:46:16.897 Received disconnect from 127.0.0.1 port 45744:11: disconnected by user
+2026-11-02T11:46:16.898 Disconnected from user extit 127.0.0.1 port 45744
+2026-11-02T11:46:17.941 Received signal 15; terminating.

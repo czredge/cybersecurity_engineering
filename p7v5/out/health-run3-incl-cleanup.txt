@@ -1,0 +1,11 @@
+13:53:56  cron_file rules removed (6/7 left)
+13:53:59  telemetry restored
+13:53:59  auditd stopped
+13:54:02  auditd started
+13:54:02  telemetry restored
+13:54:04  cron_file rules removed (6/7 left)
+R0 telemetry gap · DET-001 blind 13:53:56 → 13:53:59 · severity=high · re-run R1 for this window when evidence is recovered
+R0 telemetry gap · DET-001 blind 13:53:59 → 13:54:02 · severity=high · re-run R1 for this window when evidence is recovered
+R0 telemetry gap · DET-001 blind since 13:54:04 (still open) · severity=high
+
+3 gap(s) between 13:53:32 and 13:54:04

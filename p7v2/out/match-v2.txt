@@ -1,0 +1,5 @@
+v2: 8 indicators checked (discarded ones skipped)
+  alert  domain  exfil.example  logs_dns  4  2026-11-03 10:31:03  2026-11-03 10:34:44  real
+  alert  ipv4  198.51.100.23  logs_auth  70  2026-11-03 09:56:29  2026-11-03 09:56:45  real
+  alert  ipv4  198.51.100.23  logs_web  140  2026-11-03 09:56:29  2026-11-03 09:56:45  real
+2 indicator(s) found in telemetry

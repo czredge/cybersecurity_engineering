@@ -1,0 +1,24 @@
+PASS  all deliverables present
+PASS  risks: likelihood and impact 1–5, before and after
+PASS  risks: residual not higher than inherent
+PASS  controls: every high risk (score ≥ 15) has an implemented preventive control
+PASS  controls: benchmark reference (or 'none: why'), operational impact, owner and status
+PASS  controls: every risk they cite is in risks.csv
+PASS  controls: every implemented control has a validation
+PASS  controls: every implemented control has a negative test (something refused or caught)
+PASS  validation: expected, observed, pass/fail, kind and date on every test
+PASS  validation: every evidence file exists
+PASS  validation: every failed test links to a remediation record
+PASS  exceptions: compensating control, owner, approver and expiry on each
+PASS  exceptions: expiry in the future and within 12 months
+PASS  exceptions: every excepted control has an exception record
+PASS  remediation: status, priority, and verification evidence for closed records
+PASS  recovery: RTO, RPO, numbered steps, measured result, tested in the last 12 months
+PASS  residual: every risk discussed
+PASS  residual: each technique has a status and a monitoring need
+PASS  ATT&CK: technique IDs valid in Enterprise ATT&CK v20.0
+PASS  decisions: at least five, each with alternatives and what would change your mind
+PASS  hygiene: only reserved example domains and private/documentation IPs
+PASS  hygiene: no secrets (keys, credential assignments, password hashes)
+
+22/22 checks passed. Structure and evidence links checked; quality is for the reviewer.

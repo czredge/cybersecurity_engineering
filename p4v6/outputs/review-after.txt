@@ -1,0 +1,3 @@
+ACCEPTED  PUBLIC-BUCKET     examplevet-site    policy 'publicWebsite' lets anyone s3:GetObject  [exception: public website assets only (flyers and images); no client data may be stored here; owner Practice manager; review 2027-05-01]
+
+0 finding(s), 1 accepted exception(s)

@@ -1,0 +1,5 @@
+# capacity, measured after run 3 (2026-11-03 16:01 EST)
+gateway.jsonl 356,882,406 B for 1,260,938 lines = 283 B/event (never rotated)
+auth.log 170,301,368 B = 135 B/event
+events table 404 MB incl. indexes, 1,260,935 rows = 335 B/event
+/dev/vda        252G   21G   22G  50% /

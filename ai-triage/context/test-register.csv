@@ -1,0 +1,3 @@
+id,host,start,end,owner,what,markers
+STAGE5-VERIFY,vetsrv01+router01,2026-11-03T10:30:00-05:00,2026-11-03T10:36:00-05:00,Security,P5-V3 end-to-end collection check (verify.py),"ssh vetadmin from 127.0.0.77; web /marker-N; dns mN.exfil.example (same N)"
+SIM-2026-011,vm,2026-11-04T13:00:00-05:00,2026-11-04T17:00:00-05:00,Security,DET-001 validation (P7-V5 simulate.sh),"marker # P7-V5-LAB; case log evidence/sim-2026-011-cases.txt; parent = simulate.sh"

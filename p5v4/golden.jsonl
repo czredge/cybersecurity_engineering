@@ -1,0 +1,11 @@
+{"sample": 12, "expect": {"@timestamp": "2026-11-03T15:31:03.963Z", "host.name": "router01", "event.category": ["network"], "dns.question.name": "m19863.exfil.example", "dns.question.type": "A", "source.ip": "127.0.0.1"}}
+{"sample": 14, "expect": {"@timestamp": "2026-11-03T15:31:03.000Z", "host.name": "vetsrv01", "source.ip": "127.0.0.1", "http.request.method": "GET", "url.path": "/marker-19863", "http.response.status_code": 200, "http.response.body.bytes": 21, "user_agent.original": "curl/8.5.0"}}
+{"sample": 15, "expect": {"host.name": "vetsrv01", "event.category": ["authentication"], "event.outcome": "success", "user.name": "vetadmin", "source.ip": "127.0.0.77", "source.port": 39889, "tags": ["timestamp_from_observed"]}}
+{"sample": 17, "expect": {"event.category": ["session"], "event.type": ["end"], "user.name": "vetadmin", "source.ip": "127.0.0.77", "source.port": 39889}}
+{"sample": 18, "expect": {"@timestamp": "2026-11-03T15:31:03.936Z", "host.name": "pc-frontdesk", "event.category": ["process"], "event.type": ["start"], "process.pid": 917, "process.parent.pid": 916, "user.id": "30034", "auditd.sequence": 22}}
+{"sample": 31, "expect": {"@timestamp": "2026-11-03T15:32:45.452Z", "process.executable": "/usr/bin/printf", "process.args": ["/usr/bin/printf", "marker-19965"], "process.command_line": "/usr/bin/printf marker-19965", "auditd.sequence": 31}}
+{"sample": 21, "expect": {"host.name": "aws-account-lab", "cloud.provider": "aws", "event.action": "StopLogging", "event.category": ["configuration"], "event.type": ["change"]}}
+{"sample": 54, "expect": {"host.name": "vetsrv01", "restic.snapshot_count": 1}}
+{"sample": 74, "expect": {"@timestamp": "2026-11-03T14:56:29.000Z", "source.ip": "127.0.0.50", "http.request.method": "POST", "url.path": "/login", "http.response.status_code": 401, "http.request.id": "0fbfb0a64f9a0439f3edfc903c75fdef", "event.duration": 3000000, "user_agent.original": "python-requests/2.32.3"}}
+{"sample": 153, "expect": {"@timestamp": "2026-11-03T14:56:29.000Z", "source.ip": "127.0.0.50", "http.request.method": "POST", "url.path": "/login", "http.response.status_code": 401}}
+{"sample": 234, "expect": {"@timestamp": "2026-11-03T14:56:19.630Z", "event.action": "data_access", "user.name": "bob", "source.ip": "127.0.0.10", "http.request.id": "d951a6c6c256031db42710b56d7c746d", "portal.rows_returned": 1}}

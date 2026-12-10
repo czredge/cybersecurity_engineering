@@ -1,0 +1,16 @@
+folder      policy        files  found by content
+records     Confidential     40  Confidential 40
+treatment   Confidential     20  Confidential 20
+invoices    Internal         15  Internal 15
+marketing   Public            4  Confidential 1, Public 3
+exports     Confidential      4  Confidential 4
+
+MISPLACED  marketing/mailing-list.csv: Confidential data in a Public folder
+PLAINTEXT  exports/balances-2026-08.csv: policy says encrypted at rest
+RETENTION  exports/balances-2026-08.csv: 64 days old (limit 30)
+PLAINTEXT  exports/balances-2026-09.csv: policy says encrypted at rest
+RETENTION  exports/balances-2026-09.csv: 34 days old (limit 30)
+PLAINTEXT  exports/balances-2026-10.csv: policy says encrypted at rest
+PLAINTEXT  exports/balances-2026-11.csv: policy says encrypted at rest
+
+7 finding(s)

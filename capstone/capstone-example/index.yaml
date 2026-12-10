@@ -1,0 +1,15 @@
+# Capstone package: ExampleVet (FICTIONAL), worked example. Each deliverable lists its evidence files (paths relative to this folder).
+organisation: ExampleVet (fictional veterinary practice, 3 clinics)
+lab_statement: "LAB EXERCISE. Fictional organisation, people and data; loopback stand-in addresses; local cloud emulator; fake lab keys."
+deliverables:
+  D01: {name: "Architecture diagram and asset inventory", files: [d01/design-as-built.png, d01/design.yaml, d01/assets.csv]}
+  D02: {name: "Risk assessment and threat model", files: [d02/risks.csv, d02/appetite.yaml, d02/detection-map.yaml]}
+  D03: {name: "Hardened configurations and verification", files: [d03/verify-run2.txt, d03/mfa-run2.txt, d03/c1-test-run2.txt, d03/keysource-run2.txt]}
+  D04: {name: "Automated deployment or configuration", files: [d04/start.sh, d04/inc0043.nft, d04/c1-test-run2.txt, d04/CHG-0112-after-restart.txt]}
+  D05: {name: "Telemetry pipeline and health checks", files: [d05/pipeline.py, d05/rules.py, d05/watchdog.sh, d05/backup_fresh.py, d05/backup-fresh-run2.txt]}
+  D06: {name: "Tested detections and ATT&CK mapping", files: [d06/validate-run3.txt, d06/detection-map.yaml, d06/coverage-run3.txt]}
+  D07: {name: "Incident investigation and response report", files: [d07/INC-0043.yaml, d07/timeline.md, d07/tech-update-4.md, d07/mgmt-update-4.md]}
+  D08: {name: "Recovery evidence and runbook", files: [d08/RECOVERY.md, d08/verify.txt, d08/measure-restore.txt, d08/measure-backup-schedule.txt, d08/backup-fresh-run2.txt]}
+  D09: {name: "Detection value assessment", files: [d09/VALUE-REVIEW.md, d09/OPERATING-PLAN.md, d09/assumptions.yaml]}
+  D10: {name: "Management summary", files: [SUMMARY.md]}
+demo: {plan: demo/sim-plan.yaml, steps: demo/steps.json, observed: demo/report-run2.txt, pages: demo/pager.log, cannot: demo/CANNOT.md, cleanup: demo/cleanup.txt}

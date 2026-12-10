@@ -1,0 +1,11 @@
+2026-11-05T00:52:51Z lab: services started; emulator trail recreated in the stopped state the incident left (emulator state is lost on restart)
+2026-11-05T00:52:51Z evidence: all evidence matches the register
+2026-11-05T00:52:51Z pre-containment state saved: 4 files hashed (out/pre/)
+2026-11-05T00:52:53Z C0 applied for test: isolate vetsrv01 (all SSH inbound dropped)
+2026-11-05T00:52:59Z C0 rolled back: isolation also locks out the clinic's own admin and (in production) the file share + scheduling
+2026-11-05T00:52:59Z C1 applied: drop 127.0.0.77 → sshd (rollback: nft flush chain inet inc0043 in)
+2026-11-05T00:53:02Z C2 applied: compromised key removed from vetadmin's authorized_keys (kept in quarantine/), new key issued to the admin (rollback: restore out/pre/authorized_keys)
+2026-11-05T00:53:04Z C3 applied: exfil.example → 0.0.0.0 at the resolver (queries still logged) (rollback: remove the line, restart dnsmasq)
+2026-11-05T00:53:05Z C4 applied: StartLogging examplevet-audit. Key AKIDLABEXAMPLE0001 deactivation: NOT TESTABLE here (the emulator doesn't check keys)
+2026-11-05T00:53:09Z rollback tests done; controls re-applied
+2026-11-05T00:53:09Z evidence: all evidence matches the register

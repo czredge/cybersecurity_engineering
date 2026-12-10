@@ -1,0 +1,27 @@
+# INC-0043 engineering tasks (LAB). Every task: finding(s), owner role, due date, priority, and an acceptance test that can fail.
+# acceptance.cmd runs in the lab (exit 0 = pass). acceptance.procedure is for environments the lab can't reach, with the expected result.
+- {id: T-01, findings: [L1], type: prevent, priority: P1, title: "No cloud keys in home directories; weekly sweep", owner: IT admin, due: "2026-11-12", status: done,
+   acceptance: {cmd: "bash tests/no_cloud_keys_in_homes.sh"}}
+- {id: T-02, findings: [L2], type: detect, priority: P1, title: "DET-007 alert when the cloud audit trail is stopped, deleted or narrowed", owner: Security, due: "2026-11-12", status: done,
+   acceptance: {cmd: "bash tests/detections.sh"}}
+- {id: T-03, findings: [L3], type: detect, priority: P1, title: "DET-008 alert on admin SSH login from an unapproved source", owner: Security, due: "2026-11-12", status: done,
+   acceptance: {cmd: "bash tests/detections.sh"}}
+- {id: T-04, findings: [L4], type: detect, priority: P2, title: "DET-009 alert on hex-encoded DNS labels (base32/base64 not covered: see T-13)", owner: Security, due: "2026-11-12", status: done,
+   acceptance: {cmd: "bash tests/detections.sh"}}
+- {id: T-05, findings: [L6], type: respond, priority: P1, title: "Load incident controls at every start (CHG-0109)", owner: IT admin, due: "2026-11-06", status: done,
+   acceptance: {cmd: "bash tests/c1_after_restart.sh"}}
+- {id: T-06, findings: [L5], type: prevent, priority: P1, title: "Admin key accepted only from the admin workstation (CHG-0110)", owner: IT admin, due: "2026-11-12", status: done,
+   acceptance: {cmd: "bash tests/admin_key_source.sh"}}
+- {id: T-07, findings: [L7], type: respond, priority: P1, title: "Old admin key trusted nowhere: this host, then every host", owner: IT admin, due: "2026-11-12", status: open,
+   acceptance: {cmd: "bash tests/old_key_nowhere.sh", procedure: "fleet scan of authorized_keys for SHA256:fHlRg… on every host; expected 0 hosts"}}
+- {id: T-08, findings: [L8], type: respond, priority: P1, title: "Confirm the old cloud key is rejected by the provider", owner: Cloud owner, due: "2026-11-06", status: open,
+   acceptance: {procedure: "call the provider's identity API with AKIDLABEXAMPLE0001; expected: invalid or disabled key error, recorded with time"}}
+- {id: T-09, findings: [L9], type: process, priority: P2, title: "Test register: case log and specific marker required; legacy entries flagged", owner: Security, due: "2026-11-20", status: done,
+   acceptance: {cmd: "python3 tests/register_check.py"}}
+- {id: T-10, findings: [L10], type: process, priority: P2, title: "Investigation tooling reads collected copies only", owner: Security, due: "2026-11-20", status: open}
+- {id: T-11, findings: [L11], type: process, priority: P3, title: "Check every update and handover against the record before sending", owner: Security, due: "2026-11-20", status: done,
+   acceptance: {cmd: "bash tests/handover_fresh.sh"}}
+- {id: T-12, findings: [L12], type: detect, priority: P1, title: "Run DET-001 and DET-007–009 live, every 5 minutes", owner: Security, due: "2026-11-27", status: open,
+   acceptance: {procedure: "next simulation (SIM-2026-013): TTD from first malicious event to alert ≤ 5 min for each detection"}}
+- {id: T-13, findings: [L4], type: detect, priority: P3, title: "Extend DET-009 to base32/base64 labels", owner: Security, due: "2026-12-05", status: accepted-risk,
+   acceptance: {accepted_by: Practice manager, reason: "no base32/base64 DNS use seen; DET-009 covers the observed technique", review: "2026-12-05"}}

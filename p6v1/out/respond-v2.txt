@@ -1,0 +1,3 @@
+playbook v2: beacon SYNs seen by the capture  before 4 · contained (12 s) 1 · after release 3
+auditd connect records by alice → 198.51.100.11 (whole test): 47
+alice processes still running: 2

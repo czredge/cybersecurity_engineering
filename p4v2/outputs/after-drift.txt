@@ -1,0 +1,9 @@
+FAIL  C1 SSH: no root, no passwords (sshd -T)            permitrootlogin no passwordauthentication yes 
+PASS  C2 firewall: 443 all, 22 admin only, rest closed   staff→443 open · staff→22 closed · admin→22 open · staff→6379 closed
+PASS  C3 Redis: loopback only, password required         listen 127.0.0.1:6379 · unauthenticated ping: NOAUTH Authentication required.
+PASS  C4 patches: none pending, automatic updates on     pending 0 · Unattended-Upgrade "1"
+PASS  C5 kernel settings (5)                             all as expected
+FAIL  C6 permissions: shadow 640, nothing world-writable shadow 640 root:shadow · world-writable in /etc: /etc/examplevet-app.conf 
+PASS  C7 audit: sudoers, sshd config, SSH keys watched   9 rules loaded
+
+5 passed, 2 failed

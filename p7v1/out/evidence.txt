@@ -1,0 +1,8 @@
+procedure                                     crontab executed (auditd)   cron file written (auditd)      who (uid · auid)        hash changed              
+P1 alice: crontab -                           yes                         yes · crontab fchmod/openat/re  alice · unset           spool/alice               
+P2 root: file in /etc/cron.d                  no                          yes · sh openat                 root · unset            /etc/cron.d/lab-p7v1      
+P3 root: python appends /etc/crontab          no                          yes · python3 openat            root · unset            /etc/crontab              
+P4 root: python writes bob's spool file       no                          yes · python3 chmod/chown/open  root · unset            spool/bob                 
+
+hash changes (before → after): 4 files: /etc/cron.d/lab-p7v1, /etc/crontab, /var/spool/cron/crontabs/alice, /var/spool/cron/crontabs/bob
+cron daemon running during the test: no (container: the jobs were installed but never ran)

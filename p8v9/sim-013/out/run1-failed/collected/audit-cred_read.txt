@@ -1,0 +1,7 @@
+----
+type=PROCTITLE msg=audit(11/05/26 15:43:49.990:53) : proctitle=auditctl -w /etc/examplevet/backup.env -p r -k cred_read 
+type=PATH msg=audit(11/05/26 15:43:49.990:53) : item=0 name=/etc/examplevet/ inode=1573427 dev=fe:00 mode=dir,755 ouid=root ogid=root rdev=00:00 obj=unlabeled nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(11/05/26 15:43:49.990:53) : cwd=/home/claude/p8v9/kit/sim-013 
+type=SOCKADDR msg=audit(11/05/26 15:43:49.990:53) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(11/05/26 15:43:49.990:53) : arch=x86_64 syscall=sendto success=yes exit=1092 a0=0x4 a1=0x7ffd0ba6a600 a2=0x444 a3=0x0 items=1 ppid=1628 pid=1707 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=auditctl exe=/usr/sbin/auditctl subj=kernel key=(null) 
+type=CONFIG_CHANGE msg=audit(11/05/26 15:43:49.990:53) : auid=unset ses=unset subj=kernel op=add_rule key=cred_read list=exit res=yes 

@@ -1,0 +1,3 @@
+snapshots: 363 partitions · live: 247 · snapshots of DELETED partitions: 116
+  e.g. logs_dns_2026_07_07 … logs_web_2026_10_03
+after snapshot lifecycle: 247 partition snapshots remain (expected 247 live + 0)

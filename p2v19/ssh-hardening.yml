@@ -1,0 +1,22 @@
+---
+- name: Stage 2 project 1 - SSH hardening drop-in
+  hosts: localhost
+  connection: local
+  vars:
+    dropin: /etc/ssh/sshd_config.d/20-stage2.conf
+  tasks:
+    - name: Install hardening drop-in (validated before it is put in place)
+      ansible.builtin.copy:
+        src: files/20-stage2.conf
+        dest: "{{ dropin }}"
+        mode: "0644"
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Check effective config
+
+  handlers:
+    # On a real lab VM, also reload sshd here (ansible.builtin.service: name=ssh state=reloaded).
+    - name: Check effective config
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: eff
+      changed_when: false
+      failed_when: "'permitrootlogin no' not in eff.stdout"

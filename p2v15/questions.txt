@@ -1,0 +1,10 @@
+the website says bad gateway, what should I check?|runbook-nginx.md#Website shows 502 Bad Gateway
+I forgot my password, how do I get back in?|onboarding.md#Forgotten passwords
+Can the root account log in remotely?|runbook-ssh.md#Root access
+How long do we keep backups?|backup-policy.md#Retention
+Who deployed the log cleanup and when?|change-2026-031.md#Details
+When does the certificate expire?|runbook-nginx.md#Certificates
+How do I undo the log cleanup change?|change-2026-031.md#Rollback
+Why did the KEV job fail under cron?|kev-notes.md#Known issue (fixed)
+What is the VPN server's IP address?|NONE
+What's the office wifi password?|NONE

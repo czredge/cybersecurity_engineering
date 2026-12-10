@@ -1,0 +1,7 @@
+account      SSH login            password  groups               sudo                           SSH keys         MFA
+extit        yes                  locked    clinicstaff          ALL (no password)              1 unrestricted   -
+extit-adm    yes                  locked    -                    none                           1 unrestricted   -
+alice        yes                  locked    clinicstaff          none                           none             -
+clinicadmin  yes                  set       -                    ALL (no password)              none             -
+dana         yes                  set       -                    none                           1 unrestricted   -
+backupsvc    yes                  locked    -                    none                           1 unrestricted   -

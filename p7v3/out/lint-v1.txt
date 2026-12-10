@@ -1,0 +1,15 @@
+PASS  record: every field of the required detection record is filled
+PASS  ATT&CK: techniques valid in v20.0, each with a rationale
+PASS  assets: every protected asset is in the asset inventory
+PASS  telemetry: auditd.file is a collected source in the Stage 5 plan
+FAIL  telemetry: auditd.file maps every required field
+      not mapped: ['@timestamp', 'process.executable', 'process.parent.executable']
+FAIL  telemetry: the audit rules actually watch every required path
+      no audit rule for: ['/etc/crontab', '/etc/cron.d', '/var/spool/cron']
+FAIL  filters: no adopted filter drops evidence this detection or its investigation needs
+      agent-filter-v2.yaml drops USER_START/USER_END records for cron (Stage 5 filter F2): the job's execution evidence
+PASS  expected benign behaviour measured, with evidence
+PASS  tests: ≥ 3 positive procedures and ≥ 2 negative cases planned
+PASS  maintenance: review date in the next 12 months; triggers listed
+
+7/10 checks passed · DET-001 v1

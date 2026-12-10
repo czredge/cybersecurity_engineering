@@ -1,0 +1,5 @@
+PASS extit-adm key only (no code): refused
+PASS extit-adm key + wrong code: refused
+PASS extit-adm key + valid TOTP: accepted
+PASS vetadmin key only (no code): refused
+PASS vetadmin key + valid TOTP: accepted

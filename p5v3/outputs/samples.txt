@@ -1,0 +1,25 @@
+records in the central store, by host / method / dataset
+  (none)          syslog    -                    14
+  aws-account-lab api-pull  cloud.audit          12
+  pc-frontdesk    agent     auditd.exec          10
+  vetsrv01        agent     nginx.access          4
+  vetsrv01        agent     sshd.auth            14
+  vetsrv01        custom    restic.inventory     15
+
+# (none) / syslog / -
+{"resource": {}, "timeUnixNano": "1793720084447896000", "attributes": {"version": "1", "priority": "158", "hostname": "router01", "appname": "dnsmasq", "facility_text": "local3", "facility": "19"}, "body": "<158>1 2026-11-03T10:34:44.447896-05:00 router01 dnsmasq - - - Nov  3 10:34:44 dnsmasq[863"}
+
+# aws-account-lab / api-pull / cloud.audit
+{"resource": {"host.name": "aws-account-lab", "host.role": "cloud", "collector.method": "api-pull", "collector.name": "api_pull.py", "event.dataset": "cloud.audit"}, "timeUnixNano": "1793720084000000000", "attributes": {"event.action": "StopLogging", "cloud.access_key_id": "AKIDLABEXAMPLE0001", "user_agent.original": "Boto3/1.43.123 md/Botocore#1.43.123 ua/2"}, "body": "StopLogging by AKIDLABEXAMPLE0001"}
+
+# pc-frontdesk / agent / auditd.exec
+{"resource": {"event.dataset": "auditd.exec", "host.name": "pc-frontdesk", "host.role": "endpoint", "collector.method": "agent"}, "timeUnixNano": "0", "attributes": {"log.file.path": "/var/log/audit/audit.log", "log.file.name": "audit.log"}, "body": "type=PROCTITLE msg=audit(1793720084.420:41): proctitle=2F7573722F62696E2F7072696E7466006D6"}
+
+# vetsrv01 / agent / nginx.access
+{"resource": {"event.dataset": "nginx.access", "host.name": "vetsrv01", "host.role": "server", "collector.method": "agent"}, "timeUnixNano": "0", "attributes": {"log.file.name": "access.log", "log.file.path": "/home/claude/p5v3/lab/srv/access.log"}, "body": "127.0.0.1 - - [03/Nov/2026:10:34:44 -0500] \"GET /marker-20084 HTTP/1.1\" 200 21 \"-\" \"curl/8"}
+
+# vetsrv01 / agent / sshd.auth
+{"resource": {"event.dataset": "sshd.auth", "host.name": "vetsrv01", "host.role": "server", "collector.method": "agent"}, "timeUnixNano": "0", "attributes": {"log.file.name": "sshd.log", "log.file.path": "/home/claude/p5v3/lab/srv/sshd.log"}, "body": "Disconnected from user vetadmin 127.0.0.77 port 42087"}
+
+# vetsrv01 / custom / restic.inventory
+{"resource": {"host.name": "vetsrv01", "host.role": "server", "collector.method": "custom", "collector.name": "restic_snapshots.py", "event.dataset": "restic.inventory"}, "timeUnixNano": "1793720086487372345", "attributes": {"restic.snapshot_count": "1", "restic.newest": "2026-11-03T10:34:27"}, "body": "restic repository has 1 snapshot(s)"}

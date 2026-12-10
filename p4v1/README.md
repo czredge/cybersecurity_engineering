@@ -16,14 +16,17 @@ A lab VM you can snapshot; the lab runs as root and changes PAM, then restores i
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `identity_lab.sh`
-- `verify_access.sh`
 - `access_review.py`
+- `after.txt`
+- `before.txt`
 - `identity-worksheet.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `identity_lab.sh`
+- `review-after.txt`
+- `review-before.txt`
+- `sshd-after.log`
+- `verify_access.sh`
 
 ## Steps
 
@@ -43,10 +46,6 @@ sudo python3 access_review.py
 4. Add one test of your own to `verify_access.sh`.
 5. In the kit's `identity-worksheet.md`, explain the `sudo` password trade-off you chose, and what still needs monitoring.
 6. Clean up: `sudo bash identity_lab.sh down`. It restores the PAM file it changed.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

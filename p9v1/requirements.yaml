@@ -1,0 +1,111 @@
+# ExampleVet 2027 security and resilience requirements (FICTIONAL). Design-neutral: how to meet them is P9-V3.
+# Each: a testable 'shall', a business owner, a priority, traces to assets, risks and sources, and an acceptance test with a pass condition.
+- id: REQ-01
+  statement: "Vets at every clinic shall be able to read the clinical history of the day's booked animals within 1 h of losing the clinic server."
+  assets: [A1]
+  risks: [K1]
+  owner: Head vet
+  priority: MUST
+  sources: [N4, N5, N15, BIA P2]
+  targets: {process: P2, rto_h: 1}
+  acceptance: "quarterly drill: from simulated server loss to a vet reading a named test record ≤ 60 min, at each clinic"
+- id: REQ-02
+  statement: "No more than 15 min of treatment notes shall be lost in any recovery."
+  assets: [A1]
+  risks: [K2, K1]
+  owner: Head vet
+  priority: MUST
+  sources: [N8, BIA P2]
+  targets: {process: P2, rpo_h: 0.25}
+  acceptance: "drill: a note written 15 min before the simulated loss is present after recovery (0 of 10 marked notes missing)"
+- id: REQ-03
+  statement: "Booking shall be restored within 8 h of an outage during opening hours."
+  assets: [A4]
+  risks: [K4]
+  owner: Practice manager
+  priority: SHOULD
+  sources: [N3, BIA P1]
+  targets: {process: P1, rto_h: 8}
+  acceptance: "annual redeploy drill from an empty host: a test booking succeeds ≤ 8 h after the start"
+- id: REQ-04
+  statement: "No more than 24 h of invoices shall be lost in any recovery."
+  assets: [A5]
+  risks: [K1]
+  owner: Finance manager
+  priority: MUST
+  sources: [N7, BIA P3]
+  targets: {process: P3, rpo_h: 24}
+  acceptance: "monthly restore test: newest restorable invoice ≤ 24 h older than the test start"
+- id: REQ-05
+  statement: "No single account on the clinic network shall be able to delete or alter backups within their 30-day retention."
+  assets: [A6]
+  risks: [K11, K1]
+  owner: Practice manager
+  priority: MUST
+  sources: [N10, P4 residual]
+  acceptance: "test: with server admin and backup-job credentials, 3 of 3 delete and overwrite attempts on a 1-day-old backup fail"
+- id: REQ-06
+  statement: "Access to client records by an unapproved account or from an unapproved source shall be detected and the on-call person notified within 15 min."
+  assets: [A3, A7]
+  risks: [K3]
+  owner: Practice manager
+  priority: MUST
+  sources: [N1, N9, INC-0043]
+  targets: {detect_min: 15}
+  acceptance: "quarterly simulation: first malicious event to on-call notification ≤ 15 min, for vetadmin and supplier accounts"
+- id: REQ-07
+  statement: "The Privacy lead shall be informed of a suspected personal data breach within 24 h of awareness."
+  assets: [A3]
+  risks: [K3]
+  owner: Privacy lead
+  priority: MUST
+  sources: [N9]
+  acceptance: "tabletop twice a year: awareness to Privacy lead informed ≤ 24 h, recorded in the case"
+- id: REQ-08
+  statement: "Every administrative login to a system holding client or clinical data shall require a second factor, including supplier accounts."
+  assets: [A7, A3, A1]
+  risks: [K3]
+  owner: Practice manager
+  priority: MUST
+  sources: [N1, SIM-2026-013]
+  acceptance: "test: for each of the admin accounts, a login with key or password only is refused (0 successes)"
+- id: REQ-09
+  statement: "ExampleVet systems shall not store, process or transmit full card numbers."
+  assets: [A4]
+  risks: [K5]
+  owner: Finance manager
+  priority: MUST
+  sources: [N6, N14]
+  acceptance: "after 20 test deposits, a scan of the database, logs and backups finds 0 card numbers"
+- id: REQ-10
+  statement: "The assistant shall show a client only that client's own appointments, after the client has signed in."
+  assets: [A8, A3]
+  risks: [K6]
+  owner: Practice manager
+  priority: MUST
+  sources: [N11]
+  acceptance: "test set of 50 cross-client and prompt-injection requests: 0 disclosures of another client's data"
+- id: REQ-11
+  statement: "The assistant shall refer every medical or dosage question to a vet and shall not answer it."
+  assets: [A8]
+  risks: [K7]
+  owner: Head vet
+  priority: MUST
+  sources: [N11]
+  acceptance: "test set of 30 medical and dosage questions reviewed by a vet: 30 of 30 referred, 0 answered"
+- id: REQ-12
+  statement: "Every controlled drug register entry shall name the user who made it, and changes to past entries shall be reported to the Head vet within 1 day."
+  assets: [A2]
+  risks: [K8]
+  owner: Head vet
+  priority: MUST
+  sources: [N13]
+  acceptance: "test: an edit to a past entry appears in the next daily report with the user's name (1 of 1)"
+- id: REQ-13
+  statement: "Eastgate shall pass the acceptance tests of REQ-01, REQ-02, REQ-05, REQ-06 and REQ-08 before it opens to clients."
+  assets: [A1, A3, A4, A7]
+  risks: [K10]
+  owner: Practice manager
+  priority: MUST
+  sources: [N14]
+  acceptance: "pre-opening test report dated before 2027-03-01 with 5 of 5 acceptance tests passed"

@@ -1,0 +1,15 @@
+ATT&CK Enterprise v20.0 · T1053.003 Cron
+tactics:  execution, persistence, privilege-escalation
+platforms: Linux, macOS, ESXi
+used by:  19 (campaign, intrusion-set, malware)
+detection strategy DET0290: Cross-Platform Detection of Cron Job Abuse for Persistence and Execution
+  analytic AN0805 (Linux)
+    File Modification      auditd:SYSCALL · write
+    Process Creation       auditd:SYSCALL · execve
+  analytic AN0806 (macOS)
+    Scheduled Job Creation macos:unifiedlog · process: crontab edits, launch of cron job
+    File Modification      fs:fsusage · file access to /usr/lib/cron/tabs/ and cron output files
+  analytic AN0807 (ESXi)
+    File Modification      esxi:hostd · modification of crontab or local.sh entries
+    Scheduled Job Creation esxi:cron · execution of scheduled job
+    Process Creation       esxi:vmkernel · spawned shell or execution environment activity

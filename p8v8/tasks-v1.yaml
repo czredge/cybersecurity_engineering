@@ -1,0 +1,7 @@
+# FIRST DRAFT, kept with its mistakes (P8-V8). Written straight after the review meeting.
+- {id: T-01, findings: [L1], title: "Be more careful with cloud keys", owner: everyone, due: "2026-11-30", status: open}
+- {id: T-02, findings: [L2, L3, L4], title: "Improve monitoring", owner: Security, due: "2026-12-31", status: open}
+- {id: T-05, findings: [L6], title: "Make C1 persistent", owner: IT admin, due: "2026-11-06", status: done, acceptance: {cmd: "nft list table inet inc0043 | grep -q 127.0.0.77"}}
+- {id: T-07, findings: [L7], title: "Look into the SSH key", owner: TBD, status: open}
+- {id: T-09, findings: [L9], title: "Ensure tests are logged properly", owner: Security, due: "2026-11-20", status: open}
+- {id: T-11, findings: [L11], title: "Review handovers", owner: Security, due: "2026-11-20", status: open}

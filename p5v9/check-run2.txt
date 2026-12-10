@@ -1,0 +1,24 @@
+PASS  all deliverables present
+PASS  collection plan: each use case has ATT&CK, source, fields, method, validation and retention
+PASS  collection plan: every use case validated (PASS)
+PASS  collection plan: validation evidence files exist
+PASS  ATT&CK: technique IDs valid in Enterprise ATT&CK v20.0
+PASS  pipeline: configuration files present, and every one the package names exists
+PASS  schema mapping: ECS fields exist with the stated type (custom namespaces excepted)
+PASS  schema mapping: every collected source in the plan has mapping rows
+PASS  samples: at least 2 golden samples (samples/golden*.jsonl) per mapped source, each with expected fields
+PASS  samples: latest validation run passes every golden sample
+PASS  quality: checks for missing data AND delayed data defined, with thresholds
+PASS  quality: every check's fault test fired (its alert text is in its evidence file)
+PASS  recovery: final configuration shows 0 missing and 0 duplicates in its evidence file
+PASS  recovery: recovery time stated [measured]
+PASS  recovery: an interruption WITH an agent restart was tested
+PASS  storage: retention per stream, holds, snapshot retention, a verified restore tested in the last 12 months
+PASS  cost: volumes labelled [measured] / [estimated] / [assumed]
+PASS  cost: every adopted filter keeps all required use cases
+PASS  AI use: each AI-assisted component lists validation and uncertain-output handling
+PASS  decisions: at least five, each with alternatives and what would change your mind
+PASS  hygiene: only reserved example domains and private/documentation IPs
+PASS  hygiene: no secrets
+
+22/22 checks passed. Structure and evidence checked; quality is for the reviewer.

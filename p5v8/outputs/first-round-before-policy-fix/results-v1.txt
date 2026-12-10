@@ -1,0 +1,21 @@
+source      sent delivered complete  bytes delivered
+web         3566      3566   100.0%          362,319
+auth         180       180   100.0%           20,507
+dns         1792      1792   100.0%          182,994
+endpoint    1672       557    33.3%           73,954
+app         5330       888    16.7%          125,053
+total                                        764,827  (61% of the bytes the sources wrote)
+
+alerts:
+  FRESHNESS  dns: arrival − event time p95 = 7200 s from t=110 s
+  SILENT     endpoint: no events for 40 s from t=40 s (baseline 4/s)
+  LOSS       endpoint: 1115 of 1672 events missing
+  PARSING    app: 98% parse failures from t=70 s
+  LOSS       app: 4442 of 5330 events missing
+
+use cases (events found):
+  PASS  UC-A admin SSH login                            4
+  PASS  UC-B curl run by the web user (uid 33)          27
+  FAIL  UC-C token validation failures (alice)          0
+  PASS  UC-D DNS query under exfil.example              11
+  FAIL  UC-E interactive PAM session (sshd, vetadmin)   0

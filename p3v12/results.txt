@@ -1,0 +1,22 @@
+scenario           truth     A: process                 B: file + canary            A rec   A KB  B rec   B KB
+ransomware-fast    malicious ALERT A1 extit: 37× age; A ALERT B1 extit: 37 deleted     84    121     75    100
+                              A1 extit: 37× age
+                              A2 extit: download, then bash /tmp/u.sh
+                              B1 extit: 37 deleted/renamed
+                              B2 canary touched by extit
+ransomware-slow    malicious ALERT A1 extit: 15× age; A ALERT B2 canary touched by     40     56     30     40
+                              A1 extit: 15× age
+                              A2 extit: download, then bash /tmp/s.sh
+                              B2 canary touched by extit
+exfil-upload       malicious -                          -                               5      7      0      0
+records-migration  benign    -                          ALERT B1 extit: 74 deleted      1      3    148    216
+                              B1 extit: 74 deleted/renamed
+                              B2 canary touched by extit
+vendor-update      benign    ALERT A2 extit: download,  -                               3      4      0      0
+                              A2 extit: download, then bash /tmp/h.sh
+front-desk-edits   benign    -                          -                               7      9      6      7
+busy-hour          benign    -                          -                             245    290    120    168
+
+Proposal A: detected 2/3 malicious scenarios, false alarms on 1/4 benign ones
+Proposal B: detected 2/3 malicious scenarios, false alarms on 1/4 benign ones
+Missed by both: exfil-upload

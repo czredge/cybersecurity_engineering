@@ -16,15 +16,16 @@ Your lab VM with Python and `pip-audit`. Time: about 75 minutes, including the v
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `requirements.txt`
-- `triage.csv`
-- `redirect_lab.py`
 - `functional_check.py`
+- `outputs/` (6 files)
+- `redirect_lab.py`
+- `reminders.bundle`
+- `triage.csv`
+- `VULN-2026-014.md`
 - `VULN-template.md`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `vuln-worksheet.md`
 
 ## Steps
 
@@ -42,10 +43,6 @@ pip-audit -r requirements.txt
 4. Set a priority using CVSS, EPSS, and the KEV catalog, and write down why. If you can't reach a source, say so.
 5. Fix it, then verify three ways: `pip-audit` is clean, `redirect_lab.py` shows no leak, and `python3 functional_check.py` passes.
 6. Fill in the finding record from `VULN-template.md`, including what didn't work.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

@@ -1,0 +1,11 @@
+# Authorised simulation plan (LAB). Stand-in approval: in a real organisation the system owner signs this.
+# To run it yourself: copy, set your own window and host, and get it approved. The script refuses outside them.
+id: SIM-2026-013
+purpose: the Stage 8 project scenario, a simulated compromise to investigate, contain, recover and learn from (P8-V9)
+approved_by: Practice manager (system owner) [lab stand-in]
+status: approved
+scope: {hosts: [lab-vm], cloud: "local AWS API emulator (moto) on 127.0.0.1:4566", attacker_stand_in: "127.0.0.66 (loopback alias)"}
+window: {start: "2026-11-05T15:00:00-05:00", end: "2026-11-05T18:00:00-05:00"}
+safety: "no real network or cloud; fictional files; fake lab access keys; marker P8-V9-SIM; no payloads"
+setup_not_incident: "extit-adm (external IT supplier admin) set to key-only login and given a scenario 'supplier laptop' key; backup.env with a fake cloud key; cloud buckets and trail"
+cleanup: "left in place for the learner to contain and recover: extit-adm's key-only setting and the added authorized_keys lines (pre-state in out/pre/), backup.env, the extra cloud access key (lost on emulator restart)"

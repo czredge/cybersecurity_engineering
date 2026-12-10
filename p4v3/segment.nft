@@ -1,0 +1,35 @@
+# ExampleVet segmentation policy (lab). Default deny between segments; every allow names its reason.
+flush ruleset
+table inet fw {
+  define STAFF   = 10.40.10.0/24
+  define SERVERS = 10.40.20.0/24
+  define GUEST   = 10.40.30.0/24
+  define ADMIN   = 10.40.99.0/24
+  define APP     = 10.40.20.5
+  define DNS     = 10.40.20.53
+  define BASTION = 10.40.99.10
+  define MIRROR  = 203.0.113.80
+  define INTERNAL = { 10.40.0.0/16 }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+
+    ip saddr $STAFF ip daddr $APP tcp dport { 443, 445 } accept       comment "staff: booking app, file share"
+    ip saddr $STAFF ip daddr $DNS udp dport 53 accept                 comment "staff: internal resolver only"
+    ip saddr $STAFF ip daddr != $INTERNAL udp dport 53 log prefix "DNS-BYPASS " drop comment "no DNS around the resolver"
+    ip saddr $STAFF ip daddr != $INTERNAL tcp dport { 80, 443 } accept comment "staff: web"
+
+    ip saddr $GUEST ip daddr $INTERNAL log prefix "GUEST-INSIDE " drop comment "guests never reach inside"
+    ip saddr $GUEST tcp dport { 80, 443 } accept                      comment "guest: web"
+    ip saddr $GUEST udp dport 53 accept                               comment "guest: public DNS"
+
+    ip saddr $STAFF ip daddr $BASTION tcp dport 22 accept             comment "admins log in to the bastion"
+    ip saddr $BASTION ip daddr $SERVERS tcp dport 22 accept           comment "admin: SSH to servers from the bastion only"
+
+    ip saddr $APP ip daddr $MIRROR tcp dport 443 accept               comment "server: update mirror only"
+
+    log prefix "DROP-FWD " level info limit rate 20/second
+  }
+}

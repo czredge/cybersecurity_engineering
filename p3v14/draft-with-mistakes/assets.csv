@@ -1,0 +1,23 @@
+id,asset,category,owner,location,data,C,I,A,exposure,notes
+U1,Clients,users,—,internet,their own bookings and contact details,,,,public,authenticate to the booking site
+U2,Front-desk staff (6),users,Practice manager,both sites,client records; payments via provider page,,,,internal,shared PCs: named accounts required
+U3,Vets and nurses (8),users,Lead vet,both sites,treatment notes,,,,internal,
+U4,IT contractor (remote),users,Practice manager,remote,admin access to vetapp01 and router,,,,remote admin,third party with high privilege
+E1,Front-desk PCs (6),endpoints,IT contractor,both sites,cached client data; browser sessions,M,M,H,internal,
+E2,Exam-room tablets (4),endpoints,Lead vet,both sites,treatment notes,M,H,M,staff Wi-Fi,
+E3,Manager laptop,endpoints,Practice manager,mobile,reports; finance exports,H,M,M,travels,full-disk encryption?
+N1,Site routers and firewalls (2),networks,IT contractor,both sites,—,M,H,H,internet edge,site-to-site VPN between sites
+N2,Staff Wi-Fi,networks,IT contractor,both sites,—,M,M,H,internal,
+N3,Guest Wi-Fi,networks,IT contractor,both sites,—,L,L,M,public,must be separated from staff network
+A1,Booking and records app (nginx + app),applications,Practice manager,vetapp01 (cloud VM),client records; bookings; prices,H,H,H,internet,
+A2,PostgreSQL database,applications,IT contractor,vetapp01,client records; treatment notes,H,H,H,local only,
+A3,Session cache (Redis),applications,?,vetapp01,session tokens,H,M,M,0.0.0.0:6379 no password,found by discovery; not in inventory
+C1,Cloud VM vetapp01,cloud,IT contractor,cloud provider,hosts A1–A3,H,H,H,internet,
+C2,Backup bucket,cloud,IT contractor,cloud provider,nightly database and file backups,H,H,H,cloud API,access keys on vetapp01
+C3,Email (SaaS),cloud,Practice manager,email provider,client emails; reminders,M,M,M,internet,
+C4,Payment provider (third party),cloud,Practice manager,provider,card data (never stored by ExampleVet),H,H,M,third party,hosted payment page
+D1,Client records,data,Practice manager,A2 + backups,names; phones; emails; pets,H,H,H,—,
+D2,Treatment notes,data,Lead vet,A2 + backups,medical history; doses,M,H,H,—,
+D3,Price list,data,Practice manager,A1 config,prices,L,H,M,—,
+D4,Staff credentials,data,IT contractor,A2; endpoints,password hashes; sessions,H,H,M,—,
+D5,Logs,data,IT contractor,vetapp01; routers,access and auth events,M,H,M,—,evidence for detection

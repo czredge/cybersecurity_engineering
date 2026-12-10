@@ -16,7 +16,18 @@ Your Stage 7 alerts and the P8-V1 test register. Time: about 75 minutes, includi
 
 ## Files
 
-This lab needs no files: you work with your own system and the commands below.
+In this folder:
+
+- `approve.py`
+- `AUTOMATION.md`
+- `cases.db`
+- `context/` (7 files)
+- `in/` (2 files)
+- `out/` (8 files)
+- `report.py`
+- `retry.py`
+- `soar.py`
+- `soar_v1.py`
 
 ## Steps
 
@@ -29,9 +40,23 @@ The options below are the ones used in the video.
 5. Run read-only actions automatically, and require a named approver for any change.
 6. Break it: take a source down, and check that alerts are held and retried. Keep both versions and their outputs.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+```bash
+python3 soar.py in/alerts-batch1.jsonl                 # enrich, decide, group, open cases, propose actions → cases.db
+python3 soar.py in/alerts-batch1.jsonl                 # again: idempotent (0 new)
+python3 soar.py in/alerts-batch2.jsonl --fail change   # simulated change-record outage → alert held, retry queued
+python3 retry.py                                       # source back → held alert decided
+python3 approve.py CASE-0001 "block source at the firewall" approve "Incident lead" "reason"
+python3 report.py                                      # cases, explained alerts, actions, retry queue
+```
+- `context/`: assets, intel (P7-V2), change records (CHG-0107, CHG-0108), test register with case logs from the Stage 7 runs.
+- `in/`: 108 real alerts (DET-001 over the 2026-11-04 audit export, plus P7-V4 R2–R5), and batch 2 (the eradication change, plus R5 re-sent).
+- `AUTOMATION.md`: what it does, the cases and why, the failures found, the guard rails.
+- `soar_v1.py`, `out/run3-outage-v1.txt`, `out/report-run1.txt`, `out/cases-v1.db`: the first version and what went wrong.
+- The account enricher needs the P5-V7 store (127.0.0.1:5544).
+
+Lab only: approved "change" actions are recorded, not executed. All names fictional; "(lab stand-in)" marks roles.
 
 ## You're done when
 

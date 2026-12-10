@@ -16,13 +16,15 @@ Your lab VM with Python. Time: about 75 minutes, including the video.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
+- `golden.jsonl`
+- `normalization-worksheet.md`
 - `normalize.py`
 - `normalize_v2.py`
+- `outputs/` (4 files)
+- `samples.jsonl`
 - `validate.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
 
 ## Steps
 
@@ -32,10 +34,6 @@ The options below are the ones used in the video.
 2. Map to ECS; put everything else in your own namespace. The worksheet shows how to fetch the ECS field list.
 3. Run your parser (or `normalize.py`, then `normalize_v2.py`), then `python3 validate.py`: golden samples, field types, parse rate per source, and one cross-source time check.
 4. If an AI drafts your parser, record everything the golden samples caught that it got wrong.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

@@ -1,0 +1,3 @@
+2026-07-06  logins  16  distinct sources 12  top source share  12%
+2026-10-19  logins  95  distinct sources 20  top source share   9%
+2026-10-20  logins 103  distinct sources  1  top source share 100%   ← DATA CHANGE: source.ip no longer identifies the client

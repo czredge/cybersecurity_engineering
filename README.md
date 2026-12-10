@@ -8,7 +8,7 @@ Lab files for the **Cybersecurity Engineering** video course and its companion b
 
 ## Get the files
 
-Inside your practice lab VM (lesson P1-V4 shows you how to build it):
+Inside your practice lab VM. Lesson P1-V4 shows you how to build it, with the hostname `lab-vm` and a user named `student`: the lab files expect `/home/student/labs/cybersecurity_engineering`, and some safety checks refuse to run on any other host.
 
 ```
 mkdir -p ~/labs && cd ~/labs
@@ -180,6 +180,10 @@ Run the labs only in your own practice lab. Everything here uses fictional data,
 ## Versions
 
 Built and tested in 2026 with Ubuntu 24.04 LTS, Python 3.12 and 3.13, PostgreSQL 16, OpenSSH 9.6, nginx 1.24 and 1.27, Docker 29, the OpenTelemetry Collector 0.164, HAProxy 2.8, OpenTofu 1.8, and MITRE ATT&CK v20. Tools change: adjust commands and versions to match yours.
+
+## ATT&CK
+
+Some lab files include MITRE ATT&CK technique IDs and names. See [NOTICE-MITRE-ATTACK.md](NOTICE-MITRE-ATTACK.md).
 
 ## License
 

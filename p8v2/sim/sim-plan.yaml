@@ -1,0 +1,9 @@
+# Authorised simulation plan (LAB). Stand-in approval: in a real organisation the system owner signs this.
+id: SIM-2026-012
+purpose: a simulated compromise to investigate in P8-V2 (identity, endpoint, network and cloud evidence)
+approved_by: Practice manager (system owner) [lab stand-in]
+status: approved
+scope: {hosts: [lab-vm], cloud: "local AWS API emulator (moto) on 127.0.0.1:4566", attacker_stand_in: "127.0.0.77 (loopback alias)"}
+window: {start: "2026-11-04T15:00:00-05:00", end: "2026-11-04T18:00:00-05:00"}
+safety: "no real network or cloud; payloads /bin/true and fictional files; fake lab access keys; marker P8-V2-SIM; cron daemon not running"
+cleanup: "left in place on purpose for P8-V4 containment and P8-V5 recovery: vetadmin crontab line, ~vetadmin/.aws/credentials (fake), emulator state (lost on restart)"

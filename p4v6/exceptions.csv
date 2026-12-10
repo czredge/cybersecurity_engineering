@@ -1,0 +1,2 @@
+resource,check,reason,owner,review_by
+examplevet-site,PUBLIC-BUCKET,public website assets only (flyers and images); no client data may be stored here,Practice manager,2027-05-01

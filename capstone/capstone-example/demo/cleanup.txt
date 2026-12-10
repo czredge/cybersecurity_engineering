@@ -1,0 +1,2 @@
+run 1 cleanup 2026-11-06T19:04:10Z: authorized_keys restored (3 lines), crontab entries left: 0
+run 2 cleanup 2026-11-06T19:08:59Z: authorized_keys restored (3 lines), crontab entries left: 0; trail examplevet-audit deleted by S12 (re-created by demo.py prep on the next run); backup-job access keys created by S6 remain in the emulator (lost on restart)

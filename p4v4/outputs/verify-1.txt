@@ -1,0 +1,10 @@
+PASS  V1 refuses to start without secrets            refusing to start: BOOKING_SECRET_KEY is not set (see secrets.env.example)
+PASS  V2 debug endpoint gone                         HTTP 404
+PASS  V3 cookie forged with the leaked key rejected  HTTP 403
+PASS  V4 login works; injection returns nothing      login 200 · normal [["Sam Rivera","555-0101"]] · injected []
+PASS  V5 secrets file: 600, app user only            600 bookingsvc
+PASS  V6 working tree: no secrets (incl. caches)     no leaks found
+PASS  V7 dependencies: no known vulnerabilities      No known vulnerabilities found
+FAIL  V8 git history: no secrets                     leaks found: 3
+
+7 passed, 1 failed

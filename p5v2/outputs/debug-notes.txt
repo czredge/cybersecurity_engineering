@@ -1,0 +1,4 @@
+UC3: auditctl printed "-F missing operation for uid" and the shell created an empty file named "=1000": the unquoted uid>=1000 was a redirect.
+UC5: curl as vetsvc → "CONNECT tunnel failed, response 403": it used the HTTPS proxy from the environment (on loopback, allowed by the egress rule).
+     The lab network is 192.0.2.0/24, so the test address moved to 198.51.100.10 and the test uses --noproxy "*".
+Final run, UC6 FAIL: TrailNotFoundException: create_bucket raised (bucket existed from the baseline), which skipped create_trail in the same try block. Test bug, fixed.

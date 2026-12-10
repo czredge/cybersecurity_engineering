@@ -1,0 +1,6 @@
+step,procedure,technique,tactic,evidence
+1,email with invoice.zip attachment sent to the front desk,T1193,Initial Access,observed
+2,receptionist double-clicks invoice.js inside the zip,T1204.002,Execution,observed
+3,share drive \\clinic-fs\share enumerated,T1135,Lateral Movement,assumed
+4,files on the share encrypted to *.age; READ_ME.txt left,T1486,Impact,observed
+5,attempt to delete backups,T1490.001,Impact,unknown

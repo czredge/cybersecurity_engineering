@@ -1,0 +1,12 @@
+1. user-agent classes vs labelled samples
+  correct  python-requests/2.32.3                                expected script    got script
+  correct  curl/8.5.0                                            expected cli-tool  got cli-tool
+  correct  Mozilla/5.0 (clinic-pc)                               expected browser   got browser
+  correct  Boto3/1.43.123 md/Botocore#1.43.123                   expected sdk       got sdk
+  WRONG    Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bi  expected crawler   got browser
+  unknown  Wget/1.21.4                                           expected cli-tool  got unknown
+  unknown  Go-http-client/1.1                                    expected script    got unknown
+  correct  Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKi  expected browser   got browser
+  WRONG    Mozilla/5.0 zgrab/0.x                                 expected unknown   got browser
+  5 correct · 2 unknown (uncertain, acceptable) · 2 WRONG (confident and false)
+

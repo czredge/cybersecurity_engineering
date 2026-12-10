@@ -1,0 +1,16 @@
+
+step technique  what                                             happened expected                   observed     prevention
+S1   T1078      supplier key login from 127.0.0.66               yes      DET-008                    paged 23 s   NOT prevented
+S2   T1552.001  read /etc/examplevet/backup.env                  yes      not mapped                 no page      -
+S3   T1098.004  add a second key to authorized_keys              yes      DET-010                    paged 16 s   -
+S4   T1053.003  crontab persistence                              yes      not mapped                 no page      -
+S5   T1005      read 6 files on the clinical share               yes      not mapped                 no page      -
+S6   T1098.001  create a cloud access key for backup-job         yes      DET-011                    paged 7 s    -
+S7   T1530      download the client export                       yes      DET-012                    paged 4 s    -
+S8   T1071.004  3 hex-encoded DNS queries                        yes      DET-009                    paged 1 s    -
+S9   T1685.002  stop the cloud audit trail                       yes      DET-007                    paged 112 s  -
+S10  T1490      delete a backup version                          yes      DET-013                    paged 109 s  NOT prevented
+S11  T1562.001  stop the detection pipeline                      yes      DET-019 (watchdog outside  paged 87 s   -
+S12  T1685.002  delete the audit trail while the pipeline is dow yes      DET-007 after restart      paged 103 s  -
+
+12 of 12 steps happened · 9 paged · 3 not paged

@@ -1,0 +1,16 @@
+risk rating behaviours → status                                          verdict
+K1       15 B10:NOT                                                      GAP   clinic server loss (ransomware or failure) stops
+K2       12 -                                                            UNMAPPED   treatment notes lost in a restore (24 h backup g
+K3       15 B1:SILENT B2:BLIND B3:VALIDATED B4:VALIDATED B5:VALIDATED    PARTIAL   client data taken through an admin or supplier a
+K4        6 -                                                            UNMAPPED   booking outage longer than a day after launch
+K5       10 -                                                            UNMAPPED   card data exposed through online deposits
+K6       12 B8:BLIND                                                     GAP   assistant shows one client another client's deta
+K7        8 -                                                            UNMAPPED   assistant gives dosage advice that harms an anim
+K8        8 B11:NOT                                                      GAP   controlled drug register altered or wrong withou
+K9        2 -                                                            UNMAPPED   reminder SMS outage
+K10      12 -                                                            UNMAPPED   Eastgate opens with weaker controls than the oth
+K11      15 B6:VALIDATED B7:VALIDATED                                    COVERED   backups deleted or encrypted together with the s
+K12       6 B9:NOT                                                       GAP   forged payment confirmation marks an unpaid depo
+
+COVERED means every behaviour mapped to the risk was validated end to end. It doesn't mean the risk is detected:
+it's only as complete as the behaviour list. UNMAPPED risks have no behaviour at all.

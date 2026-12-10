@@ -16,18 +16,20 @@ A disposable lab VM, with `restic`, `age`, and `acl` installed. Time: about 90 m
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `setup_lab45.sh`
-- `classify.py`
 - `access_check.sh`
-- `protect.sh`
+- `backup-paths.txt`
 - `backup-v1.sh`
-- `restore_test.sh`
 - `backup.sh`
+- `classify.py`
+- `data-policy.csv`
+- `data-worksheet.md`
 - `disaster_drill.sh`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `outputs/` (12 files)
+- `protect.sh`
+- `restore_test.sh`
+- `setup_lab45.sh`
 
 ## Steps
 
@@ -45,10 +47,6 @@ sudo bash restore_test.sh       # explain what it finds
 4. Fix the cause, then back up and test until every file matches: `sudo bash backup.sh`, then `sudo bash restore_test.sh`.
 5. Run the disaster drill until data and permissions are both identical: `sudo bash disaster_drill.sh`. It refuses to run until the restore test passes.
 6. Record your restore time.
-
-## Script options
-
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
 
 ## You're done when
 

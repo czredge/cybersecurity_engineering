@@ -1,0 +1,1 @@
+otelcol_processor_filter_logs_filtered{filter="filter/noise"} 5349

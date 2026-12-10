@@ -1,0 +1,16 @@
+cve,package,fixed_in,what it needs,reachable in reminders?,note
+CVE-2023-43804,urllib3,2.0.6,Cookie header + redirects followed,YES,reproduced: Cookie reached another origin
+CVE-2023-45803,urllib3,2.0.7,request body + 303 redirect followed,YES (same path),POST body with phone number; closed by the same change
+CVE-2025-50181,urllib3,2.5.0,relying on PoolManager(retries=...) to stop redirects,ONLY IF we use that,attempt 1 relied on it and failed
+CVE-2025-66418,urllib3,2.6.0,malicious server sends chained encodings,LOW,needs a hostile or compromised gateway
+CVE-2025-66471,urllib3,2.6.0,streaming API + compressed response,NO,reminders doesn't stream
+CVE-2026-21441,urllib3,2.6.3,streaming API + redirect response,NO,reminders doesn't stream
+CVE-2026-97689,urllib3,2.8.0,streaming API,NO,reminders doesn't stream
+CVE-2024-37891,urllib3,2.2.2,ProxyManager,NO,no proxy
+CVE-2026-44431,urllib3,2.7.0,ProxyManager low-level urlopen,NO,no proxy
+CVE-2026-97687,urllib3,2.8.0,HTTPS proxy TLS settings,NO,no proxy
+CVE-2024-22195,jinja2,3.1.3,xmlattr filter with user keys,NO,filter not used
+CVE-2024-34064,jinja2,3.1.4,xmlattr filter with user keys,NO,filter not used
+CVE-2024-56201,jinja2,3.1.5,attacker controls template content and filename,NO,template is a constant in code
+CVE-2024-56326,jinja2,3.1.5,sandboxed environment + attacker template,NO,no sandbox; template constant
+CVE-2025-27516,jinja2,3.1.6,sandboxed environment + attacker template,NO,no sandbox; template constant

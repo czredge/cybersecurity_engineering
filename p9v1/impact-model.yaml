@@ -1,0 +1,32 @@
+# Business impact over time per process (FICTIONAL). Each number says where it came from.
+# Time points (hours of outage): 1, 2, 4, 8, 24, 72. financial = cumulative $ loss [assumed unless stated].
+hours: [1, 2, 4, 8, 24, 72]
+processes:
+  P1:
+    name: booking and appointments
+    financial: [150, 300, 900, 2600, 9800, 31000]   # [assumed] 180 appts/day × $85 from 2027; paper covers a morning (N3), new bookings lost after a day
+    patient_safety: [1, 1, 1, 2, 2, 3]              # urgent cases harder to fit in after a day (N3)
+    regulatory: [1, 1, 1, 1, 1, 1]
+    data_loss_tolerance_hours: null                 # stateless app; data lives with the records
+    sources: [N3, N14]
+  P2:
+    name: clinical consultations and treatment records
+    financial: [300, 600, 1200, 4000, 12000, 36000] # [assumed] cancelled surgeries
+    patient_safety: [2, 3, 4, 4, 5, 5]              # paper sheet for ~2 h, then risk of a known reaction (N5)
+    regulatory: [1, 1, 2, 2, 3, 3]
+    data_loss_tolerance_hours: 0.25                 # lost notes go unnoticed (N8); 15 min [assumed from N8]
+    sources: [N4, N5, N8]
+  P3:
+    name: payments and invoicing
+    financial: [100, 200, 400, 800, 2400, 7200]     # [assumed] payment taken later (N6)
+    patient_safety: [1, 1, 1, 1, 1, 1]
+    regulatory: [1, 1, 1, 1, 1, 2]
+    data_loss_tolerance_hours: 24                   # one day rebuildable from the day sheet (N7)
+    sources: [N6, N7]
+  P4:
+    name: client reminders
+    financial: [0, 0, 50, 150, 450, 1350]           # [assumed] missed appointments
+    patient_safety: [1, 1, 1, 1, 1, 2]
+    regulatory: [1, 1, 1, 1, 1, 1]
+    data_loss_tolerance_hours: 24
+    sources: [N3]

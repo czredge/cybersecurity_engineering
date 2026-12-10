@@ -1,0 +1,18 @@
+-- Q5 v2  Timeline: phases are found per stream, then merged. v1 found them across streams, and the web proxy's
+
+    from_     |     to_      | stream |                  what                  | n  | user_ 
+--------------+--------------+--------+----------------------------------------+----+-------
+ 09:56:29.000 | 09:56:38.000 | web    | GET /login 401 python-requests/2.32.3  |  9 | 
+ 09:56:29.684 | 09:56:38.556 | auth   | login_failure                          | 29 | alice
+ 09:56:30.000 | 09:56:36.000 | web    | GET /login 401 python-requests/2.32.3  |  2 | 
+ 09:56:30.000 | 09:56:38.000 | web    | GET /login 401 python-requests/2.32.3  | 13 | 
+ 09:56:31.000 | 09:56:37.000 | web    | GET /login 401 python-requests/2.32.3  |  4 | 
+ 09:56:35.000 | 09:56:35.000 | web    | GET /login 401 python-requests/2.32.3  |  1 | 
+ 09:56:38.000 | 09:56:38.000 | web    | GET /login 200 python-requests/2.32.3  |  1 | 
+ 09:56:38.872 | 09:56:38.872 | auth   | login_success                          |  1 | alice
+ 09:56:39.000 | 09:56:39.000 | web    | GET /search 200 python-requests/2.32.3 |  2 | 
+ 09:56:39.000 | 09:56:45.000 | web    | GET /search 200 python-requests/2.32.3 | 37 | 
+ 09:56:39.000 | 09:56:39.000 | web    | GET /search 200 python-requests/2.32.3 |  1 | 
+ 09:56:39.190 | 09:56:45.690 | auth   | data_access                            | 40 | alice
+(12 rows)
+

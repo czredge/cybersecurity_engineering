@@ -1,0 +1,3 @@
+t=     -  DISK     22.6 GB free ÷ (10066/s × 753 B) = 0.8 h of headroom
+
+1 alert samples · out/run4-v3.csv

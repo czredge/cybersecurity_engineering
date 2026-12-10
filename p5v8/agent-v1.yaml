@@ -1,0 +1,34 @@
+# agent-v1.yaml: five sources → gateway. Filtering: v1
+receivers:
+  file_log/web:
+    include: [/home/student/labs/cybersecurity_engineering/p5v8/run/src/web.log]
+    start_at: beginning
+    resource: {source: web}
+  file_log/auth:
+    include: [/home/student/labs/cybersecurity_engineering/p5v8/run/src/auth.log]
+    start_at: beginning
+    resource: {source: auth}
+  file_log/dns:
+    include: [/home/student/labs/cybersecurity_engineering/p5v8/run/src/dns.log]
+    start_at: beginning
+    resource: {source: dns}
+  file_log/endpoint:
+    include: [/home/student/labs/cybersecurity_engineering/p5v8/run/src/endpoint.log]
+    start_at: beginning
+    resource: {source: endpoint}
+  file_log/app:
+    include: [/home/student/labs/cybersecurity_engineering/p5v8/run/src/app.log]
+    start_at: beginning
+    resource: {source: app}
+processors:
+  filter/noise:          # v1: drop DEBUG lines and PAM session records (the obvious noise)
+    logs:
+      log_record:
+        - 'IsMatch(body, " DEBUG ")'
+        - 'IsMatch(body, "^type=USER_(START|END) ")'
+  batch: {timeout: 500ms}
+exporters:
+  otlp_grpc: {endpoint: 127.0.0.1:4517, tls: {insecure: true}}
+service:
+  pipelines: {logs: {receivers: [file_log/web, file_log/auth, file_log/dns, file_log/endpoint, file_log/app], processors: [filter/noise, batch], exporters: [otlp_grpc]}}
+  telemetry: {logs: {level: warn}, metrics: {level: detailed, readers: [{pull: {exporter: {prometheus: {host: 127.0.0.1, port: 8898}}}}]}}

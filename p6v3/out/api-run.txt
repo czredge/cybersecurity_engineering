@@ -1,0 +1,6 @@
+queries/q1-sources.sql: 5 rows in 17.7 ms; first: ('198.51.100.23', 70, 29, 1, '2026-11-03 09:56')
+queries/q2-burst.sql: 17 rows in 0.9 ms; first: ('09:56:29', 2, 0, 0)
+queries/q3-records.sql: 1 rows in 1.2 ms; first: (40, 40, 40, '09:56:39', '09:56:45')
+queries/q4-pivot-v2.sql: 4 rows in 47.6 ms; first: ('auth', 70)
+queries/q5-timeline.sql: 6 rows in 2.9 ms; first: ('09:56:29.000', '09:56:38.000', 'web', 'GET /login 401 python-requests/2.32.3', 29, None)
+queries/q6-scope.sql: 3 rows in 11.9 ms; first: ('accounts tried from 198.51.100.23', 'alice')

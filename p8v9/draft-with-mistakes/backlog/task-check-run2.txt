@@ -1,0 +1,26 @@
+PASS  T-01   structure
+PASS  T-01   done → acceptance passes: bash tests/no_cloud_keys_in_homes.sh
+PASS  T-02   structure
+PASS  T-02   done → acceptance passes: bash tests/detections.sh
+PASS  T-03   structure
+PASS  T-03   done → acceptance passes: bash tests/detections.sh
+PASS  T-04   structure
+PASS  T-04   done → acceptance passes: bash tests/detections.sh
+PASS  T-05   structure
+PASS  T-05   done → acceptance passes: bash tests/c1_after_restart.sh
+PASS  T-06   structure
+PASS  T-06   done → acceptance passes: bash tests/admin_key_source.sh
+PASS  T-07   structure
+open  T-07   acceptance passes here; fleet scan of authorized_keys for SHA256:fHlRg… on every host; expected 0 hosts
+PASS  T-08   structure
+PASS  T-09   structure
+PASS  T-09   done → acceptance passes: python3 tests/register_check.py
+PASS  T-10   structure
+open  T-10   acceptance fails (expected while open)
+PASS  T-11   structure
+PASS  T-11   done → acceptance passes: bash tests/handover_fresh.sh
+PASS  T-12   structure
+PASS  T-13   structure
+PASS  ALL    findings with a task: 12/12
+
+13 tasks · 8 done · 4 open · 1 accepted risk · 0 problem(s)

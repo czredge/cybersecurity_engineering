@@ -1,0 +1,21 @@
+type,value,source,first_seen,last_seen,valid_until,confidence,tlp,context
+ipv4,198.51.100.23,clinicsec-isac,2026-11-03,2026-11-03,,85,amber+strict,credential stuffing against veterinary booking portals; python-requests client; 3 member clinics
+ipv4,198.51.100.24,clinicsec-isac,2026-11-02,2026-11-03,,80,amber+strict,same infrastructure as 198.51.100.23 (shared hosting provider AS64500)
+ipv4,203.0.113.77,clinicsec-isac,2026-05-10,2026-05-11,,70,amber,SSH brute force; not seen since May
+domain,portal-login.examplevet-support.example,clinicsec-isac,2026-10-28,2026-11-02,,75,amber+strict,phishing page imitating clinic booking logins
+domain,pay-examplevet.example,clinicsec-isac,2026-10-30,2026-11-01,,60,amber,lookalike payment page reported by one member
+sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,clinicsec-isac,2026-09-01,2026-09-01,,40,green,attachment hash from a phishing email (see note)
+ipv4,198.51.100.23,community-blocklist,,,,,clear,
+ipv4,198.51.100.99,community-blocklist,,,,,clear,
+domain,pay-examplevet.example,community-blocklist,,,,,clear,(from URL)
+domain,updates.example,community-blocklist,,,,,clear,
+ipv4,10.40.10.21,community-blocklist,,,,,clear,
+ipv4,203.0.113.77,community-blocklist,,,,,clear,
+ipv4,192.0.2.5,community-blocklist,,,,,clear,
+sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,community-blocklist,,,,,clear,
+md5,d41d8cd98f00b204e9800998ecf8427e,community-blocklist,,,,,clear,
+ipv4,198.51.100.23,vendorx,2026-11-03,,2026-12-03,90,,Credential-stuffing node: Seen in campaign VX-2026-41 against healthcare portals. [credential-access] by Vendor X Threat Research (fictional)
+ipv4,198.51.100.25,vendorx,2026-11-03,,2026-12-03,90,,Credential-stuffing node: Campaign VX-2026-41. [credential-access] by Vendor X Threat Research (fictional)
+ipv4,203.0.113.77,vendorx,2026-04-01,,2026-06-01,30,,Old scanner: Expired: kept for history. [reconnaissance] by Vendor X Threat Research (fictional)
+domain,portal-login.examplevet-support.example,vendorx,2026-10-28,,2026-12-28,80,,Phishing kit domain: Kit imitating clinic portals. [phishing] by Vendor X Threat Research (fictional)
+domain,exfil.example,vendorx,2026-10-15,,2027-01-15,70,,Exfil DNS zone: Data encoded in subdomain labels. [exfiltration] by Vendor X Threat Research (fictional)

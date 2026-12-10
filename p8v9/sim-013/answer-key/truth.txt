@@ -1,0 +1,10 @@
+2026-11-05T20:51:40.475Z SETUP done (setup key AKIDLABSETUP0002; extit-adm key-only + supplier key; not part of the incident)
+2026-11-05T20:51:43.478Z S1 identity: SSH login extit-adm from 127.0.0.66 with the supplier's key (T1078)
+2026-11-05T20:51:44.481Z S2 endpoint: discovery (id, uname) (T1033, T1082)
+2026-11-05T20:51:46.485Z S3 endpoint: persistence, second key added to extit-adm's authorized_keys (T1098.004)
+2026-11-05T20:51:48.488Z S4 endpoint: read /etc/examplevet/backup.env (T1552.001)
+2026-11-05T20:51:51.491Z S5 network: 3 DNS beacons to sync.cdn-relay.example (T1071.004)
+2026-11-05T20:51:56.757Z S6 cloud: stolen key downloads appointments-2026-10.csv (T1530)
+2026-11-05T20:52:00.014Z S7 cloud: stolen key creates a new access key for backup-job (T1098.001)
+2026-11-05T20:52:03.245Z S8 cloud: stolen key deletes the audit trail (T1685.002)
+2026-11-05T20:52:05.463Z END

@@ -1,0 +1,6 @@
+PASS P7-V1-RUN
+PASS P7-V4-LAB
+FAIL SIM-0003: no case log; marker too broad: 'lab-'
+PASS SIM-2026-011
+FAIL STAGE5-VERIFY: no case log
+PASS P8V8-ACCEPT

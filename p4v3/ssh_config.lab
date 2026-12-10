@@ -1,0 +1,13 @@
+Host bastion
+    HostName 10.40.99.10
+Host srv
+    HostName 10.40.20.5
+    ProxyJump bastion
+Host *
+    User labadmin
+    IdentityFile /home/student/labs/cybersecurity_engineering/p4v3/.keys/labadmin
+    IdentitiesOnly yes
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR
+    ConnectTimeout 3

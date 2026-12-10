@@ -1,0 +1,69 @@
+-- Q5  Timeline: every event from 198.51.100.23 across streams, collapsed into phases (consecutive same action).
+
+    from_     |     to_      | stream |                  what                  | n | user_ 
+--------------+--------------+--------+----------------------------------------+---+-------
+ 09:56:29.000 | 09:56:29.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:29.684 | 09:56:29.999 | auth   | login_failure                          | 2 | alice
+ 09:56:30.000 | 09:56:30.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:30.000 | 09:56:31.000 | web    | GET /login 401 python-requests/2.32.3  | 4 | 
+ 09:56:30.315 | 09:56:30.950 | auth   | login_failure                          | 3 | alice
+ 09:56:31.000 | 09:56:31.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:31.000 | 09:56:31.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:31.265 | 09:56:31.896 | auth   | login_failure                          | 3 | alice
+ 09:56:32.000 | 09:56:32.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:32.000 | 09:56:32.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:32.000 | 09:56:32.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:32.214 | 09:56:32.845 | auth   | login_failure                          | 3 | alice
+ 09:56:33.000 | 09:56:33.000 | web    | GET /login 401 python-requests/2.32.3  | 2 | 
+ 09:56:33.000 | 09:56:33.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:33.165 | 09:56:33.806 | auth   | login_failure                          | 3 | alice
+ 09:56:34.000 | 09:56:34.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:34.000 | 09:56:35.000 | web    | GET /login 401 python-requests/2.32.3  | 2 | 
+ 09:56:34.000 | 09:56:34.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:34.132 | 09:56:34.771 | auth   | login_failure                          | 3 | alice
+ 09:56:35.000 | 09:56:35.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:35.000 | 09:56:35.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:35.086 | 09:56:35.717 | auth   | login_failure                          | 3 | alice
+ 09:56:36.000 | 09:56:36.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:36.000 | 09:56:36.000 | web    | GET /login 401 python-requests/2.32.3  | 2 | 
+ 09:56:36.000 | 09:56:36.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:36.034 | 09:56:36.979 | auth   | login_failure                          | 4 | alice
+ 09:56:37.000 | 09:56:37.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:37.000 | 09:56:37.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:37.000 | 09:56:37.000 | web    | GET /login 401 python-requests/2.32.3  | 1 | 
+ 09:56:37.295 | 09:56:37.926 | auth   | login_failure                          | 3 | alice
+ 09:56:38.000 | 09:56:38.000 | web    | GET /login 200 python-requests/2.32.3  | 1 | 
+ 09:56:38.000 | 09:56:38.000 | web    | GET /login 401 python-requests/2.32.3  | 2 | 
+ 09:56:38.241 | 09:56:38.556 | auth   | login_failure                          | 2 | alice
+ 09:56:38.872 | 09:56:38.872 | auth   | login_success                          | 1 | alice
+ 09:56:39.000 | 09:56:39.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:39.000 | 09:56:40.000 | web    | GET /search 200 python-requests/2.32.3 | 4 | 
+ 09:56:39.000 | 09:56:39.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:39.190 | 09:56:39.857 | auth   | data_access                            | 5 | alice
+ 09:56:40.000 | 09:56:40.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:40.000 | 09:56:40.000 | web    | GET /search 200 python-requests/2.32.3 | 2 | 
+ 09:56:40.000 | 09:56:40.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:40.000 | 09:56:40.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:40.022 | 09:56:40.851 | auth   | data_access                            | 6 | alice
+ 09:56:41.000 | 09:56:41.000 | web    | GET /search 200 python-requests/2.32.3 | 4 | 
+ 09:56:41.000 | 09:56:41.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:41.000 | 09:56:41.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:41.016 | 09:56:41.846 | auth   | data_access                            | 6 | alice
+ 09:56:42.000 | 09:56:42.000 | web    | GET /search 200 python-requests/2.32.3 | 5 | 
+ 09:56:42.000 | 09:56:42.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:42.013 | 09:56:42.848 | auth   | data_access                            | 6 | alice
+ 09:56:43.000 | 09:56:43.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:43.000 | 09:56:43.000 | web    | GET /search 200 python-requests/2.32.3 | 2 | 
+ 09:56:43.000 | 09:56:43.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:43.000 | 09:56:43.000 | web    | GET /search 200 python-requests/2.32.3 | 2 | 
+ 09:56:43.021 | 09:56:43.853 | auth   | data_access                            | 6 | alice
+ 09:56:44.000 | 09:56:44.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:44.000 | 09:56:44.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:44.000 | 09:56:44.000 | web    | GET /search 200 python-requests/2.32.3 | 4 | 
+ 09:56:44.020 | 09:56:44.851 | auth   | data_access                            | 6 | alice
+ 09:56:45.000 | 09:56:45.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:45.000 | 09:56:45.000 | web    | GET /search 200 python-requests/2.32.3 | 1 | 
+ 09:56:45.000 | 09:56:45.000 | web    | GET /search 200 python-requests/2.32.3 | 3 | 
+ 09:56:45.017 | 09:56:45.690 | auth   | data_access                            | 5 | alice
+(63 rows)
+

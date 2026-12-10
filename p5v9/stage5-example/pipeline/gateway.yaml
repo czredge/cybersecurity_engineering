@@ -1,0 +1,18 @@
+# gateway.yaml: the central collector. Receives OTLP from agents and custom collectors, syslog from network devices,
+# and writes everything to one file (stand-in for the storage tier: Elasticsearch in an Elastic deployment).
+receivers:
+  otlp:
+    protocols:
+      grpc: {endpoint: 127.0.0.1:4317}
+      http: {endpoint: 127.0.0.1:4318}
+  syslog:
+    tcp: {listen_address: 127.0.0.1:5514}
+    protocol: rfc5424
+processors:
+  batch: {timeout: 1s}
+exporters:
+  file: {path: /home/student/labs/cybersecurity_engineering/p5v3/central/events.json}
+service:
+  pipelines:
+    logs: {receivers: [otlp, syslog], processors: [batch], exporters: [file]}
+  telemetry: {logs: {level: warn}}

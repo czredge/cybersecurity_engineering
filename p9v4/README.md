@@ -16,14 +16,18 @@ Your Stage 7 detections and P9-V3 controls. Time: about 90 minutes, including th
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `detection-map.yaml`
-- `pipeline.py`
-- `validate.py`
+- `BLINDSPOTS.md`
 - `coverage.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `detection-map.yaml`
+- `detections/` (1 file)
+- `out/` (13 files)
+- `pipeline.py`
+- `risks.csv`
+- `sim-plan.yaml`
+- `validate.py`
+- `WORKSHEET.md`
 
 ## Steps
 
@@ -36,9 +40,21 @@ The options below are the ones used in the video.
 5. Fix each gap in configuration, and prove the fix survives a stop and start.
 6. Count coverage from the risks' side: `python3 coverage.py`.
 
-## Script options
+## About this kit
 
-<!-- Maintainers: list every option of each script here. The book says this README lists them. -->
+| File | What it is |
+|---|---|
+| `detection-map.yaml` | B0–B11: risk → technique → telemetry requirement (source, fields, latency, retention) → detection → response → test |
+| `sim-plan.yaml` | SIM-2026-014, the authorised plan the validator checks before every run |
+| `detections/rules.py` | DET-000 (source health), DET-007/009 (P8-V8), DET-008 v1/v2, DET-010 to DET-014 |
+| `pipeline.py` | runs every rule every 30 s; pages the mapped owner (`out/pager.log`); first pass is a baseline. `--v2-admins` uses the admin group |
+| `validate.py` | per behaviour: telemetry requirement check, registered test, wait for the page; VALIDATED / SILENT / BLIND / TEST FAILED / NOT TESTABLE |
+| `coverage.py` | risks → behaviours → status; UNMAPPED risks |
+| `BLINDSPOTS.md` | the three runs, the fixes, what's still weak, and the blind spots |
+| `out/` | every real run, CHG-0112 diff and restart proof, CHG-0113 |
+
+Run (lab VM): start the Stage 5 lab and Postgres, then `python3 pipeline.py --v2-admins &` and `python3 validate.py`, then `python3 coverage.py <output>`.
+Lab changes left in place: CHG-0112 (start script audit watches), CHG-0113 (Postgres log_line_prefix), the emulator objects made by the tests.
 
 ## You're done when
 

@@ -1,0 +1,26 @@
+PASS  D1   analyst_north   read events: tenants visible                   → [('north', 89)]
+PASS  D2   analyst_south   read events: tenants visible                   → [('south', 40)]
+PASS  D3   analyst_north   read south case INC-S007                       → []
+PASS  D4   analyst_north   update south case INC-S007                     → 0
+PASS  D5   manager_north   read case_summary: tenants visible             → [('north', 'closed', 1), ('north', 'contained', 1)]
+PASS  D6   analyst_north   change an event (tamper with evidence)         → denied: permission denied for table events
+PASS  D7   analyst_north   delete events                                  → denied: permission denied for table events
+PASS  D8   ingest_north    insert a north event                           → 1
+PASS  D9   ingest_north    insert into the south tenant                   → denied: new row violates row-level security policy for table "events
+PASS  D10  ingest_north    read events                                    → denied: permission denied for table events
+PASS  D11  manager_north   read raw events                                → denied: permission denied for table events
+PASS  D12  analyst_north   delete the audit log                           → denied: permission denied for table audit_log
+PASS  D13  api_gateway     read events without SET ROLE                   → denied: permission denied for table events
+PASS  D14  analyst_north   connect without TLS                            → rejected: connection failed: connection to server at "127.0.0.1", port 5546 fail
+PASS  D15  analyst_north   connect with a wrong password                  → rejected: connection failed: connection to server at "127.0.0.1", port 5546 fail
+PASS  A1   no key          GET /cases                                     → (401, {'error': 'missing or unknown API key'})
+PASS  A2   k-old-analyst   GET /cases (key expired 2026-10-01)            → (401, {'error': 'key expired or revoked'})
+PASS  A3   k-analyst-north GET /cases: tenants visible                    → (200, [['INC-0042', 'alice account takeover', 'contained'], ['INC-0043', 'backup deletion test', 'closed']])
+PASS  A4   k-analyst-north GET /events?user=dana (south user)             → (200, [])
+PASS  A5   k-analyst-south GET /cases: tenants visible                    → (200, [['INC-S007', 'phishing report, dana', 'open']])
+PASS  A6   k-manager-north GET /events?user=alice                         → (403, {'error': 'manager_north may not call /events'})
+PASS  A7   k-manager-north GET /summary: tenants visible                  → (200, [['north', 'closed', 1], ['north', 'contained', 1]])
+PASS  A8   k-analyst-north plain HTTP, no TLS                             → ConnectionResetError: [Errno 104] Connection reset by peer
+PASS  L1   auditor         audit log: requests, denials, keys             → (29, 13, 4)
+
+24/24 boundaries hold

@@ -16,12 +16,16 @@ Your notes and labs from P3-V1 to P3-V13. Time: about 10 to 15 hours.
 
 ## Files
 
-The lab uses these files. Some come with this folder; others you create as you work through the steps.
+In this folder:
 
-- `stage3-project-brief.md`
+- `attack_map.py`
+- `check-draft.txt`
+- `check-run1.txt`
+- `check-run2.txt`
 - `check_package.py`
-
-<!-- Maintainers: the book mentions the files above. Add the ones the kit provides, and list any extra files here. -->
+- `draft-with-mistakes/` (9 files)
+- `stage3-example/` (9 files)
+- `stage3-project-brief.md`
 
 ## Steps
 
@@ -44,6 +48,25 @@ The lab uses these files. Some come with this folder; others you create as you w
 5. Hand in the folder, the checker output, the ATT&CK version, and the decision log.
 
 **Rubric:** the same six questions as every stage, each scored 0, 1, or 2.
+
+## About this kit
+
+- `../stage3-project-brief.md`: the brief and hand-in checklist (also delivered separately).
+- `stage3-example/`: the ExampleVet worked example (fictional), assembled from P3-V2 to P3-V13. Passes all checks.
+- `draft-with-mistakes/`: the same package with six typical mistakes. Fix it until `check_package.py` passes, and explain each fix.
+- `check_package.py`: checks structure and cross-references (not quality).
+- `attack_map.py`: from P3-V9; used by the checker to validate ATT&CK IDs and tactics.
+
+ATT&CK data (about 55 MB, not bundled):
+
+```bash
+mkdir -p data
+curl -L -o data/enterprise-attack.json \
+  https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+python3 check_package.py stage3-example --attack data/enterprise-attack.json
+```
+
+Without the data, the ATT&CK check is skipped with a WARN. Reference runs used Enterprise ATT&CK v20.0.
 
 ## You're done when
 

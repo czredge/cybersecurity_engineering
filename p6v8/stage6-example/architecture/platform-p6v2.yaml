@@ -1,0 +1,27 @@
+# platform.yaml: the ExampleVet lab platform, as built and measured in P6-V2. diagram.py draws it.
+# Every 'measured' value comes from evidence/; every 'risk' is something the build showed.
+layers: [collection, processing, storage, search, detection, cases]
+components:
+  - {id: src,      layer: collection, name: "sshd auth log (vetsrv01)",       owner: IT contractor}
+  - {id: agent,    layer: collection, name: "OTel agent · persistent queue",   owner: IT contractor, fails: "queues to disk (P5-V6)"}
+  - {id: gateway,  layer: processing, name: "OTel gateway :4517",             owner: Security,      fails: "agent queues"}
+  - {id: proc,     layer: processing, name: "processor.py · parse + enrich",  owner: Security,      fails: "v2 waits and retries (evidence/outage-v2.txt)"}
+  - {id: store,    layer: storage,    name: "PostgreSQL :5545 · events",      owner: Security,      fails: "search, detection and cases all stop"}
+  - {id: api,      layer: search,     name: "search API :8088",               owner: Security}
+  - {id: detect,   layer: detection,  name: "detect.py · UC1 every 5 s",      owner: Security,      fails: "nothing alerts; no heartbeat check yet"}
+  - {id: cases,    layer: cases,      name: "cases + case_items",             owner: Security}
+  - {id: ctx,      layer: processing, name: "assets.csv · identities.csv",    owner: Practice manager}
+flows:
+  - {from: src,     to: agent,   via: "file tail",        tls: n/a}
+  - {from: agent,   to: gateway, via: "OTLP gRPC",        tls: "no (insecure: true)", risk: true}
+  - {from: gateway, to: proc,    via: "JSON file",        tls: n/a}
+  - {from: ctx,     to: proc,    via: "CSV lookup",       tls: n/a}
+  - {from: proc,    to: store,   via: "SQL",              tls: "no · trust auth", risk: true}
+  - {from: store,   to: detect,  via: "SQL poll",         tls: "no · trust auth", risk: true}
+  - {from: detect,  to: cases,   via: "one transaction",  tls: n/a}
+  - {from: store,   to: api,     via: "SQL",              tls: "no · trust auth", risk: true}
+  - {from: api,     to: analyst, via: "HTTP, no auth",    tls: "no", risk: true}
+measured:
+  written_to_stored: "0.21–0.27 s (evidence/trace-v2.txt)"
+  stored_to_case: "3.4–4.5 s: the 5 s detection interval dominates"
+  store_outage_20s: "v1 lost 3 of 3; v2 stored 3 of 3, alerted 1–2 s after recovery"
