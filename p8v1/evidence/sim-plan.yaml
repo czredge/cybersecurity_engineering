@@ -1,7 +1,7 @@
 # Authorised simulation plan (LAB). Stand-in approval: in a real organisation the system owner signs this, not the tester.
 id: SIM-2026-011
 detection: DET-001 v3 (rule R1)
-purpose: validate DET-001 before production: regression (P1-P4), new variants, negatives, and missing-telemetry behaviour
+purpose: "validate DET-001 before production: regression (P1-P4), new variants, negatives, and missing-telemetry behaviour"
 approved_by: Practice manager (system owner) [lab stand-in]
 approved_on: 2026-11-04
 status: approved

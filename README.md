@@ -31,7 +31,7 @@ Each lesson has its own folder, named after the lesson: `p1v5` is Stage 1, lesso
 | [`p1v1`](p1v1/) | P1-V1 · How Computers Work |
 | [`p1v2`](p1v2/) | P1-V2 · What Happens When You Run a Program |
 | [`p1v3`](p1v3/) | P1-V3 · Files, Processes, and Services Explained |
-| [`p1v4`](p1v4/) | P1-V4 · Build Your First Lab |
+| [`p1v4`](p1v4/) | P1-V4 · Build Your Practice Lab |
 | [`p1v5`](p1v5/) | P1-V5 · Storage and Recovery |
 | [`p1v6`](p1v6/) | P1-V6 · Addresses, Ports, and DNS |
 | [`p1v7`](p1v7/) | P1-V7 · Troubleshooting a Failed Connection |

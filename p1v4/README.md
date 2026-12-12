@@ -1,4 +1,4 @@
-# P1-V4 · Build Your First Lab
+# P1-V4 · Build Your Practice Lab
 
 Stage 1 · Systems Foundations · Lesson 4 of 98
 
