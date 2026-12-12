@@ -22,6 +22,8 @@ Without Git, choose **Code**, then **Download ZIP**, unzip it in `~/labs`, and r
 
 Each lesson has its own folder, named after the lesson: `p1v5` is Stage 1, lesson 5. Start with the folder's `README.md`: it has the lab's goal, files, steps, a "You're done when" checklist, and fixes for common problems. If a step in the book and a folder's README differ, the README wins: it's updated when tools change.
 
+**Recorded runs.** Folders named `out/`, `outputs/`, `evidence/`, `sample-evidence/` and `sample-run/` hold the real results of each lesson's run: logs, before-and-after copies of files, and evidence. They're for reading and comparing, not for running. They show paths from the machine the lessons were recorded on, such as `/home/claude/p5v2/lab`. In your lab, use the paths in the lesson's README steps instead, under `~/labs/cybersecurity_engineering/`.
+
 ## Lessons
 
 ### Stage 1 · Systems Foundations
